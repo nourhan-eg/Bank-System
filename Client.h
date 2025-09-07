@@ -12,7 +12,7 @@ const double Client::MIN_BALANCE =1500.0;
 
 class Client:public Person
 {
-private:
+    private:
 
        //Attributes
        double balance;
@@ -54,43 +54,58 @@ void deposit(double amount)
 
 //Withdraw Method
 
-void withdraw(double amount){
-  if(amount<=0){
+void withdraw(double amount)
+{
+  if(amount<=0)
+  {
     cout<<"Invalid amount";
     return; 
   }
-  if(amount>balance){
-    cout<<"Insufficient balance";
-    return;
+  
+  if(amount>balance)
+  {
+     cout<<"Insufficient balance";
+     return;
   }
-  if(balance-amount<MIN_BALANCE){
-    cout<<"This transaction cannot be completed. it would leave your account with less than the minimum balance "
-    <<MIN_BALANCE;
-    return;
+
+  if(balance-amount<MIN_BALANCE)
+  {
+     cout<<"This transaction cannot be completed. it would leave your account with less than the minimum balance "
+     <<MIN_BALANCE;
+     return;
   }
-  else{
-    balance-=amount;
-    cout<<"Withdrawn: "<<amount;
+
+  else
+  {
+      balance-=amount;
+      cout<<"Withdrawn: "<<amount;
   }
+
+}
 
   //Transfer to Method
 
-  void transferTo(double amount,client& recipient){
-    if(amount<=0){
-    cout<<"Invalid amount";
-    return; 
-  }
-    if(balance-amount<MIN_BALANCE){
-    cout<<"This transaction cannot be completed. it would leave your account with less than the minimum balance "
-    <<MIN_BALANCE;
-    return;
-  }
-  else
-  {
-    balance-=amount;
-    recipient.balance+=amount;
-    cout<<"Transferred: "<<amount<<" to "<<recipient.name;
-  }
+  void transferTo(double amount,Client& recipient)
+ {
+    if(amount<=0)
+    {
+       cout<<"Invalid amount";
+       return; 
+    }
+
+    else if(balance-amount<MIN_BALANCE)
+    {
+        cout<<"This transaction cannot be completed. it would leave your account with less than the minimum balance "
+         <<MIN_BALANCE;
+        return;
+    }
+
+    else
+    {
+        balance-=amount;
+        recipient.balance+=amount;
+        cout<<"Transferred: "<<amount<<" to "<<recipient.name;
+    }
 
   }
 
@@ -100,9 +115,10 @@ void withdraw(double amount){
     cout<<"Current Balance: "<<balance<<"\n";
   }
 
-  // Display Method
+  // Display_info Method
 
- string Display_info()const{
+ string Display_info()
+ {
   return Person::Display_info()
   +"\nBalance: "+to_string(balance);
  }
