@@ -1,6 +1,9 @@
 #ifndef CLIENT_H
 #define CLIENT_H
+
 #include"Person.h"
+#include<iostream>
+#include <string>
 #pragma once
 
 
@@ -47,6 +50,9 @@ void deposit(double amount)
      else
        cout<< "invalid amount.";
 }
+
+//Withdraw Method
+
 void withdraw(double amount){
   if(amount<=0){
     cout<<"Invalid amount";
@@ -66,6 +72,8 @@ void withdraw(double amount){
     cout<<"Withdrawn: "<<amount;
   }
 
+  //Transfer to Method
+
   void transferTo(double amount,client& recipient){
     if(amount<=0){
     cout<<"Invalid amount";
@@ -84,13 +92,17 @@ void withdraw(double amount){
   }
 
   }
+
+  //Check Balance Method
+
   void checkBalance()const{
     cout<<"Current Balance: "<<balance<<"\n";
   }
 
-  void display()const{
-     
-  }
+ string displayinfo const(){
+  return Person::Display_info()
+  +"\nBalance: "+to_string(balance);
+ }
 
 
 };
