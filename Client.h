@@ -22,7 +22,7 @@ public:
     //Default Constructor
     Client() = default;
 
-    //Destractor
+    //Destructor
     ~Client() = default;
 
     //para constructor
