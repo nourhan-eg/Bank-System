@@ -18,6 +18,10 @@ public:
     //Destractor
     ~Client() = default;
 
+    //para constructor
+    Client(int ID, const string& name, string password,double balance)
+    :Person(ID,name,password),balance(balance){}
+
 //setters
 void set_balance(double balance)
 {
