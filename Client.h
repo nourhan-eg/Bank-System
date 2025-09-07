@@ -3,19 +3,28 @@
 #include"Person.h"
 #pragma once
 
-#include<iostream>
-using namespace std ;
 
 const double Client::MIN_BALANCE =1500.0;
 
 class Client:public Person
 {
 private:
+
+       //Attributes
        double balance;
        static const double MIN_BALANCE;
 public:
-    Client();
-    ~Client();
+
+    //Default Constructor
+    Client() = default;
+
+    //Destractor
+    ~Client() = default;
+
+    //para constructor
+    Client(int ID, const string& name, string password,double balance)
+    :Person(ID,name,password),balance(balance){}
+
 //setters
 void set_balance(double balance)
 {
@@ -82,7 +91,6 @@ void withdraw(double amount){
   void display()const{
      
   }
-
 
 
 };
