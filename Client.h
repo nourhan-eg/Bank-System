@@ -1,10 +1,11 @@
 #ifndef CLIENT_H
 #define CLIENT_H
-
 #include"Person.h"
 #include<iostream>
 #include <string>
+
 #pragma once
+
 
 
 const double Client::MIN_BALANCE =1500.0;
@@ -99,7 +100,9 @@ void withdraw(double amount){
     cout<<"Current Balance: "<<balance<<"\n";
   }
 
- string displayinfo const(){
+  // Display Method
+
+ string Display_info()const{
   return Person::Display_info()
   +"\nBalance: "+to_string(balance);
  }
