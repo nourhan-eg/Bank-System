@@ -37,7 +37,6 @@ void deposit(double amount)
 }
 
 
-
 };
 
 #endif
