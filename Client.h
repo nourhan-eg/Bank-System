@@ -3,16 +3,21 @@
 #include"Person.h"
 #pragma once
 
-#include<iostream>
-using namespace std ;
 
 class Client:public Person
 {
 private:
+
+       //Attributes
        double balance;
 public:
-    Client();
-    ~Client();
+
+    //Default Constructor
+    Client() = default;
+
+    //Destractor
+    ~Client() = default;
+
 //setters
 void set_balance(double balance)
 {
