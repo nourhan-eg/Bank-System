@@ -3,12 +3,10 @@
 #include"Person.h"
 #include<iostream>
 #include <string>
+#include"Validation.h"
 
 #pragma once
 
-
-
-const double Client::MIN_BALANCE =1500.0;
 
 class Client:public Person
 {
@@ -26,8 +24,8 @@ public:
     ~Client() = default;
 
     //para constructor
-    Client(int ID, const string& name, string password,double balance)
-    :Person(ID,name,password),balance(balance){}
+    Client(int id, const string& name,const string& password,double balance)
+    :Person(id,name,password),balance(balance){}
 
 //setters
 void set_balance(double balance)
@@ -68,17 +66,11 @@ void withdraw(double amount)
      return;
   }
 
-  if(balance-amount<MIN_BALANCE)
-  {
-     cout<<"This transaction cannot be completed. it would leave your account with less than the minimum balance "
-     <<MIN_BALANCE;
-     return;
-  }
-
   else
   {
       balance-=amount;
-      cout<<"Withdrawn: "<<amount;
+      Validation::validate_balance(balance);
+      cout<<"Withdrawn: "<<amount<<"\n";
   }
 
 }
@@ -86,25 +78,19 @@ void withdraw(double amount)
   //Transfer to Method
 
   void transferTo(double amount,Client& recipient)
- {
+  {
     if(amount<=0)
     {
        cout<<"Invalid amount";
        return; 
     }
 
-    else if(balance-amount<MIN_BALANCE)
-    {
-        cout<<"This transaction cannot be completed. it would leave your account with less than the minimum balance "
-         <<MIN_BALANCE;
-        return;
-    }
-
     else
     {
         balance-=amount;
+        Validation::validate_balance(balance);
         recipient.balance+=amount;
-        cout<<"Transferred: "<<amount<<" to "<<recipient.name;
+        cout<<"Transferred: "<<amount<<" to "<<recipient.name<<"\n";
     }
 
   }
@@ -120,7 +106,7 @@ void withdraw(double amount)
  string Display_info()
  {
   return Person::Display_info()
-  +"\nBalance: "+to_string(balance);
+  +"\nBalance: "+to_string(balance)+"\n";
  }
 
 

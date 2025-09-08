@@ -1,5 +1,7 @@
 #ifndef VALIDATION_H
 #define VALIDATION_H
+#include<iostream>
+using namespace std ;
 
 #pragma once
 
@@ -31,6 +33,12 @@ public:
     static void validate_salary(double salary) {
         if(salary < 5000)
             throw invalid_argument("you're poor salary must be at least $5000");
+            // return;
+    }
+
+    static void validate_balance(double balance) {
+        if(balance<1500)
+            throw invalid_argument("you're poor balance must be at least $1500");
             // return;
     }
 };

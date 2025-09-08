@@ -7,10 +7,12 @@ using namespace std ;
 int main()
 {
     Client c(123,"Nourhan","1532001",2500);
+    Client x(555,"mariam","12345678",5000);
     
-    Person p(203, "hagar", "1234");
+    //c.withdraw(1500);
+    c.transferTo(500,x);
 
-    cout<<p.Display_info()<<endl;
+    cout<<c.Display_info()<<endl;
 
     return 0;
 }

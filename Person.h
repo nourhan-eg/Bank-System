@@ -36,11 +36,11 @@ public:
     //Setters
     void set_id(int id) { this->id = id; }
     void set_name(const string& name) {
-        Validation::validate_name();
+        Validation::validate_name(name);
         this-> name = name;
     }
     void set_password(const string& password) { 
-        Validation::validate_password();
+        Validation::validate_password(password);
         this-> password = password;
     }
 
