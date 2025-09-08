@@ -3,36 +3,44 @@
 #pragma once
 
 #include "Person.h" 
-#include < iostream > 
-#include < string > 
+#include <iostream> 
+#include <string>
 using namespace std;
 
 
 class Employee:public Person
 { 
 private :
-  //attributes
-   double salary ; 
+  // Attributes
+  double salary;
+  
 
 public:
- //para constructor
- Employee(int id, string name, string password, double salary) 
- : Person(id, name, password), salary(salary) 
+ // Parameterized Constructor
+ Employee(int id, const string& name, const string& password, double salary) 
+ : Person(id, name, password), salary(salary)
  {}
-//set_salary
+
+ // Setters
  void set_Salary(double salary) {
-
-        this->salary = salary;
-
+     Validation::validate_salary();
+     this->salary = salary;
  }
- //get_salary
- double get_Salary() {
-     return salary;
- }
- //display method
+
+ // Getters
+ double get_Salary() {return salary;}
+
+ // methods
+
+ // add new clients
+ // search for client by id
+ // list all clients
+ // edit info of client
+
+ // display client info
  string Display_info() {
-     Person::Display_info()+
-     "\nSalary : " << salary << endl;
+    return Person::Display_info() +
+     "\nSalary : " + to_string(salary) + "\n";
  }
 
 
