@@ -35,7 +35,7 @@ public:
     }
 
     //Getter
-    double get_salary() {return salar;}
+    double get_salary() {return salary;}
 
     //Methods
     string Display_info() {
