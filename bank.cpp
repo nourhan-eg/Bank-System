@@ -9,7 +9,7 @@ using namespace std ;
 int main()
 {
     Client c(123,"Nourhan","1532001",2500);
-    Client x(555,"mariam","12345678",5000);
+    Client x(555,"Mariam","12345678",5000);
     Admin a(124,"Hager","456789032",4000);
     
     //c.withdraw(1500);
