@@ -8,17 +8,20 @@ using namespace std ;
 
 int main()
 {
+try {
     Client c(123,"Nourhan","1532001",2500);
     Client x(555,"Mariam","12345678",5000);
-    Admin a(124,"Hagar","456789032",4000);
-    
-    //c.withdraw(1500);
-    c.transferTo(500,x);
-    
+    Admin a(124,"Haga","456789032",4000);
+
+    c.withdraw(1500);
     a.set_Salary(5000);
 
-    //cout<<c.Display_info()<<endl;
-    cout<<a.Display_info()<<endl;
+    cout << c.Display_info() << endl;
+    cout << a.Display_info() << endl;
+}
+catch (const invalid_argument& e) {
+    cout << "Validation error: " << e.what() << endl;
+}
 
     return 0;
 }
