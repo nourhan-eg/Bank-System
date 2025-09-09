@@ -34,6 +34,17 @@ public:
         this->salary = salary; 
     }
 
+    //Getter
+    double get_salary() {return salar;}
+
+    //Methods
+    string Display_info() {
+
+	return Person::Display_info()  
+		+ "\nSalary: " + to_string(salary) + "\n";
+	}
+ 
+
 };
 
 #endif
