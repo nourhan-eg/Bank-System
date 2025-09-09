@@ -23,12 +23,16 @@ public:
 
     //Para constructor
     Admin(int id, const string& name,const string& password,double salary)
-    :Person(id,name,password),salary(salary)
+    :Person(id,name,password)
     {
+        set_Salary(salary);
     }
 
     //Setter
-    void set_Salary(double salary) {this->salary = salary; }
+    void set_Salary(double salary) {
+        Validation::validate_salary(salary);
+        this->salary = salary; 
+    }
 
 };
 

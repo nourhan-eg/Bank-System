@@ -25,12 +25,16 @@ public:
 
     //para constructor
     Client(int id, const string& name,const string& password,double balance)
-    :Person(id,name,password),balance(balance){}
+    :Person(id,name,password)
+    {
+      set_balance(balance);
+    }
 
 //setters
 void set_balance(double balance)
 {
-     this->balance=balance;
+    Validation::validate_balance(balance);
+    this->balance=balance;
 }
 
 //getters

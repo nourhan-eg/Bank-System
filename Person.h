@@ -22,8 +22,11 @@ public:
     
     //Para. Constructor
     Person(int id, const string& name, const string& password)
-    : id(id), name(name), password(password)
     {
+        set_id(id);
+        set_name(name);
+        set_password(password);
+
         // should initialize using class setters for more validation
         //set_name(name);
         //set_password(password);
