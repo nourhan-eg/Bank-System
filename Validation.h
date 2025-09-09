@@ -19,14 +19,14 @@ public:
 
     static void validate_name(const string& name){
         if(!is_alpha(name) || name.size() < 5 || name.size() > 20)
-            throw invalid_argument("Name must be 5-20 characters lenght");
+            throw invalid_argument("Name must be 5-20 characters length");
             // return;
 
     }
 
     static void validate_password(const string& password) {
         if(password.size() < 8 || password.size() > 20)
-            throw invalid_argument("Password must be 8-20 characters lenght");
+            throw invalid_argument("Password must be 8-20 characters length");
             // return;
     }
 
