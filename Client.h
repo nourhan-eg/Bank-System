@@ -106,7 +106,7 @@ void withdraw(double amount)
  string Display_info()
  {
   return Person::Display_info()
-  +"\nBalance: "+to_string(balance)+"\n";
+  +"Balance: "+to_string(balance)+"\n";
  }
 
 

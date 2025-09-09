@@ -3,6 +3,7 @@
 #pragma once
 
 #include "Person.h" 
+#include "Validation.h"
 #include <iostream> 
 #include <string>
 using namespace std;
@@ -23,7 +24,7 @@ public:
 
  // Setters
  void set_Salary(double salary) {
-     Validation::validate_salary();
+     Validation::validate_salary(salary);
      this->salary = salary;
  }
 

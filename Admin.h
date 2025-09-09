@@ -9,8 +9,7 @@
 
 class Admin : public Person
 {
-protected:
-
+private:
     //Attributes
     double salary;
     
