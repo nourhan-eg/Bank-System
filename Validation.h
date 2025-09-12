@@ -10,7 +10,9 @@ using namespace std ;
 class Validation
 {
 public:
+    //fuction to check if all char in string is alpha
     static bool is_alpha(const string& str){
+        //for each 
         for(char c : str){
             if(!isalpha(c)) return false;
         }
@@ -21,7 +23,6 @@ public:
         if(!is_alpha(name) || name.size() < 5 || name.size() > 20)
             throw invalid_argument("Name must be 5-20 characters length");
             // return;
-
     }
 
     static void validate_password(const string& password) {

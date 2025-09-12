@@ -23,14 +23,8 @@ public:
     //Para. Constructor
     Person(int id, const string& name, const string& password)
     {
-        set_id(id);
         set_name(name);
         set_password(password);
-
-        // should initialize using class setters for more validation
-        //set_name(name);
-        //set_password(password);
-
     }
 
     //Destructor
@@ -38,11 +32,15 @@ public:
 
     //Setters
     void set_id(int id) { this->id = id; }
-    void set_name(const string& name) {
+    
+    void set_name(const string& name)
+    {
         Validation::validate_name(name);
         this-> name = name;
     }
-    void set_password(const string& password) { 
+
+    void set_password(const string& password) 
+    { 
         Validation::validate_password(password);
         this-> password = password;
     }

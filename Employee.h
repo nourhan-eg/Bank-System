@@ -18,14 +18,15 @@ private :
 
 public:
  // Parameterized Constructor
- Employee(int id, const string& name, const string& password, double salary) 
- : Person(id, name, password)
- {
-    set_Salary(salary);
- }
+      Employee(int id, const string& name, const string& password, double salary) 
+      : Person(id, name, password)
+      {
+       set_Salary(salary);
+      }
 
  // Setters
- void set_Salary(double salary) {
+ void set_Salary(double salary)
+ {
      Validation::validate_salary(salary);
      this->salary = salary;
  }

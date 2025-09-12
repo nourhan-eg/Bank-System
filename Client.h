@@ -10,11 +10,10 @@
 
 class Client:public Person
 {
-    private:
-
+private:
        //Attributes
        double balance;
-       static const double MIN_BALANCE;
+
 public:
 
     //Default Constructor
@@ -102,6 +101,7 @@ void withdraw(double amount)
   //Check Balance Method
 
   void checkBalance()const{
+
     cout<<"Current Balance: "<<balance<<"\n";
   }
 
@@ -109,8 +109,8 @@ void withdraw(double amount)
 
  string Display_info()
  {
-  return Person::Display_info()
-  +"Balance: "+to_string(balance)+"\n";
+      return Person::Display_info()
+             +"Balance: "+to_string(balance)+"\n";
  }
 
 
