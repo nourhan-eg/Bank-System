@@ -23,6 +23,7 @@ public:
     //Para. Constructor
     Person(int id, const string& name, const string& password)
     {
+        set_id(id);
         set_name(name);
         set_password(password);
     }
