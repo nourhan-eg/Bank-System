@@ -43,7 +43,7 @@ public:
 
  // display client info
  string Display_info() {
-    return Person::Display_info() +
+    return  "Employee info \n"+ Person::Display_info() +
      "\nSalary : " + to_string(salary) + "\n";
  }
 

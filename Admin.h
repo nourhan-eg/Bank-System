@@ -40,7 +40,7 @@ public:
     //Methods
     string Display_info() {
 
-	return Person::Display_info()  
+	return  "Admin info \n"+Person::Display_info()  
 		+ "\nSalary: " + to_string(salary) + "\n";
 	}
  
