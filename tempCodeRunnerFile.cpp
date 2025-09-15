@@ -1,0 +1,2 @@
+int nour;
+// cin>>nour;

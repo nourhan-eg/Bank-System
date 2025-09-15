@@ -9,6 +9,9 @@ using namespace std ;
 
 int main()
 {
+ int nour;
+ cout<<"enter n" ;
+ cin>>nour;
 
 try {
     Client c(123,"Nourhan","15320019",2500);
