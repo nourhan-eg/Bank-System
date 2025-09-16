@@ -92,10 +92,17 @@ int main()
                 clientsFile.close();
             }
 
-            FilesHelper::saveLast("clientsLastId.txt", stoi(split_data[0]));
+            FilesHelper::saveLastId("ClientsLastId.txt", stoi( split_data[0]) );
+            int lastId = FilesHelper::getLast("ClientsLastId.txt");
+            cout << "Last saved ID = " << lastId << endl;
+        }
+        else
+        {
+            cout << "invalid input :";
         }
        
     }
+
     catch (const invalid_argument& e) {
 
         cout << "Validation error: " << e.what() << endl;
