@@ -11,7 +11,7 @@ using namespace std;
 #include"Employee.h"
 #include"Validation.h"
 #include "FilesHelper.h"
-#include "Parser.h"
+#include "MyParser.h"
 
 int getConsoleWidth() {
     CONSOLE_SCREEN_BUFFER_INFO csbi;
@@ -70,7 +70,7 @@ int main()
             cout << "Enter client data in format: id|name|password|balance : ";
             getline(cin, client_data);
 
-            vector<string> split_data = Parser::split(client_data);
+            vector<string> split_data = MyParser::split(client_data);
 
             if (split_data.size() < 4) {
                 cout << " Invalid input format. Please use: id|name|password|balance\n";

@@ -9,7 +9,7 @@
 #include <string>
 using namespace std;
 
-class Parser
+class MyParser
 {
 public:
 	//split method
