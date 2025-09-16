@@ -1,36 +1,105 @@
-
+#include<string>
+#include<sstream>
 #include<iostream>
-using namespace std ;
+#include<fstream>
+#include <string>
+#include <windows.h>
+using namespace std;
 
 #include"Client.h"
 #include"Admin.h"
 #include"Employee.h"
 #include"Validation.h"
+#include "FilesHelper.h"
+#include "Parser.h"
+
+int getConsoleWidth() {
+    CONSOLE_SCREEN_BUFFER_INFO csbi;
+    int columns;
+    GetConsoleScreenBufferInfo(GetStdHandle(STD_OUTPUT_HANDLE), &csbi);
+    columns = csbi.srWindow.Right - csbi.srWindow.Left + 1;
+    return columns;
+}
+
+// تطبع النّص في النص
+void printCentered(string text) {
+    int width = getConsoleWidth();
+    int pad = (width - text.size()) / 2;
+    for (int i = 0; i < pad; i++) cout << " ";
+    cout << text << endl;
+}
+
+// صفحة الترحيب
+void welcomePage() {
+    system("cls");
+
+    string stars(getConsoleWidth(), '*'); 
+    cout << stars << endl;
+
+    printCentered(" Welcome to Our Banking System ");
+    cout << endl;
+    printCentered("Created by: MY Team");
+    cout << endl;
+    printCentered(" Secure | Fast | Reliable ");
+
+    cout << stars << endl;
+    cout << endl;
+    printCentered("Press Enter to continue...");
+
+    cin.ignore();
+    system("cls");
+}
 
 int main()
 {
 
-try {
-    // Client c(123,"Nourhan","15320019",2500);
-    // Admin a(124, "Hagar", "456789032", 5500);
-    // Employee m(125, "Ahmed", "987654321", 5000);
+    try 
+    {
+        welcomePage();
 
-    // //c.withdraw(1500);
-    // a.set_Salary(5000);
+        cout << "Now the system is starting..." << endl;
+        //------------------------------------------------------------------//
+        string person;
+        cout << "Do You Client or Employee or Admin : ";
+        cin >> person;
+        cin.ignore();
 
-    // cout << c.Display_info() << endl;
-    // cout << a.Display_info() << endl;
-    fstream clientsFile("Clients.txt", ios::app);
+        if (person == "client" || person == "Client")
+        {
+            string client_data;
+            cout << "Enter client data in format: id|name|password|balance : ";
+            getline(cin, client_data);
 
-    if (clientsFile.is_open()) {
-        cout << "Clients.txt created successfully!" << endl;
-        clientsFile.close();
+            vector<string> split_data = Parser::split(client_data);
+
+            if (split_data.size() < 4) {
+                cout << " Invalid input format. Please use: id|name|password|balance\n";
+                return 1;
+            }
+
+            Validation::validate_name(split_data[1]);
+            Validation::validate_password(split_data[2]);
+            Validation::validate_balance(stod(split_data[3]));
+
+
+            fstream clientsFile("Clients.txt", ios::app);
+
+            if (clientsFile.is_open()) 
+            {
+             
+                clientsFile << client_data << endl;
+                cout << "Clients.txt created successfully!" << endl;
+                clientsFile.close();
+            }
+
+            FilesHelper::saveLast("clientsLastId.txt", stoi(split_data[0]));
+        }
+       
     }
-}
-catch (const invalid_argument& e) {
+    catch (const invalid_argument& e) {
 
-    cout << "Validation error: " << e.what() << endl;
-}
+        cout << "Validation error: " << e.what() << endl;
+    }
 
     return 0;
 }
