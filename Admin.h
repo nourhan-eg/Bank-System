@@ -1,8 +1,10 @@
 #ifndef ADMIN_H
 #define ADMIN_H
-#include"Person.h"
-#include<iostream>
+#include <iostream>
+#include <fstream>
 #include <string>
+#include"Person.h"
+#include "Employee.h"
 #include"Validation.h"
 
 #pragma once
@@ -38,6 +40,28 @@ public:
     double get_salary() {return salary;}
 
     //Methods
+
+
+    Employee* searchEmployee(int id){
+        ifstream file("Employee.txt");
+        string line;
+
+        while(getline(file, line)){
+            Employee emad = MyParser::parseToEmployee(line);
+            if(emad.get_id() == id){
+                return Employee(emad);
+            }
+            else return nullptr;
+        }
+    }
+
+
+
+
+
+
+
+
     string Display_info() {
 
 	return  "Admin info \n"+Person::Display_info()  
