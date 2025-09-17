@@ -8,6 +8,8 @@
 #include <sstream> 
 #include <string>
 #include "Admin.h"
+#include "Employee.h"
+#include "Client.h"
 using namespace std;
 
 class MyParser
@@ -28,12 +30,16 @@ public:
 	}
 
 	static Admin parseToAdmin(string line){
-		vector<string> tokens = split(line);
-		int id = tokens[0];
-		string name = tokens[1];
-		string password = tokens[2];
-		double salary = tokens[3];
 
+		vector<string> parts = split(line);
+
+		// extract and store info
+		int id = stoi(parts[0]); // string to int
+		string name = parts[1]; 
+		string password = parts[2];
+		double salary = stod(parts[3]); // string to double
+
+		// return new admin object
 		return Admin(id, name, password, salary);
 	}
     

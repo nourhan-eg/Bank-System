@@ -6,6 +6,7 @@
 #include"Person.h"
 #include "Employee.h"
 #include"Validation.h"
+#include "MyParser.h"
 
 #pragma once
 
@@ -42,14 +43,22 @@ public:
     //Methods
 
 
+    // search for an employee with id
     Employee* searchEmployee(int id){
         ifstream file("Employee.txt");
         string line;
 
+        // get tf out case
+        if(!file.is_open()) return nullptr;
+
+
         while(getline(file, line)){
+            if(line.empty()) continue;
+            
             Employee emad = MyParser::parseToEmployee(line);
             if(emad.get_id() == id){
-                return Employee(emad);
+                // return new emad obj(return type is ptr)
+                return new Employee(emad);
             }
             else return nullptr;
         }

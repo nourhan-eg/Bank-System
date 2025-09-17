@@ -52,10 +52,20 @@ public:
         ifstream file("Admins.txt");
         string line;
 
+        // if the file isn't open
+        if(!file.is_open()){
+
+            // throw error
+            return; // get tf out
+        }
+
+
         while(getline(file, line)){
+            if(line.empty()) continue;
+
             Admin admin = MyParser::parseToAdmin(line);
-            // maybe push to vector if u want
-            // admin.display();
+            
+            admin.Display_info();
         }
     }
 };
