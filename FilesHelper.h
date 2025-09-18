@@ -47,7 +47,7 @@ public:
             return 0;
         }
     }
-
+    //get admin method
     static void getAdmins(){
         ifstream file("Admins.txt");
         string line;

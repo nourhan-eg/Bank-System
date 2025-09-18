@@ -112,7 +112,11 @@ void withdraw(double amount)
       return "Client info \n"+Person::Display_info()
              +"Balance: "+to_string(balance)+"\n";
  }
+ 
+ string toString() const {
 
+    return to_string(id) + "|" + name + "|" + password + "|" + to_string(balance);
+ }
 
 };
 

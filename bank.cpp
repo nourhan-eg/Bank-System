@@ -12,6 +12,7 @@ using namespace std;
 #include"Validation.h"
 #include "FilesHelper.h"
 #include "MyParser.h"
+#include "FileManager.h"
 
 int getConsoleWidth() {
     CONSOLE_SCREEN_BUFFER_INFO csbi;
@@ -81,16 +82,7 @@ int main()
             Validation::validate_password(split_data[2]);
             Validation::validate_balance(stod(split_data[3]));
 
-
-            fstream clientsFile("Clients.txt", ios::app);
-
-            if (clientsFile.is_open()) 
-            {
-             
-                clientsFile << client_data << endl;
-                cout << "Clients.txt created successfully!" << endl;
-                clientsFile.close();
-            }
+            FileManager::addClient(client_data);
 
             FilesHelper::saveLastId("ClientsLastId.txt", stoi( split_data[0]) );
             int lastId = FilesHelper::getLast("ClientsLastId.txt");
