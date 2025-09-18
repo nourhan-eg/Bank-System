@@ -52,7 +52,8 @@ public:
         if(!file.is_open()) return nullptr;
 
 
-        while(getline(file, line)){
+        while(getline(file, line))
+        {
             if(line.empty()) continue;
             
             Employee emad = MyParser::parseToEmployee(line);
@@ -63,13 +64,6 @@ public:
             else return nullptr;
         }
     }
-
-
-
-
-
-
-
 
     string Display_info() {
 

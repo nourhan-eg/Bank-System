@@ -6,6 +6,7 @@
 #include "Validation.h"
 #include <iostream> 
 #include <string>
+#include"FileManager.h"
 using namespace std;
 
 
@@ -37,6 +38,11 @@ public:
  // methods
 
  // add new clients
+ void addClient(Client& client)
+ {
+    string clientData = client.toString();
+    FileManager::addClient(clientData);
+ }
  // search for client by id
  // list all clients
  // edit info of client

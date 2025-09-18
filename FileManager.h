@@ -1,13 +1,26 @@
 #pragma once
-#include "DataSourceInterface.h"
+#include<iostream>
+#include<fstream>
+#include"DataSourceInterface.h"
 #include "FilesHelper.h"
+using namespace std;
 
-
-class FileManager :: public DataSourceInterface
+class FileManager:public DataSourceInterface
 {
-
 public:
 
+	//add client method
+	static void addClient(string client_data)
+	{
+        fstream clientsFile("Clients.txt", ios::app);
+
+        if (clientsFile.is_open())
+        {
+            clientsFile << client_data << endl;
+            cout << "Client saved successfully" << endl;
+            clientsFile.close();
+        }
+	}
 
     // get methods
 
