@@ -29,7 +29,7 @@ public:
 		return data;
 	}
     
-	//parse to admin method 
+	// parse to admin method 
 	static Admin parseToAdmin(string line){
 
 		vector<string> parts = split(line);
@@ -44,6 +44,29 @@ public:
 		return Admin(id, name, password, salary);
 	}
     
+	// parse to employee method 
+    static Employee parseToEmployee(string line) {
+        vector<string> parts = split(line);
+
+        int id = stoi(parts[0]);   
+        string name = parts[1];
+        string password = parts[2];
+        double salary = stod(parts[3]); 
+
+        return Employee(id, name, password, salary);
+    }
+
+	    // parse to client method 
+    static Client parseToClient(string line) {
+        vector<string> parts = split(line);
+
+        int id = stoi(parts[0]);       
+        string name = parts[1];
+        string password = parts[2];
+        double balance = stod(parts[3]); 
+        return Client(id, name, password, balance);
+    }
+
 };
 
 #endif

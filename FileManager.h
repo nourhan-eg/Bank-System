@@ -45,6 +45,24 @@ public:
         FilesHelper::getAdmins();
 
     }
+
+    // Add new employee 
+    void addEmployee(const Employee& employee) const override {
+
+        fstream employeesFile("Employee.txt", ios::app);
+
+        if (employeesFile.is_open()) {
+
+            employeesFile << employee.toString() << "\n"; // save employee
+            cout << "Employee saved successfully" << "\n";
+            employeesFile.close();
+
+        }
+        else cerr << "Error: could not open Employee.txt" << endl;
+        
+
+    }
+
 };
 
 

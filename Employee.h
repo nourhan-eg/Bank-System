@@ -18,41 +18,118 @@ private :
   
 
 public:
- // Parameterized Constructor
-      Employee(int id, const string& name, const string& password, double salary) 
-      : Person(id, name, password)
-      {
-       set_Salary(salary);
-      }
+// Parameterized Constructor
+  Employee(int id, const string& name, const string& password, double salary) 
+    : Person(id, name, password)
+  {
+    set_Salary(salary);
+  }
 
- // Setters
- void set_Salary(double salary)
- {
-     Validation::validate_salary(salary);
-     this->salary = salary;
- }
+// Setters
+  void set_Salary(double salary)
+  {
+    Validation::validate_salary(salary);
+      this->salary = salary;
+  }
 
- // Getters
- double get_Salary() {return salary;}
+  // Getters
+  double get_Salary() {return salary;}
 
- // methods
+  // methods
 
- // add new clients
- void addClient(Client& client)
- {
+  // add new clients
+  void addClient(Client& client)
+  {
     string clientData = client.toString();
     FileManager::addClient(clientData);
- }
+  }
  // search for client by id
  // list all clients
  // edit info of client
 
  // display client info
  string Display_info() {
-    return  "Employee info \n"+ Person::Display_info() +
-     "\nSalary : " + to_string(salary) + "\n";
+    return  "Employee info \n"+ Person::Display_info()
+      + "\nSalary : " + to_string(salary) + "\n";
  }
 
+
+  // Convert employee data into a single line string for saving in Employee.txt
+  string toString() const {
+    return to_string(id) + "|" + name + "|" + password + "|" + to_string(salary);
+  }
+
+  // search for client by id
+    Client* searchClient(int id) {
+      ifstream file("Clients.txt");
+      string line;
+
+    if (!file.is_open()) {
+      cerr << "Error: could not open Clients.txt\n";
+      return nullptr;
+    }
+
+  while (getline(file, line)) {
+    if (line.empty()) continue;
+      Client client = MyParser::parseToClient(line);
+
+    if (client.get_id() == id) {
+      file.close();
+          return new Client(client); 
+      }
+      }
+    file.close();
+    return nullptr; 
+  }
+
+    // edit client info
+    void editClient(int id, string name, string password, double balance) {
+      ifstream infile("Clients.txt");
+      vector<Client> clients;
+      string line;
+
+    if (!infile.is_open()) {
+
+      cerr << "Error: could not open Clients.txt\n";
+      return;
+    }
+
+  // read all clients
+    while (getline(infile, line)) {
+
+      if (line.empty()) continue;
+      clients.push_back(MyParser::parseToClient(line));
+
+    }
+
+    infile.close();
+
+    // search and update
+    bool found = false;
+      for (auto& client : clients) {
+        if (client.get_id() == id) {
+          client.set_name(name);
+          client.set_password(password);
+          client.set_balance(balance);
+          found = true;
+          break;
+        }
+      }
+
+      if (!found) {
+        cout << "Client with ID " << id << " not found.\n";
+        return;
+      }
+
+      // rewrite file
+      ofstream outfile("Clients.txt", ios::trunc);
+        for (auto& client : clients) {
+          outfile << client.toString() << "\n";
+        }
+        outfile.close();
+
+        cout << "Client info updated successfully.\n";
+    }
 
 };
 
