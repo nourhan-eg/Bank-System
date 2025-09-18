@@ -29,7 +29,7 @@ public:
 		return data;
 	}
     
-	// parse to admin method 
+	//parse to admin method  
 	static Admin parseToAdmin(string line){
 
 		vector<string> parts = split(line);

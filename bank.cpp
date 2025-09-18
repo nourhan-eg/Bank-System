@@ -81,7 +81,7 @@ int main()
             Validation::validate_name(split_data[1]);
             Validation::validate_password(split_data[2]);
             Validation::validate_balance(stod(split_data[3]));
-
+            //add new client data 
             FileManager::addClient(client_data);
 
             FilesHelper::saveLastId("ClientsLastId.txt", stoi( split_data[0]) );
