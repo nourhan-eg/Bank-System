@@ -48,7 +48,8 @@ public:
         }
     }
     //get admin method
-    static void getAdmins(){
+    static void getAdmins()
+    {
         ifstream file("Admins.txt");
         string line;
 
@@ -58,7 +59,6 @@ public:
             // throw error
             return; // get tf out
         }
-
 
         while(getline(file, line)){
             if(line.empty()) continue;
@@ -70,7 +70,8 @@ public:
     }
 
     //get employees method
-    static void getEmployees(){
+    static void getEmployees()
+    {
         ifstream file("Employee.txt");
         string line;
 
@@ -85,14 +86,15 @@ public:
         while(getline(file, line)){
             if(line.empty()) continue;
 
-            Employees employees = MyParser::parseToEmployees(line);
+            Employee employees = MyParser::parseToEmployee(line);
             
             employees.Display_info();
         }
     }
 
     //clear file method
-    static void clearFile(const string& fileName, const string& lastIdFile){
+    static void clearFile(const string& fileName, const string& lastIdFile)
+    {
         // open fileName using truncate (trunc) to delete all the previous contents if the file exist
         // if the file doesn't exist it will create a new empty file
         ofstream outFile(fileName, ios::trunc);

@@ -5,68 +5,70 @@
 #include "FilesHelper.h"
 using namespace std;
 
-class FileManager:public DataSourceInterface
+class FileManager :public DataSourceInterface
 {
 private:
 
-	//clear files method
-    static void clearFile(const string& fileName){
+    //clear files method
+    static void clearFile(const string& fileName) {
 
-    // open file using truncate (trunc) to delete all the previous contents if the file exist,
-    // if the file doesn't exist it will create a new empty file
+        // open file using truncate (trunc) to delete all the previous contents if the file exist,
+        // if the file doesn't exist it will create a new empty file
 
-       ofstream file(fileName, ios::truc);
+        ofstream file(fileName, ios::trunc);
 
-       if(!file.is_open()){
+        if (!file.is_open()) {
 
-        cout << "Error: cann't open! " << fileName << endl;
+            cout << "Error: cann't open! " << fileName << endl;
 
-       }
+        }
 
-       file.close();
+        file.close();
     }
 
 public:
 
-	//add client method
-	static void addClient(string client_data)
-	{
+    //add client method
+    static void addClient(const Client& client)
+    {
         fstream clientsFile("Clients.txt", ios::app);
-
-        if (clientsFile.is_open())
-        {
-            clientsFile << client_data << endl;
-            cout << "Client saved successfully" << endl;
+        if (clientsFile.is_open()) {
+            clientsFile << client.toString() << "\n";
+            cout << "Client saved successfully\n";
             clientsFile.close();
         }
-	}
+        else {
+            cout << "Error: could not open Clients.txt\n";
+        }
+    }
 
     // get methods
 
-    void getAllClients(){
+    void getAllClients() {
         // I will make the simple choices
         // I hope it's the right ones
         // cus we already have a similar function that does the job
         // I need to learn how to program =(
 
 
-        FilesHelper::getClients();
+        //FilesHelper::getClients();
     }
 
-    void getAllEmployees(){
+    void getAllEmployees() {
         // I miss emad <3
 
         FilesHelper::getEmployees();
     }
 
-    void getAllAdmins(){
-        
+    void getAllAdmins() {
+
         FilesHelper::getAdmins();
 
     }
 
     // Add new employee 
-    void addEmployee(const Employee& employee) const override {
+    void addEmployee(const Employee& employee) 
+    {
 
         fstream employeesFile("Employee.txt", ios::app);
 
@@ -78,28 +80,26 @@ public:
 
         }
         else cerr << "Error: could not open Employee.txt" << endl;
-        
+
 
     }
 
     //remove/empty clients file
-    static void removeAllClients(const string& clientsFile){
+    static void removeAllClients(const string& clientsFile) {
 
         clearFile(clientsFile);
     }
 
     //remove/empty employees file
-    static void removeAllEmployees(const string& employeesFile){
+    static void removeAllEmployees(const string& employeesFile) {
 
         clearFile(employeesFile);
     }
 
     //remove/empty admins file
-    static void removeAllAdmins(const string& adminsFile){
+    static void removeAllAdmins(const string& adminsFile) {
 
         clearFile(adminsFile);
     }
 
-};   
-
-
+};

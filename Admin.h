@@ -122,11 +122,11 @@ public:
             // Update with new values
             employee.set_name(name);
             employee.set_password(password);
-            employee.set_salary(salary);
+            employee.set_Salary(salary);
 
             // Save updated record as string
             line = to_string(employee.get_id()) + " " + employee.get_name() + " " +
-                   employee.get_password() + " " + to_string(employee.get_salary());
+                   employee.get_password() + " " + to_string(employee.get_Salary());
 
             found = true;
         }

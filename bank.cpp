@@ -1,8 +1,6 @@
 #include<string>
 #include<sstream>
 #include<iostream>
-#include<fstream>
-#include <string>
 #include <windows.h>
 using namespace std;
 
@@ -12,7 +10,7 @@ using namespace std;
 #include"Validation.h"
 #include "FilesHelper.h"
 #include "MyParser.h"
-#include "FileManager.h"
+#include"FileManager.h"
 
 int getConsoleWidth() {
     CONSOLE_SCREEN_BUFFER_INFO csbi;
@@ -34,7 +32,7 @@ void printCentered(string text) {
 void welcomePage() {
     system("cls");
 
-    string stars(getConsoleWidth(), '*'); 
+    string stars(getConsoleWidth(), '*');
     cout << stars << endl;
 
     printCentered(" Welcome to Our Banking System ");
@@ -54,7 +52,7 @@ void welcomePage() {
 int main()
 {
 
-    try 
+    try
     {
         welcomePage();
 
@@ -81,10 +79,17 @@ int main()
             Validation::validate_name(split_data[1]);
             Validation::validate_password(split_data[2]);
             Validation::validate_balance(stod(split_data[3]));
-            //add new client data 
-            FileManager::addClient(client_data);
+            //para constructor
+            Client newClient(
+                stoi(split_data[0]),   // id
+                split_data[1],         // name
+                split_data[2],         // password
+                stod(split_data[3])    // balance
+            );
 
-            FilesHelper::saveLastId("ClientsLastId.txt", stoi( split_data[0]) );
+            FileManager::addClient(newClient);
+
+            FilesHelper::saveLastId("ClientsLastId.txt", stoi(split_data[0]));
             int lastId = FilesHelper::getLast("ClientsLastId.txt");
             cout << "Last saved ID = " << lastId << endl;
         }
@@ -92,7 +97,7 @@ int main()
         {
             cout << "invalid input :";
         }
-       
+
     }
 
     catch (const invalid_argument& e) {
