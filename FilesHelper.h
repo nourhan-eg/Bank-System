@@ -68,6 +68,51 @@ public:
             admin.Display_info();
         }
     }
+
+    //get employees method
+    static void getEmployees(){
+        ifstream file("Employee.txt");
+        string line;
+
+        // if the file isn't open
+        if(!file.is_open()){
+
+            // throw error
+            return; 
+        }
+
+
+        while(getline(file, line)){
+            if(line.empty()) continue;
+
+            Employees employees = MyParser::parseToEmployees(line);
+            
+            employees.Display_info();
+        }
+    }
+
+    //clear file method
+    static void clearFile(const string& fileName, const string& lastIdFile){
+        // open fileName using truncate (trunc) to delete all the previous contents if the file exist
+        // if the file doesn't exist it will create a new empty file
+        ofstream outFile(fileName, ios::trunc);
+        if(!outFile){
+
+            cerr << "Error: Cann't open file!" << fileName << endl;
+        }
+        outFile.close();
+
+        // open lastIdFile using truncate (trunc) to delete all the previous contents if the file exist
+        // if the file doesn't exist it will create a new empty file
+        ofstream outFile(lastIdFile, ios::trunc);
+        if(!outFile){
+
+            cerr << "Error: Cann't open file!" << lastIdFile << endl;
+        }
+        outFile.close();
+        
+    }
+
 };
 
 #endif

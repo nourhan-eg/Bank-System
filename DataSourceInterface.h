@@ -12,7 +12,7 @@ public:
     DataSourceInterface()=default;
     ~DataSourceInterface()=default;
 
-    // abstracted methods
+    //abstracted methods
     virtual void addClient(const Client& client) const = 0;
     virtual void getAllClients() const = 0;
     virtual void removeAllClients() const = 0;

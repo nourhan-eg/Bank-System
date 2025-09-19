@@ -3,6 +3,7 @@
 #include <iostream>
 #include <fstream>
 #include <string>
+#include <vector>  
 #include"Person.h"
 #include "Employee.h"
 #include"Validation.h"
@@ -61,9 +62,99 @@ public:
                 // return new emad obj(return type is ptr)
                 return new Employee(emad);
             }
-            else return nullptr;
         }
+        
+        return nullptr;
     }
+    
+    //show all clients in Clients.txt
+    void listClient(){
+
+        ifstream inFile("Clients.txt");
+
+        if(!inFile.is_open()){
+
+            cout << "Error: cann't open Clients.txt" << endl;
+            return;
+
+        }
+
+        cout << "---- Clients List ----" << endl;
+
+
+            int id;
+            string name, password;
+            double balance;
+
+        while(inFile >> id >> name >> password >> balance){
+
+            cout << "ID: " << id
+                 << " | Name: " << name
+                 << " | Password: " << password
+                 << " | Balance: " << balance
+                 << endl;
+        }
+
+        inFile.close();
+        cout << "-------------------------" << endl;
+    }
+
+    //edit employee
+    void editEmployee(int id, const string& name, const string& password, double salary) {
+        ifstream inFile("Employee.txt");
+        if (!inFile.is_open()) {
+            cout << "Error: Cannot open Employee.txt" << endl;
+            return;
+        }
+
+    vector<string> lines;
+    string line;
+    bool found = false;
+
+    // Read all employees
+    while (getline(inFile, line)) {
+
+        if (line.empty()) continue;
+
+        Employee employee = MyParser::parseToEmployee(line);
+
+        if (employee.get_id() == id) {
+            // Update with new values
+            employee.set_name(name);
+            employee.set_password(password);
+            employee.set_salary(salary);
+
+            // Save updated record as string
+            line = to_string(employee.get_id()) + " " + employee.get_name() + " " +
+                   employee.get_password() + " " + to_string(employee.get_salary());
+
+            found = true;
+        }
+        lines.push_back(line);
+    }
+    inFile.close();
+
+    if (!found) {
+        cout << "Employee with ID " << id << " not found." << endl;
+        return;
+    }
+
+    // Rewrite file with updated data
+    ofstream outFile("Employee.txt", ios::trunc);
+    if (!outFile.is_open()) {
+
+        cout << "Error: Cannot write to Employee.txt" << endl;
+        return;
+    }
+    
+    for (const string& l : lines) {
+        outFile << l << '\n';
+    }
+
+    cout << "Employee with ID " << id << " updated successfully." << endl;
+}
+
+    
 
     string Display_info() {
 

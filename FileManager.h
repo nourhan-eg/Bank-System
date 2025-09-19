@@ -7,6 +7,25 @@ using namespace std;
 
 class FileManager:public DataSourceInterface
 {
+private:
+
+	//clear files method
+    static void clearFile(const string& fileName){
+
+    // open file using truncate (trunc) to delete all the previous contents if the file exist,
+    // if the file doesn't exist it will create a new empty file
+
+       ofstream file(fileName, ios::truc);
+
+       if(!file.is_open()){
+
+        cout << "Error: cann't open! " << fileName << endl;
+
+       }
+
+       file.close();
+    }
+
 public:
 
 	//add client method
@@ -63,6 +82,24 @@ public:
 
     }
 
-};
+    //remove/empty clients file
+    static void removeAllClients(const string& clientsFile){
+
+        clearFile(clientsFile);
+    }
+
+    //remove/empty employees file
+    static void removeAllEmployees(const string& employeesFile){
+
+        clearFile(employeesFile);
+    }
+
+    //remove/empty admins file
+    static void removeAllAdmins(const string& adminsFile){
+
+        clearFile(adminsFile);
+    }
+
+};   
 
 
