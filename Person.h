@@ -53,11 +53,10 @@ public:
 
     //Methods
     string Display_info() {
-
-	return "ID: " + to_string(id)
-		+ "\nName: " + name
-		+ "\nPassword: " + password + "\n";
-	}
+        return "ID: " + to_string(id) +
+               "\nName: " + name +
+               "\nPassword: " + string(password.size(), '*');  // password will be hashed :)
+    }
 
 };
 
