@@ -19,7 +19,7 @@ private:
 
         if (!file.is_open()) {
 
-            cout << "Error: cann't open! " << fileName << endl;
+            cout << "Error: can not open! " << fileName << endl;
 
         }
 

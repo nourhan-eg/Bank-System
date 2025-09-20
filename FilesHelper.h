@@ -123,7 +123,7 @@ public:
         ofstream outFile(fileName, ios::trunc);
         if(!outFile){
 
-            cerr << "Error: Cann't open file!" << fileName << endl;
+            cerr << "Error: can not open file!" << fileName << endl;
         }
         outFile.close();
 
@@ -132,7 +132,7 @@ public:
         ofstream outFile(lastIdFile, ios::trunc);
         if(!outFile){
 
-            cerr << "Error: Cann't open file!" << lastIdFile << endl;
+            cerr << "Error: can npt open file!" << lastIdFile << endl;
         }
         outFile.close();
         

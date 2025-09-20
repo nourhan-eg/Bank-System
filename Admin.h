@@ -93,7 +93,7 @@ void addEmployee(Employee& employee) {
 
         if(!inFile.is_open()){
 
-            cout << "Error: cann't open Clients.txt" << endl;
+            cout << "Error: can not open Clients.txt" << endl;
             return;
 
         }
