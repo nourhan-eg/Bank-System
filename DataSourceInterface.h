@@ -16,6 +16,8 @@ public:
     virtual void addClient(const Client& client) = 0;
     virtual void getAllClients() const = 0;
     virtual void removeAllClients() = 0;
+    virtual void getAllEmployees() =0;
+    virtual void getAllAdmins() =0;
 
     // Employee methods
     virtual void addEmployee(const Employee& employee) = 0;

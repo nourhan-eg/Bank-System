@@ -92,6 +92,29 @@ public:
         }
     }
 
+   // get Clients method
+    static void getClients()
+    {
+        ifstream file("Clients.txt");
+        string line;
+
+        if (!file.is_open())
+        {
+            return;
+        }
+
+        while (getline(file, line))
+        {
+            if (line.empty()) continue; 
+
+            Client client = MyParser::parseToClient(line);
+
+            client.Display_info();
+        }
+
+        file.close();
+    }
+
     //clear file method
     static void clearFile(const string& fileName, const string& lastIdFile)
     {

@@ -66,6 +66,25 @@ public:
         
         return nullptr;
     }
+
+    //add employee
+
+void addEmployee(Employee& employee) {
+    ofstream outFile("Employee.txt", ios::app); // append mode cus we went to add a new employee.
+    if (!outFile.is_open()) {
+        cout << "Error: Cannot open Employee.txt" << endl;
+        return;
+    }
+
+    outFile << employee.get_id() << " "
+            << employee.get_name() << " "
+            << employee.get_password() << " "
+            << employee.get_Salary() << endl;
+
+    outFile.close();
+    cout << "Employee added successfully." << endl;
+}
+
     
     //show all clients in Clients.txt
     void listClient(){

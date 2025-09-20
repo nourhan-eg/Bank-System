@@ -81,6 +81,33 @@ public:
         return nullptr;
     }
 
+    //list clients
+
+    void listClient() {
+        ifstream file("Clients.txt");
+        string line;
+
+        if (!file.is_open()) {
+            cout << "Error: could not open Clients.txt\n";
+            return;
+        }
+
+        bool empty = true;
+        while (getline(file, line)) {
+            if (line.empty()) continue;
+
+            Client client = MyParser::parseToClient(line);
+            cout << client.Display_info() << "\n";  
+            empty = false;
+        }
+
+        if (empty) {
+            cout << "No clients found in the system.\n";
+        }
+
+        file.close();
+    }
+
     // edit client info
     void editClient(int id, string name, string password, double balance) {
         ifstream infile("Clients.txt");

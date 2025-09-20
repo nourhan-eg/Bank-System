@@ -42,6 +42,24 @@ public:
         }
     }
 
+    // Add admin method
+
+    void addAdmin(const Admin& admin) override
+    {
+        fstream adminsFile("Admins.txt", ios::app);
+
+        if (adminsFile.is_open()) {
+            adminsFile << admin.toString() << "\n"; 
+            cout << "Admin saved successfully" << "\n";
+            adminsFile.close();
+
+            FilesHelper::saveLastId("LastAdminId.txt", admin.getId());
+        }
+        else {
+            cout << "Error: could not open Admins.txt" << endl;
+        }
+    }
+
     // get methods
 
     void getAllClients() {
