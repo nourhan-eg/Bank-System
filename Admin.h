@@ -59,11 +59,13 @@ public:
             
             Employee emad = MyParser::parseToEmployee(line);
             if(emad.get_id() == id){
-                // return new emad obj(return type is ptr)
+
+                file.close();
                 return new Employee(emad);
             }
         }
-        
+
+        cout << "Employee with ID " << id << " not found.\n";
         return nullptr;
     }
 
@@ -76,10 +78,8 @@ void addEmployee(Employee& employee) {
         return;
     }
 
-    outFile << employee.get_id() << " "
-            << employee.get_name() << " "
-            << employee.get_password() << " "
-            << employee.get_Salary() << endl;
+    // use toString() 
+    outFile << employee.toString() << endl;
 
     outFile.close();
     cout << "Employee added successfully." << endl;
@@ -98,20 +98,17 @@ void addEmployee(Employee& employee) {
 
         }
 
-        cout << "---- Clients List ----" << endl;
+        cout << "--- Clients List ---" << endl;
 
+            string line;
+    
+        while (getline(inFile, line)) {
 
-            int id;
-            string name, password;
-            double balance;
+        if (line.empty()) continue;
 
-        while(inFile >> id >> name >> password >> balance){
+        Client client = MyParser::parseToClient(line);
+        cout << client.Display_info() << endl;
 
-            cout << "ID: " << id
-                 << " | Name: " << name
-                 << " | Password: " << password
-                 << " | Balance: " << balance
-                 << endl;
         }
 
         inFile.close();
@@ -144,11 +141,10 @@ void addEmployee(Employee& employee) {
             employee.set_Salary(salary);
 
             // Save updated record as string
-            line = to_string(employee.get_id()) + " " + employee.get_name() + " " +
-                   employee.get_password() + " " + to_string(employee.get_Salary());
+            line = employee.toString();
 
             found = true;
-        }
+        }       
         lines.push_back(line);
     }
     inFile.close();
@@ -170,15 +166,29 @@ void addEmployee(Employee& employee) {
         outFile << l << '\n';
     }
 
-    cout << "Employee with ID " << id << " updated successfully." << endl;
+    cout << "Employee with ID " << id << " updated successfully."
+        <<endl
+            << "✅ Thank you! The employee record has been updated." << endl;
 }
 
     
+    string toString() const {
 
-    string Display_info() {
+    return to_string(id) 
+        + "|"
+            + name + "|" 
+                + password 
+                    + "|" 
+                        + to_string(salary);
+    
+    }
+
+    string Display_info() const {
 
 	return  "Admin info \n"+Person::Display_info()  
-		+ "\nSalary: " + to_string(salary) + "\n";
+		+ "\nSalary: " 
+            + to_string(salary) 
+                + "\n";
 	}
  
 
