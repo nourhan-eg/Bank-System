@@ -58,7 +58,8 @@ public:
             if(line.empty()) continue;
             
             Employee emad = MyParser::parseToEmployee(line);
-            if(emad.get_id() == id){
+            if(emad.get_id() == id)
+            {
                 // return new emad obj(return type is ptr)
                 return new Employee(emad);
             }
