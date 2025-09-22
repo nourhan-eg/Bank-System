@@ -107,11 +107,12 @@ void withdraw(double amount)
 
   // Display_info Method
 
- string Display_info()
- {
-      return "Client info \n"+Person::Display_info()
-             +"Balance: "+to_string(balance)+"\n";
- }
+  string Display_info () const {
+    return "Client info \n"
+      +Person::Display_info()
+        +"Balance: "+to_string(balance)
+          +"\n";
+  }
  // Convert client data into a single line string for saving in client.txt file 
  string toString() const {
 
