@@ -95,19 +95,19 @@ public:
     }
     
     //remove/empty clients file
-    static void removeAllClients(const string& clientsFile) {
+     void removeAllClients(const string& clientsFile) {
 
         clearFile(clientsFile);
     }
 
     //remove/empty employees file
-    static void removeAllEmployees(const string& employeesFile) {
+     void removeAllEmployees(const string& employeesFile) {
 
         clearFile(employeesFile);
     }
 
     //remove/empty admins file
-    static void removeAllAdmins(const string& adminsFile) {
+     void removeAllAdmins(const string& adminsFile) {
 
         clearFile(adminsFile);
     }

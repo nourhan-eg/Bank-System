@@ -2,18 +2,18 @@
 #define DATASOURCEINTERFACE_H
 
 #pragma once
-#include "Admin.h"
-#include "Employee.h"
-#include "Client.h"
-
+// Forward declarations 
+class Client;
+class Admin;
+class Employee;
 class DataSourceInterface
 {
 public:
     DataSourceInterface() = default;
-    ~DataSourceInterface() = default;
+     virtual ~DataSourceInterface() = default; // virtual destructor
 
     //abstracted methods
-    
+
     //add methods
     virtual void addClient(const Client& client) = 0;
     virtual void addAdmin(const Admin& admin) const=0;

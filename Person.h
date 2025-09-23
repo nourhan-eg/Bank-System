@@ -47,11 +47,11 @@ public:
 
     //Getters
     int get_id() const { return id; }
-    const string& get_name() { return name; }
-	const string& get_password() { return password; }
+    const string& get_name() const { return name; }
+	const string& get_password() const { return password; }
 
     //Methods
-    string Display_info() {
+    string Display_info() const {
         return "ID: " + to_string(id) +
                "\nName: " + name +
                "\nPassword: " + string(password.size(), '*');  // password will be hashed :)

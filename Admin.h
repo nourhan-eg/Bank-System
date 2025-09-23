@@ -57,7 +57,7 @@ public:
     cout << "Client added successfully." << endl;
     } 
 
-     //search ckient method 
+     //search client method 
      Client* searchClient(int id)
      {
         ifstream file("Clients.txt");

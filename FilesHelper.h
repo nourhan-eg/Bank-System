@@ -48,7 +48,7 @@ public:
         }
     }
    //save client method
-    static void saveClient(Client c)
+    static void saveClient(const Client & c)
     {
         string fileName = "clients.txt";  
         ofstream file(fileName, ios::app);  
@@ -61,7 +61,7 @@ public:
         
     }
     //save employee method
-    static void saveEmployee(string fileName, string lastIdFile, Employee e)
+    static void saveEmployee(string fileName, string lastIdFile, const Employee& e)
     {
            ofstream file(fileName, ios::app);
            if(file.is_open())
@@ -70,7 +70,7 @@ public:
               file << empData << endl;
               file.close();
           }
-          
+
          saveLastId(lastIdFile, e.getId());
     }
     
