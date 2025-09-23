@@ -1,6 +1,9 @@
 #pragma once
 #include<iostream>
 #include<fstream>
+#include "Client.h"
+#include "Employee.h"
+#include "Admin.h"
 #include"DataSourceInterface.h"
 #include "FilesHelper.h"
 using namespace std;

@@ -7,7 +7,7 @@
 #include "Validation.h"
 #include <iostream> 
 #include <string>
-#include"FileManager.h"
+class FileManager;
 #include "Client.h"
 using namespace std;
 

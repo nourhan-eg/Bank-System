@@ -7,6 +7,8 @@
 #include <fstream>
 #include <string>
 #include "Admin.h"
+#include "Client.h"
+#include "Employee.h"
 #include "MyParser.h"
 using namespace std;
 
@@ -148,20 +150,20 @@ public:
         // open fileName using truncate (trunc) to delete all the previous contents if the file exist
         // if the file doesn't exist it will create a new empty file
         ofstream outFile1(fileName, ios::trunc);
-        if(!outFile){
+        if(!outFile1){
 
             cerr << "Error: can not open file!" << fileName << endl;
         }
-        outFile.close();
+        outFile1.close();
 
         // open lastIdFile using truncate (trunc) to delete all the previous contents if the file exist
         // if the file doesn't exist it will create a new empty file
         ofstream outFile2(lastIdFile, ios::trunc);
-        if(!outFile){
+        if(!outFile2){
 
             cerr << "Error: can npt open file!" << lastIdFile << endl;
         }
-        outFile.close();
+        outFile2.close();
         
     }
 

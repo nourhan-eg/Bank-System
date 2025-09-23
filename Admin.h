@@ -8,6 +8,7 @@
 #include"Person.h"
 #include "Employee.h"
 #include"Validation.h"
+#include "Client.h"
 #include "MyParser.h"
 
 class Admin : public Person

@@ -3,9 +3,9 @@
 
 #pragma once
 // Forward declarations 
-class Client;
-class Admin;
-class Employee;
+#include "Client.h"
+#include "Employee.h"
+#include "Admin.h"
 class DataSourceInterface
 {
 public:

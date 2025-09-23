@@ -7,9 +7,9 @@
 #include <iostream> 
 #include <sstream> 
 #include <string>
-#include "Admin.h"
-#include "Employee.h"
-#include "Client.h"
+class Client;
+class Employee;
+class Admin;
 using namespace std;
 
 class MyParser
