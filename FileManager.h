@@ -29,7 +29,7 @@ private:
 public:
 
     //add client method
-    static void addClient(const Client& client)
+     void addClient(const Client& client)
     {
         fstream clientsFile("Clients.txt", ios::app);
         if (clientsFile.is_open()) {
@@ -41,49 +41,7 @@ public:
             cout << "Error: could not open Clients.txt\n";
         }
     }
-
-    // Add admin method
-
-    void addAdmin(const Admin& admin) override
-    {
-        fstream adminsFile("Admins.txt", ios::app);
-
-        if (adminsFile.is_open()) {
-            adminsFile << admin.toString() << "\n"; 
-            cout << "Admin saved successfully" << "\n";
-            adminsFile.close();
-
-            FilesHelper::saveLastId("LastAdminId.txt", admin.getId());
-        }
-        else {
-            cout << "Error: could not open Admins.txt" << endl;
-        }
-    }
-
-    // get methods
-
-    void getAllClients() {
-        // I will make the simple choices
-        // I hope it's the right ones
-        // cus we already have a similar function that does the job
-        // I need to learn how to program =(
-
-
-        //FilesHelper::getClients();
-    }
-
-    void getAllEmployees() {
-        // I miss emad <3
-
-        FilesHelper::getEmployees();
-    }
-
-    void getAllAdmins() {
-
-        FilesHelper::getAdmins();
-
-    }
-
+    
     // Add new employee 
     void addEmployee(const Employee& employee) 
     {
@@ -102,6 +60,40 @@ public:
 
     }
 
+    // Add admin method
+    void addAdmin(const Admin& admin) override
+    {
+        fstream adminsFile("Admins.txt", ios::app);
+
+        if (adminsFile.is_open()) {
+            adminsFile << admin.toString() << "\n"; 
+            cout << "Admin saved successfully" << "\n";
+            adminsFile.close();
+
+            FilesHelper::saveLastId("LastAdminId.txt", admin.getId());
+        }
+        else {
+            cout << "Error: could not open Admins.txt" << endl;
+        }
+    }
+
+    // get methods
+    void getAllClients() {
+        FilesHelper::getClients();
+    }
+
+    void getAllEmployees() {
+        // I miss emad <3
+
+        FilesHelper::getEmployees();
+    }
+
+    void getAllAdmins() {
+
+        FilesHelper::getAdmins();
+
+    }
+    
     //remove/empty clients file
     static void removeAllClients(const string& clientsFile) {
 

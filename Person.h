@@ -46,7 +46,7 @@ public:
     }
 
     //Getters
-    int get_id() { return id; }
+    int get_id() const { return id; }
     const string& get_name() { return name; }
 	const string& get_password() { return password; }
 

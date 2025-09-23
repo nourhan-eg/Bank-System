@@ -18,7 +18,6 @@ private:
     // Attributes
     double salary;
 
-
 public:
     // Parameterized Constructor
     Employee(int id, const string& name, const string& password, double salary)

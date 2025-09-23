@@ -47,28 +47,56 @@ public:
             return 0;
         }
     }
-    //get admin method
-    static void getAdmins()
+   //save client method
+    static void saveClient(Client c)
     {
-        ifstream file("Admins.txt");
+        string fileName = "clients.txt";  
+        ofstream file(fileName, ios::app);  
+        if (file.is_open()) {
+           
+            string clientData = c.toString();  
+            file << clientData << endl;  
+            file.close();  
+        }
+        
+    }
+    //save employee method
+    static void saveEmployee(string fileName, string lastIdFile, Employee e)
+    {
+           ofstream file(fileName, ios::app);
+           if(file.is_open())
+          {
+              string empData = e.toString();
+              file << empData << endl;
+              file.close();
+          }
+          
+         saveLastId(lastIdFile, e.getId());
+    }
+    
+    // get Clients method
+    static void getClients()
+    {
+        ifstream file("Clients.txt");
         string line;
 
-        // if the file isn't open
-        if(!file.is_open()){
-
-            // throw error
-            return; // get tf out
+        if (!file.is_open())
+        {
+            return;
         }
 
-        while(getline(file, line)){
-            if(line.empty()) continue;
+        while (getline(file, line))
+        {
+            if (line.empty()) continue; 
 
-            Admin admin = MyParser::parseToAdmin(line);
-            
-            admin.Display_info();
+            Client client = MyParser::parseToClient(line);
+
+            client.Display_info();
         }
+
+        file.close();
     }
-
+    
     //get employees method
     static void getEmployees()
     {
@@ -92,27 +120,26 @@ public:
         }
     }
 
-   // get Clients method
-    static void getClients()
+    //get admin method
+    static void getAdmins()
     {
-        ifstream file("Clients.txt");
+        ifstream file("Admins.txt");
         string line;
 
-        if (!file.is_open())
-        {
-            return;
+        // if the file isn't open
+        if(!file.is_open()){
+
+            // throw error
+            return; // get tf out
         }
 
-        while (getline(file, line))
-        {
-            if (line.empty()) continue; 
+        while(getline(file, line)){
+            if(line.empty()) continue;
 
-            Client client = MyParser::parseToClient(line);
-
-            client.Display_info();
+            Admin admin = MyParser::parseToAdmin(line);
+            
+            admin.Display_info();
         }
-
-        file.close();
     }
 
     //clear file method
@@ -120,7 +147,7 @@ public:
     {
         // open fileName using truncate (trunc) to delete all the previous contents if the file exist
         // if the file doesn't exist it will create a new empty file
-        ofstream outFile(fileName, ios::trunc);
+        ofstream outFile1(fileName, ios::trunc);
         if(!outFile){
 
             cerr << "Error: can not open file!" << fileName << endl;
@@ -129,7 +156,7 @@ public:
 
         // open lastIdFile using truncate (trunc) to delete all the previous contents if the file exist
         // if the file doesn't exist it will create a new empty file
-        ofstream outFile(lastIdFile, ios::trunc);
+        ofstream outFile2(lastIdFile, ios::trunc);
         if(!outFile){
 
             cerr << "Error: can npt open file!" << lastIdFile << endl;

@@ -1,5 +1,6 @@
 #ifndef ADMIN_H
 #define ADMIN_H
+#pragma once
 #include <iostream>
 #include <fstream>
 #include <string>
@@ -8,8 +9,6 @@
 #include "Employee.h"
 #include"Validation.h"
 #include "MyParser.h"
-
-#pragma once
 
 class Admin : public Person
 {
@@ -42,56 +41,42 @@ public:
     double get_salary() {return salary;}
 
     //Methods
+    //add client method 
+    void addClient(Client& client) 
+    {
+        ofstream outFile("Clients.txt", ios::app);
 
+        if (!outFile.is_open())
+       {
+           cout << "Error: Cannot open Clients.txt" << endl;
+           return;
+       }
 
-    // search for an employee with id
-    Employee* searchEmployee(int id){
-        ifstream file("Employee.txt");
+    outFile << client.toString() << endl;
+    outFile.close();
+    cout << "Client added successfully." << endl;
+    } 
+
+     //search ckient method 
+     Client* searchClient(int id)
+     {
+        ifstream file("Clients.txt");
         string line;
-
-        // get tf out case
-        if(!file.is_open()) return nullptr;
-
-
-        while(getline(file, line))
-        {
-            if(line.empty()) continue;
+        if (!file.is_open()) return nullptr;
+        while (getline(file, line)) {
+            if (line.empty()) continue;
             
-            Employee emad = MyParser::parseToEmployee(line);
-<<<<<<< HEAD
-            if(emad.get_id() == id){
-
+            Client cl = MyParser::parseToClient(line);
+            if (cl.get_id() == id) {
                 file.close();
-=======
-            if(emad.get_id() == id)
-            {
-                // return new emad obj(return type is ptr)
->>>>>>> 465daab2cc74a4a02a0f9fdbccc05451679135fb
-                return new Employee(emad);
+                return new Client(cl);
             }
         }
-
-        cout << "Employee with ID " << id << " not found.\n";
+        file.close();
+        cout << "Client with ID " << id << " not found.\n";
         return nullptr;
-    }
+     }
 
-    //add employee
-
-void addEmployee(Employee& employee) {
-    ofstream outFile("Employee.txt", ios::app); // append mode cus we went to add a new employee.
-    if (!outFile.is_open()) {
-        cout << "Error: Cannot open Employee.txt" << endl;
-        return;
-    }
-
-    // use toString() 
-    outFile << employee.toString() << endl;
-
-    outFile.close();
-    cout << "Employee added successfully." << endl;
-}
-
-    
     //show all clients in Clients.txt
     void listClient(){
 
@@ -121,7 +106,54 @@ void addEmployee(Employee& employee) {
         cout << "-------------------------" << endl;
     }
 
-    //edit employee
+    //edit client method 
+    void editClient(int id, string name, string password, double balance)
+    {
+
+    }
+
+    //add employee
+    void addEmployee(Employee& employee) {
+       ofstream outFile("Employee.txt", ios::app); // append mode cus we went to add a new employee.
+       if (!outFile.is_open()) {
+        cout << "Error: Cannot open Employee.txt" << endl;
+        return;
+       }
+
+      // use toString() 
+      outFile << employee.toString() << endl;
+
+      outFile.close();
+      cout << "Employee added successfully." << endl;
+    }
+
+    // search for an employee with id
+    Employee* searchEmployee(int id)
+    {
+        ifstream file("Employee.txt");
+        string line;
+
+        // get tf out case
+        if(!file.is_open()) return nullptr;
+
+
+        while(getline(file, line))
+        {
+            if(line.empty()) continue;
+            
+            Employee emad = MyParser::parseToEmployee(line);
+            if(emad.get_id() == id)
+            {
+                // return new emad obj(return type is ptr)
+                return new Employee(emad);
+            }
+        }
+
+        cout << "Employee with ID " << id << " not found.\n";
+        return nullptr;
+    }
+
+    //edit employee method 
     void editEmployee(int id, const string& name, const string& password, double salary) {
         ifstream inFile("Employee.txt");
         if (!inFile.is_open()) {
@@ -175,8 +207,27 @@ void addEmployee(Employee& employee) {
     cout << "Employee with ID " << id << " updated successfully."
         <<endl
             << "✅ Thank you! The employee record has been updated." << endl;
-}
+    }
+    //list employee method 
+    void listEmployee()
+    {
+        ifstream inFile("Employee.txt");
+        if (!inFile.is_open()) {
+            cout << "Error: can not open Employee.txt" << endl;
+            return;
+        }
+        cout << "--- Employees List ---" << endl;
+        string line;
 
+        while (getline(inFile, line)) {
+            if (line.empty()) continue;
+            Employee employee = MyParser::parseToEmployee(line);
+            cout << employee.Display_info() << endl;
+        }
+
+        inFile.close();
+        cout << "-------------------------" << endl;
+    }
     
     string toString() const {
 
@@ -189,7 +240,7 @@ void addEmployee(Employee& employee) {
     
     }
 
-    string Display_info() const {
+    string Display_info() {
 
 	return  "Admin info \n"+Person::Display_info()  
 		+ "\nSalary: " 
