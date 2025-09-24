@@ -73,7 +73,7 @@ public:
               file.close();
           }
 
-         saveLastId(lastIdFile, e.getId());
+         saveLastId(lastIdFile, e.get_id());
     }
     
     // get Clients method

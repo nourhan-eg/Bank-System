@@ -1,8 +1,8 @@
 #ifndef EMPLOYEE_H
 #define EMPLOYEE_H
 
-#pragma once
-
+#include <vector>
+#include <fstream>
 #include "Person.h" 
 #include "Validation.h"
 #include <iostream> 
@@ -110,7 +110,7 @@ public:
     // edit client info
     void editClient(int id, string name, string password, double balance) {
         ifstream infile("Clients.txt");
-        vector<Client> clients;
+        vector<Client> client;
         string line;
 
         if (!infile.is_open()) {
@@ -123,7 +123,7 @@ public:
         while (getline(infile, line)) {
 
             if (line.empty()) continue;
-            clients.push_back(MyParser::parseToClient(line));
+            client.push_back(MyParser::parseToClient(line));
 
         }
 
@@ -131,7 +131,7 @@ public:
 
         // search and update
         bool found = false;
-        for (auto& client : clients) {
+        for (auto& client : client) {
             if (client.get_id() == id) {
                 client.set_name(name);
                 client.set_password(password);
@@ -148,7 +148,7 @@ public:
 
         // rewrite file
         ofstream outfile("Clients.txt", ios::trunc);
-        for (auto& client : clients) {
+        for (auto& client : client) {
             outfile << client.toString() << "\n";
         }
         outfile.close();

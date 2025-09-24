@@ -16,7 +16,7 @@ public:
 
     //add methods
     virtual void addClient(const Client& client) = 0;
-    virtual void addAdmin(const Admin& admin) const=0;
+    virtual void addAdmin(const Admin& admin) =0;
     virtual void addEmployee(const Employee& employee) = 0;
     //get methods
     virtual void getAllClients() const = 0;

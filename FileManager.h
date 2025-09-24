@@ -1,4 +1,4 @@
-#pragma once
+//#pragma once
 #include<iostream>
 #include<fstream>
 #include "Client.h"
@@ -73,7 +73,7 @@ public:
             cout << "Admin saved successfully" << "\n";
             adminsFile.close();
 
-            FilesHelper::saveLastId("LastAdminId.txt", admin.getId());
+            FilesHelper::saveLastId("LastAdminId.txt", admin.get_id());
         }
         else {
             cout << "Error: could not open Admins.txt" << endl;
