@@ -114,7 +114,11 @@ int main()
             else if (person == "admin" || person == "Admin")
             {
                 string admin_data;
+<<<<<<< HEAD
                 cout << "Enter admin data in format: id|name|password|balance : ";
+=======
+                cout << "Enter Admin data in format: id|name|password|balance : ";
+>>>>>>> 735011b106415664b0c3a617f79effcd144d3db5
                 getline(cin, admin_data);
                 //there are only one admin in the system
 
@@ -154,7 +158,11 @@ int main()
             else if (person == "employee" || person == "Employee")
             {
                 string employee_data;
+<<<<<<< HEAD
                 cout << "Enter employee data in format: id|name|password|balance : ";
+=======
+                cout << "Enter Admin data in format: id|name|password|balance : ";
+>>>>>>> 735011b106415664b0c3a617f79effcd144d3db5
                 getline(cin, employee_data);
 
                 if (employee_data.empty()) {

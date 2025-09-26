@@ -1,9 +1,11 @@
 #ifndef CLIENT_H
 #define CLIENT_H
-
+#include"Person.h"
+#include<iostream>
 #include <string>
-#include "Person.h"
-#include "Validation.h"
+#include"Validation.h"
+
+#pragma once
 
 class Client:public Person
 {
@@ -44,11 +46,11 @@ void deposit(double amount)
 {
      if(amount>0){
         balance+=amount;
-        cout << "Deposit successful, New balance: " << balance << "✅" << "\n";
+        cout << "Deposit successful, New balance: " << balance << " !" << "\n";
 
       }
      else
-        cout<< "Invalid deposit amount ❌\n";
+        cout<< "Invalid deposit amount !!\n";
 }
 
 //Withdraw Method
@@ -57,13 +59,13 @@ void withdraw(double amount)
 {
   if(amount<=0)
   {
-    cout << "Invalid withdraw amount ❌\n";
+    cout << "Invalid withdraw amount !!\n";
     return; 
   }
   
   if(amount>balance)
   {
-     cout<<"Insufficient balance to withdraw ❌\n";
+     cout<<"Insufficient balance to withdraw !!\n";
      return;
   }
 
@@ -73,7 +75,7 @@ void withdraw(double amount)
       Validation::validate_balance(balance);
       
       cout << "Withdrawn: " << amount 
-     << " ✅\nNew balance: " << balance << "\n";
+     << " \nNew balance: " << balance << "\n";
 
   }
 
@@ -85,20 +87,20 @@ void withdraw(double amount)
   {
     if(amount<=0)
     {
-        cout<<"Invalid transfer amount ❌\n";
+        cout<<"Invalid transfer amount !!\n";
         return; 
     }
 
     else if (amount > balance) 
     {
-      cout << "Insufficient balance to transfer ❌\n";
+      cout << "Insufficient balance to transfer !!\n";
     } 
     else
     {
         balance-=amount;
         Validation::validate_balance(balance);
         recipient.balance+=amount;
-        cout << "Transferred: " << amount << " to " << recipient.name << "✅" 
+        cout << "Transferred: " << amount << " to " << recipient.name
           << "\nYour new balance: " << balance << "\n";
     }
 
