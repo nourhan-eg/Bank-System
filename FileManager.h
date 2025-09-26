@@ -13,7 +13,7 @@ class FileManager :public DataSourceInterface
 private:
 
     //clear files method
-    static void clearFile(const string& fileName) {
+     void clearFile(const string& fileName) {
 
         // open file using truncate (trunc) to delete all the previous contents if the file exist,
         // if the file doesn't exist it will create a new empty file

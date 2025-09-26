@@ -8,16 +8,15 @@
 #include <sstream> 
 #include <string>
 #include "Admin.h"
-class Client;
-class Employee;
-class Admin;
+#include "Employee.h"
+#include "Client.h"
 using namespace std;
 
 class MyParser
 {
 public:
 	//split method
-	static vector<string> split(string line)
+	static vector<string> split(const string& line)
 	{
 		vector<string> data;
 		stringstream ss(line);
@@ -31,7 +30,7 @@ public:
 	}
     
 	 // parse to client method 
-    static Client parseToClient(string line) {
+    static Client parseToClient(const string& line) {
         vector<string> parts = split(line);
 
         int id = stoi(parts[0]);       
@@ -42,7 +41,7 @@ public:
     }
     
 	// parse to employee method 
-    static Employee parseToEmployee(string line) {
+    static Employee parseToEmployee(const string& line) {
         vector<string> parts = split(line);
 
         int id = stoi(parts[0]);   
@@ -54,7 +53,7 @@ public:
     }
 
 	//parse to admin method  
-	static Admin parseToAdmin(const string line){
+	static Admin parseToAdmin(const string &line){
 
 		vector<string> parts = split(line);
 

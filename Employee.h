@@ -7,7 +7,8 @@
 #include "Validation.h"
 #include <iostream> 
 #include <string>
-class FileManager;
+#include"MyParser.h"
+#include "FileManager.h"
 #include "Client.h"
 using namespace std;
 
@@ -39,9 +40,17 @@ public:
     // methods
 
     // add new clients
-    void addClient(Client& client)
-    {  
-        FileManager::addClient(client);
+    static void addClient(const Client& client)
+    {
+        fstream clientsFile("Clients.txt", ios::app);
+        if (clientsFile.is_open()) {
+            clientsFile << client.toString() << "\n";
+            cout << "Client saved successfully ✅\n";
+            clientsFile.close();
+        }
+        else {
+            cout << "Error: could not open Clients.txt ❌\n";
+        }
     }
 
     // Convert employee data into a single line string for saving in Employee.txt
