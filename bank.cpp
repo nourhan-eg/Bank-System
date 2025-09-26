@@ -1,31 +1,32 @@
-#include<string>
-#include<sstream>
-#include<iostream>
+#include <iostream>
+#include <string>
 #include <windows.h>
 using namespace std;
 
-#include"Client.h"
-#include"Admin.h"
-#include"Employee.h"
-#include"Validation.h"
+#include "Client.h"
+#include "Admin.h"
+#include "Employee.h"
+#include "Validation.h"
 #include "FilesHelper.h"
 #include "MyParser.h"
-#include"FileManager.h"
+#include "FileManager.h"
+
 
 int getConsoleWidth() {
-    CONSOLE_SCREEN_BUFFER_INFO csbi;
+    CONSOLE_SCREEN_BUFFER_INFO CScreenBI;
     int columns;
-    GetConsoleScreenBufferInfo(GetStdHandle(STD_OUTPUT_HANDLE), &csbi);
-    columns = csbi.srWindow.Right - csbi.srWindow.Left + 1;
+    GetConsoleScreenBufferInfo(GetStdHandle(STD_OUTPUT_HANDLE), &CScreenBI);
+    columns = CScreenBI.srWindow.Right - CScreenBI.srWindow.Left + 1;
     return columns;
 }
 
-// تطبع النّص في النص
+// Print text centered in the console
 void printCentered(string text) {
     int width = getConsoleWidth();
     int pad = (width - text.size()) / 2;
     for (int i = 0; i < pad; i++) cout << " ";
     cout << text << endl;
+
 }
 
 // welcome page function
@@ -82,31 +83,33 @@ int main()
             if (Employee::searchClient(stoi(client_data.substr(0, client_data.find('|')))) != nullptr) {
                 cout << "A client with this ID already exists. Please use a different ID.\n";
                 return 1;
-
-                vector<string> split_data = MyParser::split(client_data);
-
-                if (split_data.size() < 4) {
-                    cout << " Invalid input format. Please use: id|name|password|balance\n";
-                    return 1;
-                }
-
-                Validation::validate_name(split_data[1]);
-                Validation::validate_password(split_data[2]);
-                Validation::validate_balance(stod(split_data[3]));
-                //para constructor
-                Client newClient(
-                    stoi(split_data[0]),   // id
-                    split_data[1],         // name
-                    split_data[2],         // password
-                    stod(split_data[3])    // balance
-                );
-
-                FileManager::addClient(newClient);
-
-                FilesHelper::saveLastId("ClientsLastId.txt", stoi(split_data[0]));
-                int lastId = FilesHelper::getLast("ClientsLastId.txt");
-                cout << "Last saved ID = " << lastId << endl;
             }
+
+            vector<string> split_data = MyParser::split(client_data);
+
+            if (split_data.size() < 4) {
+                cout << " Invalid input format. Please use: id|name|password|balance\n";
+                return 1;
+            }
+
+            Validation::validate_name(split_data[1]);
+            Validation::validate_password(split_data[2]);
+            Validation::validate_balance(stod(split_data[3]));
+            //para constructor
+            Client newClient(
+                stoi(split_data[0]),   // id
+                split_data[1],         // name
+                split_data[2],         // password
+                stod(split_data[3])    // balance
+            );
+
+            FileManager fileManager;
+            fileManager.addClient(newClient);
+
+            FilesHelper::saveLastId("ClientsLastId.txt", stoi(split_data[0]));
+            int lastId = FilesHelper::getLast("ClientsLastId.txt");
+            cout << "Last saved ID = " << lastId << endl;
+        }
 
             else if (person == "admin" || person == "Admin")
             {
@@ -128,13 +131,13 @@ int main()
                 vector<string> split_data = MyParser::split(admin_data);
 
                 if (split_data.size() < 4) {
-                    cout << " Invalid input format. Please use: id|name|password|balance\n";
+                    cout << " Invalid input format. Please use: id|name|password|salary\n";
                     return 1;
                 }
 
                 Validation::validate_name(split_data[1]);
                 Validation::validate_password(split_data[2]);
-                Validation::validate_balance(stod(split_data[3]));
+                Validation::validate_salary(stod(split_data[3]));
                 //para constructor
                 Admin newAdmin(
                     stoi(split_data[0]),   // id
@@ -143,7 +146,8 @@ int main()
                     stod(split_data[3])    // salary
                 );
 
-                FileManager::addAdmin(newAdmin);
+                FileManager fileManager;
+                fileManager.addAdmin(newAdmin);
 
             }
 
@@ -170,13 +174,13 @@ int main()
                 vector<string> split_data = MyParser::split(employee_data);
 
                 if (split_data.size() < 4) {
-                    cout << " Invalid input format. Please use: id|name|password|balance\n";
+                    cout << " Invalid input format. Please use: id|name|password|salary\n";
                     return 1;
                 }
 
                 Validation::validate_name(split_data[1]);
                 Validation::validate_password(split_data[2]);
-                Validation::validate_balance(stod(split_data[3]));
+                Validation::validate_salary(stod(split_data[3]));
                 //para constructor
                 Employee newEmployee(
                     stoi(split_data[0]),   // id
@@ -185,19 +189,16 @@ int main()
                     stod(split_data[3])    // salary
                 );
 
-                FileManager::addEmployee(newEmployee);
+                FileManager fileManager;
+                fileManager.addEmployee(newEmployee);
 
             }
             else
             {
                 cout << "invalid input :";
             }
-
-        }
     }
-
     catch (const invalid_argument& e) {
-
         cout << "Validation error: " << e.what() << endl;
     }
 

@@ -1,12 +1,13 @@
 #ifndef VALIDATION_H
 #define VALIDATION_H
-#include<iostream>
-using namespace std ;
-
-#pragma once
 
 #include <string>
 #include <stdexcept>
+#include <iostream>
+using namespace std;
+
+#pragma once
+
 class Validation
 {
 public:

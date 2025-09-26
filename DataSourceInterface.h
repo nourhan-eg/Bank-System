@@ -3,9 +3,9 @@
 
 #pragma once
 // Forward declarations 
-#include "Client.h"
-#include "Employee.h"
-#include "Admin.h"
+class Client;
+class Employee;
+class Admin;
 class DataSourceInterface
 {
 public:
@@ -16,7 +16,7 @@ public:
 
     //add methods
     virtual void addClient(const Client& client) = 0;
-    virtual void addAdmin(const Admin& admin) =0;
+    virtual void addAdmin(const Admin& admin) = 0;
     virtual void addEmployee(const Employee& employee) = 0;
     //get methods
     virtual void getAllClients() const = 0;

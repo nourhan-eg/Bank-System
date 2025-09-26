@@ -1,10 +1,9 @@
-//#pragma once
-#include<iostream>
-#include<fstream>
+#include <iostream>
+#include <fstream>
 #include "Client.h"
 #include "Employee.h"
 #include "Admin.h"
-#include"DataSourceInterface.h"
+#include "DataSourceInterface.h"
 #include "FilesHelper.h"
 using namespace std;
 
@@ -13,7 +12,7 @@ class FileManager :public DataSourceInterface
 private:
 
     //clear files method
-     void clearFile(const string& fileName) {
+     void clearFile(const string& fileName) const {
 
         // open file using truncate (trunc) to delete all the previous contents if the file exist,
         // if the file doesn't exist it will create a new empty file
@@ -32,7 +31,7 @@ private:
 public:
 
     //add client method
-    void addClient(const Client& client)
+    void addClient(const Client& client) override
     {
         fstream clientsFile("Clients.txt", ios::app);
         if (clientsFile.is_open()) {
@@ -46,7 +45,7 @@ public:
     }
     
     // Add new employee 
-    void addEmployee(const Employee& employee) 
+    void addEmployee(const Employee& employee) override 
     {
 
         fstream employeesFile("Employee.txt", ios::app);
@@ -81,38 +80,32 @@ public:
     }
 
     // get methods
-    void getAllClients() {
+    void getAllClients() const override {
         FilesHelper::getClients();
     }
 
-    void getAllEmployees() {
+    void getAllEmployees() const override {
         // I miss emad <3
-
         FilesHelper::getEmployees();
     }
 
-    void getAllAdmins() {
-
+    void getAllAdmins() override {
         FilesHelper::getAdmins();
-
     }
     
     //remove/empty clients file
-     void removeAllClients(const string& clientsFile) {
-
-        clearFile(clientsFile);
+     void removeAllClients() override {
+        clearFile("Clients.txt");
     }
 
     //remove/empty employees file
-     void removeAllEmployees(const string& employeesFile) {
-
-        clearFile(employeesFile);
+     void removeAllEmployees() const override {
+        clearFile("Employee.txt");
     }
 
     //remove/empty admins file
-     void removeAllAdmins(const string& adminsFile) {
-
-        clearFile(adminsFile);
+     void removeAllAdmins() const override {
+        clearFile("Admins.txt");
     }
 
 };

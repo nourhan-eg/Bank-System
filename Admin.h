@@ -1,14 +1,14 @@
 #ifndef ADMIN_H
 #define ADMIN_H
-#pragma once
-#include <iostream>
-#include <fstream>
+
 #include <string>
-#include <vector>  
-#include"Person.h"
+#include <iostream>
+#include <vector>
+#include <fstream>
+#include "Person.h"
 #include "Employee.h"
-#include"Validation.h"
 #include "Client.h"
+#include "Validation.h"
 #include "MyParser.h"
 
 class Admin : public Person
@@ -165,7 +165,8 @@ public:
 
     //add employee
     void addEmployee(const Employee& employee) {
-       ofstream outFile("Employee.txt", ios::app); // append mode cus we went to add a new employee.
+        const string filename = "Employee.txt";
+       ofstream outFile(filename, ios::app); // append mode cus we went to add a new employee.
        if (!outFile.is_open()) {
         cout << "Error: Cannot open Employee.txt ❌" << endl;
         return;
@@ -179,7 +180,7 @@ public:
     }
 
     // search for an employee with id
-    Employee* searchEmployee(int id)
+    static Employee* searchEmployee(int id)
     {
         ifstream file("Employee.txt");
         string line;
@@ -196,12 +197,12 @@ public:
         {
             if(line.empty()) continue;
             
-            Employee emad = MyParser::parseToEmployee(line);
-            if(emad.get_id() == id)
+            Employee e = MyParser::parseToEmployee(line);
+            if(e.get_id() == id)
             {
-                file.close(); // اللي اتفتح يتقفل 
-                // return new emad obj(return type is ptr)
-                return new Employee(emad);
+                file.close();
+                // return new e obj(return type is ptr)
+                return new Employee(e);
             }
         }
 

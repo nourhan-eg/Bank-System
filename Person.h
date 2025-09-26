@@ -1,18 +1,16 @@
 #ifndef PERSON_H
 #define PERSON_H
 
-#include <iostream>
 #include <string>
 #include "Validation.h"
-using namespace std;
 
 class Person {
 protected:
 
     //Attributes
     int id;
-    string name;
-    string password;
+    std::string name;
+    std::string password;
 
 public:
 
@@ -20,7 +18,7 @@ public:
     Person() = default;
     
     //Para. Constructor
-    Person(int id, const string& name, const string& password)
+    Person(int id, const std::string& name, const std::string& password)
     {
         set_id(id);
         set_name(name);
@@ -33,13 +31,13 @@ public:
     //Setters
     void set_id(int id) { this->id = id; }
     
-    void set_name(const string& name)
+    void set_name(const std::string& name)
     {
         Validation::validate_name(name);
         this-> name = name;
     }
 
-    void set_password(const string& password) 
+    void set_password(const std::string& password) 
     { 
         Validation::validate_password(password);
         this-> password = password;
@@ -47,14 +45,14 @@ public:
 
     //Getters
     int get_id() const { return id; }
-    const string& get_name() const { return name; }
-	const string& get_password() const { return password; }
+    const std::string& get_name() const { return name; }
+	const std::string& get_password() const { return password; }
 
     //Methods
-    string Display_info() const {
-        return "ID: " + to_string(id) +
+    std::string Display_info() const {
+        return "ID: " + std::to_string(id) +
                "\nName: " + name +
-               "\nPassword: " + string(password.size(), '*');  // password will be hashed :)
+               "\nPassword: " + std::string(password.size(), '*');  // password will be hashed :)
     }
 
 };

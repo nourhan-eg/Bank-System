@@ -1,11 +1,9 @@
 #ifndef CLIENT_H
 #define CLIENT_H
-#include"Person.h"
-#include<iostream>
-#include <string>
-#include"Validation.h"
 
-#pragma once
+#include <string>
+#include "Person.h"
+#include "Validation.h"
 
 class Client:public Person
 {

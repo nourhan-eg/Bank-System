@@ -1,16 +1,16 @@
-#ifndef PARSER_H
-#define PARSER_H
+#ifndef MYPARSER_H    // Changed from PARSER_H to match filename
+#define MYPARSER_H
 
-#pragma once
-
-#include <vector>
-#include <iostream> 
-#include <sstream> 
 #include <string>
-#include "Admin.h"
-#include "Employee.h"
-#include "Client.h"
+#include <vector>
+#include <sstream>
+#include <stdexcept>
 using namespace std;
+
+// Forward declarations
+class Client;
+class Employee;
+class Admin;
 
 class MyParser
 {
@@ -30,44 +30,15 @@ public:
 	}
     
 	 // parse to client method 
-    static Client parseToClient(const string& line) {
-        vector<string> parts = split(line);
-
-        int id = stoi(parts[0]);       
-        string name = parts[1];
-        string password = parts[2];
-        double balance = stod(parts[3]); 
-        return Client(id, name, password, balance);
-    }
+    static Client parseToClient(const string& line);
     
 	// parse to employee method 
-    static Employee parseToEmployee(const string& line) {
-        vector<string> parts = split(line);
-
-        int id = stoi(parts[0]);   
-        string name = parts[1];
-        string password = parts[2];
-        double salary = stod(parts[3]); 
-
-        return Employee(id, name, password, salary);
-    }
+    static Employee parseToEmployee(const string line);
 
 	//parse to admin method  
-	static Admin parseToAdmin(const string &line){
-
-		vector<string> parts = split(line);
-
-		// extract and store info
-		int id = stoi(parts[0]); // string to int
-		string name = parts[1]; 
-		string password = parts[2];
-		double salary = stod(parts[3]); // string to double
-
-		// return new admin object
-		return Admin(id, name, password, salary);
-	}
+	static Admin parseToAdmin(const string &line);
     
 
 };
 
-#endif
+#endif // MYPARSER_H
