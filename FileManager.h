@@ -31,7 +31,7 @@ private:
 public:
 
     //add client method
-    void addClient(const Client& client) override
+     void addClient(const Client& client)
     {
         fstream clientsFile("Clients.txt", ios::app);
         if (clientsFile.is_open()) {
@@ -45,7 +45,7 @@ public:
     }
     
     // Add new employee 
-    void addEmployee(const Employee& employee) override 
+     void addEmployee(const Employee& employee) 
     {
 
         fstream employeesFile("Employee.txt", ios::app);
@@ -63,7 +63,7 @@ public:
     }
 
     // Add admin method
-    void addAdmin(const Admin& admin) override
+     void addAdmin(const Admin& admin) override
     {
         fstream adminsFile("Admins.txt", ios::app);
 

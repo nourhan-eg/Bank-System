@@ -114,7 +114,7 @@ int main()
             else if (person == "admin" || person == "Admin")
             {
                 string admin_data;
-                cout << "Enter client data in format: id|name|password|balance : ";
+                cout << "Enter admin data in format: id|name|password|balance : ";
                 getline(cin, admin_data);
                 //there are only one admin in the system
 
@@ -154,7 +154,7 @@ int main()
             else if (person == "employee" || person == "Employee")
             {
                 string employee_data;
-                cout << "Enter client data in format: id|name|password|balance : ";
+                cout << "Enter employee data in format: id|name|password|balance : ";
                 getline(cin, employee_data);
 
                 if (employee_data.empty()) {
