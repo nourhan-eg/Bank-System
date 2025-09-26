@@ -49,13 +49,13 @@ public:
 
         if (!outFile.is_open())
        {
-           cout << "Error: Cannot open Clients.txt ❌" << endl;
+           cout << "Error: Cannot open Clients.txt !!" << endl;
            return;
        }
 
     outFile << client.toString() << endl;
     outFile.close();
-    cout << "Client added successfully ✅" << endl;
+    cout << "Client added successfully !" << endl;
     } 
 
     //search client method 
@@ -74,7 +74,7 @@ public:
             }
         }
         file.close();
-        cout << "Client with ID " << id << " not found ❌\n";
+        cout << "Client with ID " << id << " not found !!\n";
         return nullptr;
      }
 
@@ -83,7 +83,7 @@ public:
     ifstream inFile("Clients.txt");
     if (!inFile.is_open()) 
     {
-        cout << "Error: Cannot open Clients.txt ❌" << endl;
+        cout << "Error: Cannot open Clients.txt !!" << endl;
         return;
     }
 
@@ -113,14 +113,14 @@ public:
     inFile.close();
 
     if (!found) {
-        cout << "Client with ID " << id << " not found ❌" << endl;
+        cout << "Client with ID " << id << " not found !!" << endl;
         return;
     }
 
     // Rewrite file with updated data
     ofstream outFile("Clients.txt", ios::trunc);
     if (!outFile.is_open()) {
-        cout << "Error: Cannot write to Clients.txt ❌" << endl;
+        cout << "Error: Cannot write to Clients.txt !!" << endl;
         return;
     }
 
@@ -129,7 +129,7 @@ public:
     }
     outFile.close();
 
-    cout << "Client with ID " << id << " updated successfully ✅\n";
+    cout << "Client with ID " << id << " updated successfully !\n";
 
     }
 
@@ -141,7 +141,7 @@ public:
 
         if(!inFile.is_open()){
 
-            cout << "Error: can not open Clients.txt ❌" << endl;
+            cout << "Error: can not open Clients.txt !!" << endl;
             return;
 
         }
@@ -168,7 +168,7 @@ public:
         const string filename = "Employee.txt";
        ofstream outFile(filename, ios::app); // append mode cus we went to add a new employee.
        if (!outFile.is_open()) {
-        cout << "Error: Cannot open Employee.txt ❌" << endl;
+        cout << "Error: Cannot open Employee.txt !!" << endl;
         return;
        }
 
@@ -176,7 +176,7 @@ public:
       outFile << employee.toString() << endl;
 
       outFile.close();
-      cout << "Employee added successfully ✅" << endl;
+      cout << "Employee added successfully !" << endl;
     }
 
     // search for an employee with id
@@ -188,7 +188,7 @@ public:
         // get tf out case
         if(!file.is_open()) 
         {
-            cout << "Error: Cannot open Employee.txt ❌\n";
+            cout << "Error: Cannot open Employee.txt !!\n";
             return nullptr;
         }
 
@@ -207,7 +207,7 @@ public:
         }
 
         file.close();
-        cout << "Employee with ID " << id << " not found ❌\n";
+        cout << "Employee with ID " << id << " not found !!\n";
         return nullptr;
     }
 
@@ -215,7 +215,7 @@ public:
     void editEmployee(int id, const string& name, const string& password, double salary) {
         ifstream inFile("Employee.txt");
         if (!inFile.is_open()) {
-            cout << "Error: Cannot open Employee.txt ❌" << endl;
+            cout << "Error: Cannot open Employee.txt !!" << endl;
             return;
         }
 
@@ -246,7 +246,7 @@ public:
     inFile.close();
 
     if (!found) {
-        cout << "Employee with ID " << id << " not found ❌" << endl;
+        cout << "Employee with ID " << id << " not found !!" << endl;
         return;
     }
 
@@ -254,7 +254,7 @@ public:
     ofstream outFile("Employee.txt", ios::trunc);
     if (!outFile.is_open()) {
 
-        cout << "Error: Cannot write to Employee.txt ❌" << endl;
+        cout << "Error: Cannot write to Employee.txt !!" << endl;
         return;
     }
     
@@ -262,7 +262,7 @@ public:
         outFile << l << '\n';
     }
 
-        cout << "Employee with ID " << id << " updated successfully ✅\n";
+        cout << "Employee with ID " << id << " updated successfully !\n";
 
     }
     //list employee method 
@@ -270,7 +270,7 @@ public:
     {
         ifstream inFile("Employee.txt");
         if (!inFile.is_open()) {
-            cout << "Error: can not open Employee.txt ❌" << endl;
+            cout << "Error: can not open Employee.txt !!" << endl;
             return;
         }
         cout << "--- Employees List ---" << endl;

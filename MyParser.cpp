@@ -15,7 +15,7 @@ Client MyParser::parseToClient(const string& line) {
 }
 
 // parse to employee method 
-Employee MyParser::parseToEmployee(const string line) {
+Employee MyParser::parseToEmployee(const string& line) {
     vector<string> parts = split(line);
 
     int id = stoi(parts[0]);   
