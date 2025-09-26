@@ -7,6 +7,7 @@
 #include <iostream> 
 #include <sstream> 
 #include <string>
+#include "Admin.h"
 class Client;
 class Employee;
 class Admin;
@@ -53,7 +54,7 @@ public:
     }
 
 	//parse to admin method  
-	static Admin parseToAdmin(string line){
+	static Admin parseToAdmin(const string line){
 
 		vector<string> parts = split(line);
 

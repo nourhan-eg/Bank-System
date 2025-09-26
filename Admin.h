@@ -49,16 +49,16 @@ public:
 
         if (!outFile.is_open())
        {
-           cout << "Error: Cannot open Clients.txt" << endl;
+           cout << "Error: Cannot open Clients.txt ❌" << endl;
            return;
        }
 
     outFile << client.toString() << endl;
     outFile.close();
-    cout << "Client added successfully." << endl;
+    cout << "Client added successfully ✅" << endl;
     } 
 
-     //search client method 
+    //search client method 
      Client* searchClient(int id)
      {
         ifstream file("Clients.txt");
@@ -74,9 +74,65 @@ public:
             }
         }
         file.close();
-        cout << "Client with ID " << id << " not found.\n";
+        cout << "Client with ID " << id << " not found ❌\n";
         return nullptr;
      }
+
+    // edit client method 
+    void editClient(int id, const string& name, const string& password, double balance) {
+    ifstream inFile("Clients.txt");
+    if (!inFile.is_open()) 
+    {
+        cout << "Error: Cannot open Clients.txt ❌" << endl;
+        return;
+    }
+
+    vector<string> lines;
+    string line;
+    bool found = false;
+
+    // Read all clients
+    while (getline(inFile, line)) {
+        if (line.empty()) continue;
+
+        Client client = MyParser::parseToClient(line);
+
+        if (client.get_id() == id) {
+           
+            client.set_name(name);
+            client.set_password(password);
+            client.set_balance(balance);
+
+            line = client.toString();
+            found = true;
+        }
+
+        lines.push_back(line);
+    }
+
+    inFile.close();
+
+    if (!found) {
+        cout << "Client with ID " << id << " not found ❌" << endl;
+        return;
+    }
+
+    // Rewrite file with updated data
+    ofstream outFile("Clients.txt", ios::trunc);
+    if (!outFile.is_open()) {
+        cout << "Error: Cannot write to Clients.txt ❌" << endl;
+        return;
+    }
+
+    for (const string& l : lines) {
+        outFile << l << '\n';
+    }
+    outFile.close();
+
+    cout << "Client with ID " << id << " updated successfully ✅\n";
+
+    }
+
 
     //show all clients in Clients.txt
     void listClient(){
@@ -85,7 +141,7 @@ public:
 
         if(!inFile.is_open()){
 
-            cout << "Error: can not open Clients.txt" << endl;
+            cout << "Error: can not open Clients.txt ❌" << endl;
             return;
 
         }
@@ -107,17 +163,11 @@ public:
         cout << "-------------------------" << endl;
     }
 
-    //edit client method 
-    void editClient(int id, string name, string password, double balance)
-    {
-
-    }
-
     //add employee
-    void addEmployee(Employee& employee) {
+    void addEmployee(const Employee& employee) {
        ofstream outFile("Employee.txt", ios::app); // append mode cus we went to add a new employee.
        if (!outFile.is_open()) {
-        cout << "Error: Cannot open Employee.txt" << endl;
+        cout << "Error: Cannot open Employee.txt ❌" << endl;
         return;
        }
 
@@ -125,7 +175,7 @@ public:
       outFile << employee.toString() << endl;
 
       outFile.close();
-      cout << "Employee added successfully." << endl;
+      cout << "Employee added successfully ✅" << endl;
     }
 
     // search for an employee with id
@@ -135,7 +185,11 @@ public:
         string line;
 
         // get tf out case
-        if(!file.is_open()) return nullptr;
+        if(!file.is_open()) 
+        {
+            cout << "Error: Cannot open Employee.txt ❌\n";
+            return nullptr;
+        }
 
 
         while(getline(file, line))
@@ -145,12 +199,14 @@ public:
             Employee emad = MyParser::parseToEmployee(line);
             if(emad.get_id() == id)
             {
+                file.close(); // اللي اتفتح يتقفل 
                 // return new emad obj(return type is ptr)
                 return new Employee(emad);
             }
         }
 
-        cout << "Employee with ID " << id << " not found.\n";
+        file.close();
+        cout << "Employee with ID " << id << " not found ❌\n";
         return nullptr;
     }
 
@@ -158,7 +214,7 @@ public:
     void editEmployee(int id, const string& name, const string& password, double salary) {
         ifstream inFile("Employee.txt");
         if (!inFile.is_open()) {
-            cout << "Error: Cannot open Employee.txt" << endl;
+            cout << "Error: Cannot open Employee.txt ❌" << endl;
             return;
         }
 
@@ -180,7 +236,7 @@ public:
             employee.set_Salary(salary);
 
             // Save updated record as string
-            line = employee.toString();
+            line = employee.toString(); 
 
             found = true;
         }       
@@ -189,7 +245,7 @@ public:
     inFile.close();
 
     if (!found) {
-        cout << "Employee with ID " << id << " not found." << endl;
+        cout << "Employee with ID " << id << " not found ❌" << endl;
         return;
     }
 
@@ -197,7 +253,7 @@ public:
     ofstream outFile("Employee.txt", ios::trunc);
     if (!outFile.is_open()) {
 
-        cout << "Error: Cannot write to Employee.txt" << endl;
+        cout << "Error: Cannot write to Employee.txt ❌" << endl;
         return;
     }
     
@@ -205,16 +261,15 @@ public:
         outFile << l << '\n';
     }
 
-    cout << "Employee with ID " << id << " updated successfully."
-        <<endl
-            << "✅ Thank you! The employee record has been updated." << endl;
+        cout << "Employee with ID " << id << " updated successfully ✅\n";
+
     }
     //list employee method 
     void listEmployee()
     {
         ifstream inFile("Employee.txt");
         if (!inFile.is_open()) {
-            cout << "Error: can not open Employee.txt" << endl;
+            cout << "Error: can not open Employee.txt ❌" << endl;
             return;
         }
         cout << "--- Employees List ---" << endl;
