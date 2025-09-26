@@ -31,21 +31,21 @@ private:
 public:
 
     //add client method
-    void addClient(const Client& client) override
+     void addClient(const Client& client)
     {
         fstream clientsFile("Clients.txt", ios::app);
         if (clientsFile.is_open()) {
             clientsFile << client.toString() << "\n";
-            cout << "Client saved successfully 🚀\n";
+            cout << "Client saved successfully !\n";
             clientsFile.close();
         }
         else {
-            cout << "Error: could not open Clients.txt ❌\n";
+            cout << "Error: could not open Clients.txt !!\n";
         }
     }
     
     // Add new employee 
-    void addEmployee(const Employee& employee) override 
+     void addEmployee(const Employee& employee) 
     {
 
         fstream employeesFile("Employee.txt", ios::app);
@@ -63,7 +63,7 @@ public:
     }
 
     // Add admin method
-    void addAdmin(const Admin& admin) override
+    static void addAdmin(const Admin& admin) override
     {
         fstream adminsFile("Admins.txt", ios::app);
 

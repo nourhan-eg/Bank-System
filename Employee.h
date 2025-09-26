@@ -1,14 +1,15 @@
 #ifndef EMPLOYEE_H
 #define EMPLOYEE_H
 
-#include <string>
-#include <iostream>
 #include <vector>
 #include <fstream>
-#include "Person.h"
+#include "Person.h" 
 #include "Validation.h"
+#include <iostream> 
+#include <string>
+#include"MyParser.h"
+#include "FileManager.h"
 #include "Client.h"
-#include "MyParser.h"
 using namespace std;
 
 
@@ -44,11 +45,11 @@ public:
         fstream clientsFile("Clients.txt", ios::app);
         if (clientsFile.is_open()) {
             clientsFile << client.toString() << "\n";
-            cout << "Client saved successfully ✅\n";
+            cout << "Client saved successfully !\n";
             clientsFile.close();
         }
         else {
-            cout << "Error: could not open Clients.txt ❌\n";
+            cout << "Error: could not open Clients.txt !!\n";
         }
     }
 
@@ -65,7 +66,7 @@ public:
 
 
     // search for client by id
-    static Client* searchClient(int id) {
+    Client* searchClient(int id) {
         ifstream file("Clients.txt");
         string line;
 

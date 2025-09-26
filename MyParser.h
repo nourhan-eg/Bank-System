@@ -33,7 +33,7 @@ public:
     static Client parseToClient(const string& line);
     
 	// parse to employee method 
-    static Employee parseToEmployee(const string line);
+    static Employee parseToEmployee(const string& line);
 
 	//parse to admin method  
 	static Admin parseToAdmin(const string &line);
