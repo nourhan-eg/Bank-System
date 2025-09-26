@@ -31,11 +31,7 @@ private:
 public:
 
     //add client method
-<<<<<<< Updated upstream
      void addClient(const Client& client)
-=======
-    static void addClient(const Client& client)
->>>>>>> Stashed changes
     {
         fstream clientsFile("Clients.txt", ios::app);
         if (clientsFile.is_open()) {
@@ -49,11 +45,7 @@ public:
     }
     
     // Add new employee 
-<<<<<<< Updated upstream
      void addEmployee(const Employee& employee) 
-=======
-    static void addEmployee(const Employee& employee) 
->>>>>>> Stashed changes
     {
 
         fstream employeesFile("Employee.txt", ios::app);
@@ -71,11 +63,7 @@ public:
     }
 
     // Add admin method
-<<<<<<< Updated upstream
-     void addAdmin(const Admin& admin) override
-=======
     static void addAdmin(const Admin& admin) override
->>>>>>> Stashed changes
     {
         fstream adminsFile("Admins.txt", ios::app);
 

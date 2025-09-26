@@ -146,8 +146,7 @@ int main()
                     stod(split_data[3])    // salary
                 );
 
-                FileManager fileManager;
-                fileManager.addAdmin(newAdmin);
+                FileManager::addAdmin(newAdmin);
 
             }
 
