@@ -15,7 +15,8 @@ public:
     static bool is_alpha(const string& str){
         //for each 
         for(char c : str){
-            if(!isalpha(c)) return false;
+            if(!(c >= 'a' && c <= 'z') && !(c >= 'A' && c <= 'Z'))
+            return false;
         }
         return true;
     }
