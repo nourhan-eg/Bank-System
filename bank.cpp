@@ -103,8 +103,8 @@ int main()
                 stod(split_data[3])    // balance
             );
 
-            FileManager fileManager;
-            fileManager.addClient(newClient);
+            
+            Admin::addClient(newClient);
 
             FilesHelper::saveLastId("ClientsLastId.txt", stoi(split_data[0]));
             int lastId = FilesHelper::getLast("ClientsLastId.txt");
@@ -188,8 +188,7 @@ int main()
                     stod(split_data[3])    // salary
                 );
 
-                FileManager fileManager;
-                fileManager.addEmployee(newEmployee);
+                Admin::addEmployee(newEmployee);
 
             }
             else

@@ -66,7 +66,7 @@ public:
 
 
     // search for client by id
-    Client* searchClient(int id) {
+    static Client* searchClient(int id) {
         ifstream file("Clients.txt");
         string line;
 

@@ -43,7 +43,7 @@ public:
 
     //Methods
     //add client method 
-    void addClient(Client& client) 
+    static void addClient(Client& client) 
     {
         ofstream outFile("Clients.txt", ios::app);
 
@@ -164,7 +164,7 @@ public:
     }
 
     //add employee
-    void addEmployee(const Employee& employee) {
+    static void addEmployee(const Employee& employee) {
         const string filename = "Employee.txt";
        ofstream outFile(filename, ios::app); // append mode cus we went to add a new employee.
        if (!outFile.is_open()) {
