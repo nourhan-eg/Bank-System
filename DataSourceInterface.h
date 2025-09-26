@@ -3,9 +3,16 @@
 
 #pragma once
 // Forward declarations 
+<<<<<<< Updated upstream
 class Client;
 class Employee;
 class Admin;
+=======
+class Admin;
+class Employee;
+class Client;
+
+>>>>>>> Stashed changes
 class DataSourceInterface
 {
 public:
