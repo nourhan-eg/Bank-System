@@ -1,20 +1,12 @@
-#ifndef FILESHELPER_H
-#define FILESHELPER_H
-
 #pragma once
-
-#include <iostream>
 #include <fstream>
-#include <string>
 #include "Admin.h"
-#include "Client.h"
-#include "Employee.h"
 #include "MyParser.h"
 using namespace std;
 
 class FilesHelper
 {
-public:
+private:
     // save last method
     static void saveLastId(string fileName, int id)
     {
@@ -30,12 +22,13 @@ public:
             cout << "Error: Cannot open file " << fileName << endl;
         }
     }
+public:
 
     // getlast method
-    static int getLast(string fileName)
+    static int getLastId(string fileName)
     {
         ifstream file(fileName, ios::in);
-        int lastId = 0;
+        int lastId;
 
         if (file.is_open())
         {
@@ -49,33 +42,35 @@ public:
             return 0;
         }
     }
-   //save client method
-    static void saveClient(const Client & c)
+    //save client method
+    static void saveClient(const Client& client)
     {
-        string fileName = "clients.txt";  
-        ofstream file(fileName, ios::app);  
+        int id = getLastId("ClientLastID.txt");
+        string fileName = "ClientsData.txt";
+        ofstream file(fileName, ios::app);
         if (file.is_open()) {
-           
-            string clientData = c.toString();  
-            file << clientData << endl;  
-            file.close();  
+
+            
+            file << id + 1<<"|"<<client.get_name()<<"|"<<client.get_password()<<"|"<<client.get_balance() << endl;
+            file.close();
+			saveLastId("ClientLastID.txt", id + 1);
         }
-        
+
     }
     //save employee method
-    static void saveEmployee(string fileName, string lastIdFile, const Employee& e)
+    static void saveEmployee(string fileName, string lastIdFile, const Employee& employee)
     {
-           ofstream file(fileName, ios::app);
-           if(file.is_open())
-          {
-              string empData = e.toString();
-              file << empData << endl;
-              file.close();
-          }
+        int id = getLastId(lastIdFile);
+        ofstream file(fileName, ios::app);
+        if (file.is_open()) {
 
-         saveLastId(lastIdFile, e.get_id());
+
+            file << id + 1 << "|" << employee.get_name() << "|" << employee.get_password() << "|" << employee.get_Salary() << endl;
+            file.close();
+            saveLastId(lastIdFile, id + 1);
+        }
     }
-    
+
     // get Clients method
     static void getClients()
     {
@@ -86,19 +81,15 @@ public:
         {
             return;
         }
-
         while (getline(file, line))
         {
-            if (line.empty()) continue; 
-
-            Client client = MyParser::parseToClient(line);
-
-            client.Display_info();
+            if (line.empty()) continue;
+			Client::setAllClients(MyParser::parseToClient(line));
         }
 
         file.close();
     }
-    
+
     //get employees method
     static void getEmployees()
     {
@@ -106,19 +97,15 @@ public:
         string line;
 
         // if the file isn't open
-        if(!file.is_open()){
+        if (!file.is_open()) {
 
             // throw error
-            return; 
+            return;
         }
+        while (getline(file, line)) {
+            if (line.empty()) continue;
 
-
-        while(getline(file, line)){
-            if(line.empty()) continue;
-
-            Employee employees = MyParser::parseToEmployee(line);
-            
-            employees.Display_info();
+			Employee::setAllEmployees(MyParser::parseToEmployee(line));
         }
     }
 
@@ -129,18 +116,15 @@ public:
         string line;
 
         // if the file isn't open
-        if(!file.is_open()){
+        if (!file.is_open()) {
 
             // throw error
             return; // get tf out
         }
+        while (getline(file, line)) {
+            if (line.empty()) continue;
 
-        while(getline(file, line)){
-            if(line.empty()) continue;
-
-            Admin admin = MyParser::parseToAdmin(line);
-            
-            admin.Display_info();
+			Admin::setAllAdmins(MyParser::parseToAdmin(line));
         }
     }
 
@@ -150,7 +134,7 @@ public:
         // open fileName using truncate (trunc) to delete all the previous contents if the file exist
         // if the file doesn't exist it will create a new empty file
         ofstream outFile1(fileName, ios::trunc);
-        if(!outFile1){
+        if (!outFile1) {
 
             cerr << "Error: can not open file!" << fileName << endl;
         }
@@ -159,14 +143,12 @@ public:
         // open lastIdFile using truncate (trunc) to delete all the previous contents if the file exist
         // if the file doesn't exist it will create a new empty file
         ofstream outFile2(lastIdFile, ios::trunc);
-        if(!outFile2){
+        if (!outFile2) {
 
-            cerr << "Error: can npt open file!" << lastIdFile << endl;
+            cerr << "Error: can not open file!" << lastIdFile << endl;
         }
         outFile2.close();
-        
+
     }
 
 };
-
-#endif

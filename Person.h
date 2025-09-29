@@ -1,5 +1,4 @@
-#ifndef PERSON_H
-#define PERSON_H
+#pragma once
 
 #include <string>
 #include "Validation.h"
@@ -9,16 +8,16 @@ protected:
 
     //Attributes
     int id;
-    std::string name;
-    std::string password;
+    string name;
+    string password;
 
 public:
 
     //Default Constructor
     Person() = default;
-    
+
     //Para. Constructor
-    Person(int id, const std::string& name, const std::string& password)
+    Person(int id, const string& name, const string& password)
     {
         set_id(id);
         set_name(name);
@@ -30,31 +29,29 @@ public:
 
     //Setters
     void set_id(int id) { this->id = id; }
-    
-    void set_name(const std::string& name)
+
+    void set_name(const string& name)
     {
         Validation::validate_name(name);
-        this-> name = name;
+        this->name = name;
     }
 
-    void set_password(const std::string& password) 
-    { 
+    void set_password(const string& password)
+    {
         Validation::validate_password(password);
-        this-> password = password;
+        this->password = password;
     }
 
     //Getters
     int get_id() const { return id; }
-    const std::string& get_name() const { return name; }
-	const std::string& get_password() const { return password; }
+    const string& get_name() const { return name; }
+    const string& get_password() const { return password; }
 
     //Methods
-    std::string Display_info() const {
+    string Display_info() const {
         return "ID: " + std::to_string(id) +
-               "\nName: " + name +
-               "\nPassword: " + std::string(password.size(), '*');  // password will be hashed :)
+            "\nName: " + name +
+            "\nPassword: " + std::string(password.size(), '*');  // password will be hashed :)
     }
 
 };
-
-#endif
