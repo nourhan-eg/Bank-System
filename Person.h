@@ -49,9 +49,9 @@ public:
 
     //Methods
     string Display_info() const {
-        return "ID: " + std::to_string(id) +
+        return "ID: " + to_string(id) +
             "\nName: " + name +
-            "\nPassword: " + std::string(password.size(), '*');  // password will be hashed :)
+            "\nPassword: " + string(password.size(), '*');  // password will be hashed :)
     }
 
 };
