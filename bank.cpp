@@ -64,12 +64,12 @@ void welcomePage() {
     // Team information with proper formatting
     printCentered("Created by The Mighty Zinger Lovers Team");
     cout << endl;
-    printCentered("1. Ahmed Ghareeb");
+    printCentered("1. Nourhan Ezzat");
     printCentered("2. Mariam Mohamed");
     printCentered("3. Hagar Khaled");
     printCentered("4. Mariam Hussien");
-    printCentered("5. Abdo Sonbol");
-    printCentered("6. Nourhan Ezzat");
+    printCentered("5. Ahmed Ghareeb");
+    printCentered("6. Abdo Sonbol");
     cout << endl;
     
     printCentered("  Secure | Fast | Reliable  ");
