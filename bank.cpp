@@ -10,6 +10,7 @@ using namespace std;
 #include "FilesHelper.h"
 #include "MyParser.h"
 #include "FileManager.h"
+#include "Screens.h"
 
 
 int getConsoleWidth() {
@@ -89,140 +90,10 @@ int main()
 
         cout << "Now the system is starting..." << endl;
         //------------------------------------------------------------------//
-        string person;
-        cout << "Are You Client or Employee or Admin : ";
-        cin >> person;
-        cin.ignore();
-        if (person == "client" || person == "Client")
-        {
-            string client_data;
-            cout << "Enter client data in format: id|name|password|balance : ";
-            getline(cin, client_data);
-
-            if (client_data.empty()) {
-                cout << "Input cannot be empty. Please provide valid client data.\n";
-                return 1;
-            }
-
-            if (client_data.find('|') == string::npos) {
-                cout << " Invalid input format. Please use: id|name|password|balance\n";
-                return 1;
-            }
-
-            if (Employee::searchClient(stoi(client_data.substr(0, client_data.find('|')))) != nullptr) {
-                cout << "A client with this ID already exists. Please use a different ID.\n";
-                return 1;
-            }
-
-            vector<string> split_data = MyParser::split(client_data);
-
-            if (split_data.size() < 4) {
-                cout << " Invalid input format. Please use: id|name|password|balance\n";
-                return 1;
-            }
-
-            Validation::validate_name(split_data[1]);
-            Validation::validate_password(split_data[2]);
-            Validation::validate_balance(stod(split_data[3]));
-            //para constructor
-            Client newClient(
-                stoi(split_data[0]),   // id
-                split_data[1],         // name
-                split_data[2],         // password
-                stod(split_data[3])    // balance
-            );
-
-
-            FilesHelper::saveClient(newClient);
-
-        }
-
-        else if (person == "admin" || person == "Admin")
-        {
-            string admin_data;
-            cout << "Enter Admin data in format: id|name|password|balance : ";
-            getline(cin, admin_data);
-            //there are only one admin in the system
-
-            if (admin_data.empty()) {
-                cout << "Input cannot be empty. Please provide valid client data.\n";
-                return 1;
-            }
-
-            if (admin_data.find('|') == string::npos) {
-                cout << " Invalid input format. Please use: id|name|password|salary\n";
-                return 1;
-            }
-
-            vector<string> split_data = MyParser::split(admin_data);
-
-            if (split_data.size() < 4) {
-                cout << " Invalid input format. Please use: id|name|password|salary\n";
-                return 1;
-            }
-
-            Validation::validate_name(split_data[1]);
-            Validation::validate_password(split_data[2]);
-            Validation::validate_salary(stod(split_data[3]));
-            //para constructor
-            Employee newAdmin(
-                stoi(split_data[0]),   // id
-                split_data[1],         // name
-                split_data[2],         // password
-                stod(split_data[3])    // salary
-            );
-
-            FilesHelper::saveEmployee("AdminData.txt", "LastAdminId", newAdmin);
-
-        }
-
-        else if (person == "employee" || person == "Employee")
-        {
-            string employee_data;
-            cout << "Enter employee data in format: id|name|password|balance : ";
-            getline(cin, employee_data);
-
-            if (employee_data.empty()) {
-                cout << "Input cannot be empty. Please provide valid client data.\n";
-                return 1;
-            }
-
-            if (employee_data.find('|') == string::npos) {
-                cout << " Invalid input format. Please use: id|name|password|salary\n";
-                return 1;
-            }
-
-            if (Admin::searchEmployee(stoi(employee_data.substr(0, employee_data.find('|')))) != nullptr) {
-                cout << "A Employee with this ID already exists. Please use a different ID.\n";
-                return 1;
-            }
-            vector<string> split_data = MyParser::split(employee_data);
-
-            if (split_data.size() < 4) {
-                cout << " Invalid input format. Please use: id|name|password|salary\n";
-                return 1;
-            }
-
-            Validation::validate_name(split_data[1]);
-            Validation::validate_password(split_data[2]);
-            Validation::validate_salary(stod(split_data[3]));
-            //para constructor
-            Employee newEmployee(
-                stoi(split_data[0]),   // id
-                split_data[1],         // name
-                split_data[2],         // password
-                stod(split_data[3])    // salary
-            );
-
-            Admin::addEmployee(newEmployee);
-            
-
-        }
-        else
-        {
-            cout << "invalid input :";
-        }
-
+ 
+       Screens::loginOptions();
+       Screens::loginAs();
+        
     }
     catch (const invalid_argument& e) {
         cout << "Validation error: " << e.what() << endl;
