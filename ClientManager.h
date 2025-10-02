@@ -1,9 +1,20 @@
 #pragma once
 #include "Client.h"
 #include "Employee.h"
+#include "Screens.h"
+
 class ClientManager
 {
+private:
+	// Make constructor and destructor private since all methods are static
+	ClientManager() {}
+	~ClientManager() {}
+
 public:
+	// Prevent copying
+	ClientManager(const ClientManager&) = delete;
+	ClientManager& operator=(const ClientManager&) = delete;
+
 	// login method
 	static Client* login(int id, string password)
 	{
@@ -75,10 +86,14 @@ public:
 				client->checkBalance();
 				break;
 			}
-
+			case 5:
+				return false;
+			default:
+				Screens::invalid(choice);
 			}
 		}
-		while (choice != 5);
+		while (true);
+		return true; // Add return statement even though it's unreachable
 	}
 };
 

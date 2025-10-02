@@ -29,19 +29,49 @@ void printCentered(string text) {
 
 }
 
-// welcome page function
 void welcomePage() {
     system("cls");
+    cout << R"(
+ /$$$$$$$                      /$$       /$$                           
+| $$__  $$                    | $$      |__/                           
+| $$  \ $$  /$$$$$$  /$$$$$$$| $$   /$$ /$$ /$$$$$$$   /$$$$$$       
+| $$$$$$$  |____  $$| $$__  $| $$  /$$/| $$| $$__  $$ /$$__  $$      
+| $$__  $$  /$$$$$$$| $$  \ $| $$$$$$/ | $$| $$  \ $$| $$  \ $$      
+| $$  \ $$ /$$__  $$| $$  | $| $$_  $$ | $$| $$  | $$| $$  | $$      
+| $$$$$$$/|  $$$$$$$| $$  | $| $$ \  $$| $$| $$  | $$|  $$$$$$$      
+|_______/  \_______/|__/  |__|__/  \__/|__/|__/  |__/ \____  $$      
+                                                      /$$  \ $$      
+                                                        $$$$$$/       
+  /$$$$$$  /$$     /$$  /$$$$$$  /$$$$$$$$ /$$$$$$$$ /$$      /$$
+ /$$__  $$|  $$   /$$/ /$$__  $$|__  $$__/| $$_____/| $$$    /$$$
+| $$  \__/ \  $$ /$$/ | $$  \__/   | $$   | $$      | $$$$  /$$$$
+|  $$$$$$   \  $$$$<  |  $$$$$$    | $$   | $$$$$   | $$ $$/$$ $$
+ \____  $$   \  $$ \   \____  $$   | $$   | $$__/   | $$  $$$| $$
+ /$$  \ $$    | $$  \  /$$  \ $$   | $$   | $$      | $$\  $ | $$
+|  $$$$$$/    | $$   \|  $$$$$$/   | $$   | $$$$$$$$| $$ \/  | $$
+ \______/     |__/    \______/    |__/   |________/|__/     |__/
+    )" << endl;
 
-    string stars(getConsoleWidth(), '*');
+    Sleep(3000);  // Wait for 3 seconds
+    system("cls");
+
+    string stars(getConsoleWidth(), '=');
     cout << stars << endl;
-
     printCentered(" Welcome to Our Banking System ");
     cout << endl;
-    printCentered("Created by: MY Team");
+    
+    // Team information with proper formatting
+    printCentered("Created by The Mighty Zinger Lovers Team");
     cout << endl;
-    printCentered(" Secure | Fast | Reliable ");
-
+    printCentered("1. Nourhan Ezzat ");
+    printCentered("2. Mariam Mohamed");
+    printCentered("3. Hagar Khaled  ");
+    printCentered("4. Mariam Hussien");
+    printCentered("5. Abdo Sonbol   ");
+    printCentered("6. Ahmed Ghareeb");
+    cout << endl;
+    
+    printCentered("  Secure | Fast | Reliable  ");
     cout << stars << endl;
     cout << endl;
     printCentered("Press Enter to continue...");
@@ -60,7 +90,7 @@ int main()
         cout << "Now the system is starting..." << endl;
         //------------------------------------------------------------------//
         string person;
-        cout << "Do You Client or Employee or Admin : ";
+        cout << "Are You Client or Employee or Admin : ";
         cin >> person;
         cin.ignore();
         if (person == "client" || person == "Client")
