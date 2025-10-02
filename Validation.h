@@ -42,5 +42,10 @@ public:
             throw invalid_argument("you're poor balance must be at least $1500");
         // return;
     }
+
+    // function to validate the login choice
+    static bool validate_choice(int choice, int min, int max) {
+        return (choice >= min && choice <= max);
+    }
 };
 #endif

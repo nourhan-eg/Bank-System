@@ -3,10 +3,38 @@
 #include <windows.h>
 #include <iostream>
 #include <string>
+#include "Validation.h"
 using namespace std;
 
 class Screens {
 public:
+    // login options
+    static void loginOptions() {
+        cout << "=============================\n";
+        cout << "        Login Options        \n";
+        cout << "=============================\n";
+        cout << "1. Client\n";
+        cout << "2. Employee\n";
+        cout << "3. Admin\n";
+        cout << "0. Exit\n";
+        cout << "=============================\n";
+    }
+
+    // login as 
+    static int loginAs() {
+        int choice;
+        do{
+            cout << "Enter choice: ";
+            cin >> choice;
+
+            if(!Validation::validate_choice(choice, 0, 3)){
+                cout << "Invalid choice! choose between 1, 2 and 3 only!";
+            }
+        } while (!Validation::validate_choice(choice, 0, 3));
+
+        return choice;
+    }
+
     // Displays error message for invalid menu choices
     static void invalid(int c) {
         system("cls");

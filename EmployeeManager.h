@@ -8,7 +8,6 @@ class EmployeeManager
 public:
 	
 	// login method
-
 	static Employee *login(int id, string password)
 	{
 		for (Employee &employee : Employee::getAllEmployees())
@@ -21,9 +20,7 @@ public:
 		return nullptr; // Return nullptr if no matching client is found
 	}
 
-
   // edit client info method
-
   static void editClientInfo(Employee* employee) {
     int clientId;
     cout << "Enter Client ID to edit: ";
@@ -63,9 +60,7 @@ public:
     }
 }
 
-
   // Manages employee operations on client accounts
-
   static bool employeeOptions(Client *client)
   {
     while (true)
