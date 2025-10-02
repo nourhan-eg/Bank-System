@@ -34,13 +34,8 @@ public:
 
 		do
 		{
-			cout << "Client Menu :\n"
-				"1-> Deposit\n"
-				"2-> Withdraw\n"
-				"3-> Transfer To\n"
-				"4-> Check Balance\n"
-				"5-> Exit\n"
-				"Enter your choice: ";
+			printClientMenu(); // اومال انا عاملها ليه Dont repeat yourself 
+			cout << "Enter your choice: ";
 			cin >> choice;
 			cin.ignore(); // Clear newline character from input buffer
 			switch (choice)
@@ -74,7 +69,7 @@ public:
 					cout << "Recipient client not found.\n";
 					break;
 				}
-				int amount;
+				double amount;
 				cout << "Enter amount to transfer: ";
 				cin >> amount;
 				Client* recipientClient = Employee::searchClient(recipientId);
@@ -87,6 +82,11 @@ public:
 				break;
 			}
 			case 5:
+			{
+				updatePassword(client);
+				break;
+			}
+			case 6:
 				return false;
 			default:
 				Screens::invalid(choice);
@@ -95,5 +95,32 @@ public:
 		while (true);
 		return true; // Add return statement even though it's unreachable
 	}
+
+	static void printClientMenu() {
+        cout << "\n--- Client Menu ---\n"
+        	<< "1. Deposit\n"
+        	<< "2. Withdraw\n"
+        	<< "3. Transfer To\n"
+        	<< "4. Check Balance\n"
+        	<< "5. Update Password\n"
+        	<< "6. Exit\n"
+        	<< "===================\n";
+    }
+
+	// Update the password of any person (Client / Employee / Admin)
+	static void updatePassword(Person* person) {
+    	string newPassword;
+    	cout << "Enter new password: ";
+    	cin >> newPassword;
+
+    	try {
+        person->set_password(newPassword);
+        cout << "Password updated successfully \n";
+    }
+    	catch (const invalid_argument& e) {
+        cout << "Error: " << e.what() << "\n";
+    }
+	}
+
 };
 
