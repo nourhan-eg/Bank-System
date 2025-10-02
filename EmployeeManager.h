@@ -6,6 +6,21 @@
 class EmployeeManager
 {
 public:
+	
+	// login method
+  
+	static Employee *login(int id, string password)
+	{
+		for (Employee &employee : Employee::getAllEmployees())
+		{
+			if (employee.get_id() == id && employee.get_password() == password)
+			{
+				return &employee; // Return pointer to the found client
+			}
+		}
+		return nullptr; // Return nullptr if no matching client is found
+	}
+
   //  * Manages employee operations on client accounts
 
   static bool employeeOptions(Client *client)
