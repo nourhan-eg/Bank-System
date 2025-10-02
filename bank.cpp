@@ -67,7 +67,7 @@ void welcomePage() {
     printCentered("2. Mariam Mohamed");
     printCentered("3. Hagar Khaled  ");
     printCentered("4. Mariam Hussien");
-    printCentered("5. Abdo Sonbol   ");
+    printCentered("5. Abdo Sonbol  ");
     printCentered("6. Ahmed Ghareeb");
     cout << endl;
     

@@ -6,8 +6,61 @@
 class EmployeeManager
 {
 public:
-  //  * Manages employee operations on client accounts
+	
+	// login method
+	static Employee *login(int id, string password)
+	{
+		for (Employee &employee : Employee::getAllEmployees())
+		{
+			if (employee.get_id() == id && employee.get_password() == password)
+			{
+				return &employee; // Return pointer to the found client
+			}
+		}
+		return nullptr; // Return nullptr if no matching client is found
+	}
 
+  // edit client info method
+  static void editClientInfo(Employee* employee) {
+    int clientId;
+    cout << "Enter Client ID to edit: ";
+    cin >> clientId;
+
+    Client* client = employee->searchClient(clientId); // use Employee’s searchClient to search for the client id
+    if (client != nullptr) {
+        string newName, newPassword;
+        double newBalance;
+
+        cout << "Editing client " << client->get_name() << endl;
+
+        // Validate name
+        cout << "Enter new name: ";
+        cin >> newName;
+        Validation::validate_name(newName);
+
+        // Validate password
+        cout << "Enter new password: ";
+        cin >> newPassword;
+        Validation::validate_password(newPassword);
+
+        // Validate balance
+        cout << "Enter new balance: ";
+        cin >> newBalance;
+        Validation::validate_balance(newBalance);
+
+        // Update client
+        client->set_name(newName);
+        client->set_password(newPassword);
+        client->set_balance(newBalance);
+
+        cout << "Client info updated successfully!\n";
+    }
+    else {
+        cout << "Client not found!\n";
+    }
+}
+
+  // Manages employee operations on client accounts
   static bool employeeOptions(Client *client)
   {
     while (true)
