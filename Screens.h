@@ -4,6 +4,13 @@
 #include <iostream>
 #include <string>
 #include "Validation.h"
+#include "AdminManager.h"
+#include "EmployeeManager.h"
+#include "ClientManager.h"
+#include "Admin.h"
+#include "Employee.h"
+#include "Client.h"
+
 using namespace std;
 
 class Screens {
@@ -51,4 +58,101 @@ public:
         Sleep(1000);
         system("cls");
     }
+
+
+        // loginScreen
+    static void loginScreen(int c) {
+        int id;
+        string password;
+
+        switch (c) {
+    case 1: // Admin login
+        cout << "\n--- Admin Login ---\n";
+        cout << "Enter ID: ";
+        cin >> id;
+        cout << "Enter Password: ";
+        cin >> password;
+
+        if (Admin* admin = AdminManager::login(id, password)) {
+            
+            AdminManager::AdminOptions(admin); 
+        } 
+        else {
+
+            cout << "Invalid Admin credentials \n";
+            return;
+        }
+        break;
+
+    case 2: // Employee login
+        cout << "\n--- Employee Login ---\n";
+        cout << "Enter ID: ";
+            cin >> id;
+        cout << "Enter Password: ";
+            cin >> password;
+
+        if (Employee* emp = EmployeeManager::login(id, password)) {
+
+            EmployeeManager::employeeOptions(emp); 
+
+        } 
+        else {
+
+            cout << "Invalid Employee credentials \n";
+            return;
+        }
+        break;
+
+    case 3: // Client login
+        cout << "\n--- Client Login ---\n";
+        cout << "Enter ID: ";
+            cin >> id;
+        cout << "Enter Password: ";
+            cin >> password;
+
+        if (Client* client = ClientManager::login(id, password)) {
+
+            ClientManager::clientOptions(client); 
+
+        } 
+        else {
+
+            cout << "Invalid Client credentials \n";
+            return;
+
+        }
+            break;
+
+        default:
+            invalid(c);
+            break;
+    }
+}
+
+    // run app
+    static void runApp() {
+        bankName();
+        welcome();
+
+        bool running = true;
+        while (running) {
+            loginOptions();
+            int choice = loginAs();
+
+            if (choice == 0) { // for exit
+
+                cout << "\nExiting application. Goodbye!\n";
+                running = false;
+
+            } 
+
+            else {
+
+                loginScreen(choice);  
+                logout();  
+
+            }
+        }
+    }
+
 };
