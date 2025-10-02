@@ -14,7 +14,7 @@ public:
     AdminManager& operator=(const AdminManager&) = delete;
 
 	// login method
-	static Admin *login(int id, string password)
+	static Admin* login(int id, string password)
 	{
 		for (Admin &admin : Admin::getAllAdmins())
 		{

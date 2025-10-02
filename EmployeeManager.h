@@ -8,7 +8,7 @@ class EmployeeManager
 public:
 	
 	// login method
-	static Employee *login(int id, string password)
+	static Employee* login(int id, string password)
 	{
 		for (Employee &employee : Employee::getAllEmployees())
 		{
