@@ -19,7 +19,7 @@ int main()
 
     try
     {
-        welcomePage();
+        Screens::welcomePage();
 
         cout << "Now the system is starting..." << endl;
         //------------------------------------------------------------------//
