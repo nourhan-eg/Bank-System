@@ -73,7 +73,7 @@ void Employee::listClient() {
     }
 
     if (empty) {
-        cout << "No clients found in the system.\n";
+        cout << "No clients found in the system (x_x)\n";
     }
 
     file.close();
@@ -107,7 +107,7 @@ void Employee::editClient(int id, string name, string password, double balance) 
     }
 
     if (!found) {
-        cout << "Client with ID " << id << " not found.\n";
+        cout << "Client with ID " << id << " not found (x_x)\n";
         return;
     }
 

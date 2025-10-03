@@ -44,11 +44,11 @@ public:
     {
         if (amount > 0) {
             balance += amount;
-            cout << "Deposit successful, New balance: " << balance << "✅" << "\n";
+            cout << "Deposit successful, New balance: " << balance << " (‾◡◝)\n";
 
         }
         else
-            cout << "Invalid deposit amount ❌\n";
+            cout << "Invalid deposit amount ( ˘︹˘ )\n";
     }
 
     //Withdraw Method
@@ -57,13 +57,13 @@ public:
     {
         if (amount <= 0)
         {
-            cout << "Invalid withdraw amount ❌\n";
+            cout << "Invalid withdraw amount ( ˘︹˘ )\n";
             return;
         }
 
         if (amount > balance)
         {
-            cout << "Insufficient balance to withdraw ❌\n";
+            cout << "Insufficient balance to withdraw ¬_¬\n";
             return;
         }
 
@@ -73,7 +73,7 @@ public:
             Validation::validate_balance(balance);
 
             cout << "Withdrawn: " << amount
-                << " ✅\nNew balance: " << balance << "\n";
+                << "\nNew balance: " << balance << "\n";
 
         }
 
@@ -85,20 +85,20 @@ public:
     {
         if (amount <= 0)
         {
-            cout << "Invalid transfer amount ❌\n";
+            cout << "Invalid transfer amount\n";
             return;
         }
 
         else if (amount > balance)
         {
-            cout << "Insufficient balance to transfer ❌\n";
+            cout << "Insufficient balance to transfer ˘︹˘\n";
         }
         else
         {
             balance -= amount;
             Validation::validate_balance(balance);
             recipient.balance += amount;
-            cout << "Transferred: " << amount << " to " << recipient.name << "✅"
+            cout << "Transferred: " << amount << " to " << recipient.name
                 << "\nYour new balance: " << balance << "\n";
         }
 

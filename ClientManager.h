@@ -60,7 +60,7 @@ public:
 				cin >> recipientId;
 				//Employee::searchClient(recipientId);
 				if (Employee::searchClient(recipientId) == nullptr) { // chech if the recipient client exists
-					cout << "Recipient client not found.\n";
+					cout << "Recipient client not found (>_<)\n";
 					break;
 				}
 				double amount;
