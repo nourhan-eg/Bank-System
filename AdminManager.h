@@ -55,7 +55,6 @@ static bool adminOptions(Admin* admin) {
     char flag = 'y';
 
     do {
-        // Display the admin menu
         AdminMenu(); 
         cout << "\nPlease Choose an Option...\n";
         cin >> option;
@@ -63,20 +62,20 @@ static bool adminOptions(Admin* admin) {
 
         switch (option) {
             case 1: // Display Information
-                admin->Display_info();
+                cout << admin->Display_info() << endl;
                 break;
 
             case 2: // Check Salary
-                admin->get_Salary();
+                cout << "Salary = " << admin->get_Salary() << endl;
                 break;
 
             case 3: // Edit Password
                 ClientManager::updatePassword(admin);
-                FileManager::updateAdmin();   // Call static method directly
+                FileManager::updateAdmin();
                 break;
 
             case 4: // Add New Employee
-                addEmployee(admin);
+                Admin::addEmployee(*admin);
                 break;
 
             case 5: // Add New Client
@@ -84,24 +83,47 @@ static bool adminOptions(Admin* admin) {
                 break;
 
             case 6: // List All Employees
-                listEmployee(admin);
+                admin->listEmployee();
                 break;
 
             case 7: // List All Clients
                 EmployeeManager::listAllClients(admin);
                 break;
 
-            case 8: // Search for an Employee
-                searchEmployee(admin);
+            case 8: { // Search for an Employee
+                int id;
+                cout << "Enter Employee ID to search: ";
+                cin >> id;
+                Employee* emp = Admin::searchEmployee(id);
+                if (emp) {
+                    cout << emp->Display_info() << endl;
+                } else {
+                    cout << "Employee not found!\n";
+                }
                 break;
+            }
 
             case 9: // Search for a Client
                 EmployeeManager::searchClient(admin);
                 break;
 
-            case 10: // Edit Employee Information
-                editEmployee(admin);
+            case 10: { // Edit Employee Information
+                int id;
+                string name, password;
+                double salary;
+
+                cout << "Enter Employee ID to edit: ";
+                cin >> id;
+                cout << "Enter new name: ";
+                cin >> name;
+                cout << "Enter new password: ";
+                cin >> password;
+                cout << "Enter new salary: ";
+                cin >> salary;
+
+                admin->editEmployee(id, name, password, salary);
                 break;
+            }
 
             case 11: // Edit Client Information
                 EmployeeManager::editClientInfo(admin);
@@ -113,26 +135,23 @@ static bool adminOptions(Admin* admin) {
 
             case 13: // Logout
                 cout << "\nLogging out...\n";
-                return false; // Exit the system
+                return false;
 
-            default: // Invalid input
-                cout << "\nPlease Enter a Number Exists in the Menu!\n";
+            default:
+                cout << "\nPlease Enter a Valid Number!\n";
                 break;
         }
 
-        // Ask if the admin wants to perform another operation
         cout << "\nDo you Want Another Operation? (Y/N)\n";
         cin >> flag;
         system("cls");
 
-    } while (flag == 'y' || flag == 'Y'); // Keep looping if user enters Y
+    } while (flag == 'y' || flag == 'Y');
 
     return true;
 }
 
 
-
-    
 
 
 };
