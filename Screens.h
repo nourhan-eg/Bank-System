@@ -59,30 +59,31 @@ public:
         system("cls");
     }
 
-
-        // loginScreen
+    // loginScreen
     static void loginScreen(int c) {
         int id;
         string password;
 
         switch (c) {
-    case 1: // Admin login
-        cout << "\n--- Admin Login ---\n";
+    case 1: // Client login
+        cout << "\n--- Client Login ---\n";
         cout << "Enter ID: ";
-        cin >> id;
+            cin >> id;
         cout << "Enter Password: ";
-        cin >> password;
+            cin >> password;
 
-        if (Admin* admin = AdminManager::login(id, password)) {
-            
-            AdminManager::AdminOptions(admin); 
+        if (Client* client = ClientManager::login(id, password)) {
+
+            ClientManager::clientOptions(client); 
+
         } 
         else {
 
-            cout << "Invalid Admin credentials \n";
+            cout << "Invalid Client credentials \n";
             return;
+
         }
-        break;
+            break;
 
     case 2: // Employee login
         cout << "\n--- Employee Login ---\n";
@@ -104,24 +105,22 @@ public:
         break;
 
     case 3: // Client login
-        cout << "\n--- Client Login ---\n";
+        cout << "\n--- Admin Login ---\n";
         cout << "Enter ID: ";
-            cin >> id;
+        cin >> id;
         cout << "Enter Password: ";
-            cin >> password;
+        cin >> password;
 
-        if (Client* client = ClientManager::login(id, password)) {
-
-            ClientManager::clientOptions(client); 
-
+        if (Admin* admin = AdminManager::login(id, password)) {
+            
+            AdminManager::AdminOptions(admin); 
         } 
         else {
 
-            cout << "Invalid Client credentials \n";
+            cout << "Invalid Admin credentials \n";
             return;
-
         }
-            break;
+        break;
 
         default:
             invalid(c);
@@ -131,9 +130,8 @@ public:
 
     // run app
     static void runApp() {
-        bankName();
-        welcome();
-
+        //bankName();
+        welcomePage();
         bool running = true;
         while (running) {
             loginOptions();
