@@ -65,18 +65,18 @@ public:
 
         case 2:
             system("cls");
-            admin->checkSalary();
+            admin->get_Salary();
             break;
 
         case 3:
             system("cls");
-            ClientManager::editPassword(admin);
+            ClientManager::updatePassword(admin);
             f.updateAdmin();
             break;
 
         case 4:
             system("cls");
-            newEmployee(admin);
+            addEmployee(admin);
             break;
 
         case 5:
@@ -86,7 +86,7 @@ public:
 
         case 6:
             system("cls");
-            listAllEmployees(admin);
+            listEmployee(admin);
             break;
 
         case 7:
@@ -96,17 +96,17 @@ public:
 
         case 8:
             system("cls");
-            searchForEmployee(admin);
+            searchEmployee(admin);
             break;
 
         case 9:
             system("cls");
-            EmployeeManager::searchForClient(admin);
+            EmployeeManager::searchClient(admin);
             break;
 
         case 10:
             system("cls");
-            editEmployeeInfo(admin);
+            editEmployee(admin);
             break;
 
         case 11:
