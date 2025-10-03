@@ -104,7 +104,7 @@ public:
         }
         break;
 
-    case 3: // Client login
+    case 3: // Admin login
         cout << "\n--- Admin Login ---\n";
         cout << "Enter ID: ";
         cin >> id;

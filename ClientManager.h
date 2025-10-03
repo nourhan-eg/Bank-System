@@ -2,29 +2,23 @@
 #include "Client.h"
 #include "Employee.h"
 #include "Screens.h"
-
 class ClientManager
 {
-private:
-	// Make constructor and destructor private since all methods are static
-	ClientManager() {}
-	~ClientManager() {}
-
 public:
-	// Prevent copying
-	ClientManager(const ClientManager&) = delete;
-	ClientManager& operator=(const ClientManager&) = delete;
-
-	// login method
-	static Client* login(int id, string password)
+	
+	 //client menu
+	static void printClientMenu()
 	{
-		for (Client& client : Client::getAllClients()) 
-		{
-			if (client.get_id() == id && client.get_password() == password) {
-				return &client; // Return pointer to the found client
-			}
-		}
-		return nullptr; // Return nullptr if no matching client is found
+		cout << "\n--- Client Menu ---\n"
+			<< "1. Deposit\n"
+			<< "2. Withdraw\n"
+			<< "3. Transfer Amount To\n"
+			<< "4. Check Balance\n"
+			<< "5. Update Password\n"
+			<< "6. Display Information\n"
+			<< "7. Back to Client Menu \n"
+			<< "8. Log out\n"
+			<< "===================\n";
 	}
 
 	//options methods
@@ -87,39 +81,49 @@ public:
 				break;
 			}
 			case 6:
+			{
+				client->Display_info();
+				break;
+			}
+
+			case 7:
+				return true;
+
+			case 8:
 				return false;
+
 			default:
 				Screens::invalid(choice);
 			}
-		}
-		while (true);
+		} while (true);
 		return true; // Add return statement even though it's unreachable
 	}
 
-	static void printClientMenu() {
-        cout << "\n--- Client Menu ---\n"
-        	<< "1. Deposit\n"
-        	<< "2. Withdraw\n"
-        	<< "3. Transfer To\n"
-        	<< "4. Check Balance\n"
-        	<< "5. Update Password\n"
-        	<< "6. Exit\n"
-        	<< "===================\n";
-    }
+	// login method
+	static Client* login(int id, string password)
+	{
+		for (Client& client : Client::getAllClients())
+		{
+			if (client.get_id() == id && client.get_password() == password) {
+				return &client; // Return pointer to the found client
+			}
+		}
+		return nullptr; // Return nullptr if no matching client is found
+	}
 
 	// Update the password of any person (Client / Employee / Admin)
 	static void updatePassword(Person* person) {
-    	string newPassword;
-    	cout << "Enter new password: ";
-    	cin >> newPassword;
+		string newPassword;
+		cout << "Enter new password: ";
+		cin >> newPassword;
 
-    	try {
-        person->set_password(newPassword);
-        cout << "Password updated successfully \n";
-    }
-    	catch (const invalid_argument& e) {
-        cout << "Error: " << e.what() << "\n";
-    }
+		try {
+			person->set_password(newPassword);
+			cout << "Password updated successfully \n";
+		}
+		catch (const invalid_argument& e) {
+			cout << "Error: " << e.what() << "\n";
+		}
 	}
 
 };
