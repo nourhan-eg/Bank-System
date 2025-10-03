@@ -50,101 +50,86 @@ public:
     }
 
     // admin options  method
-    static bool adminOptions(Admin* admin) {
-    AdminMenu();
-    cout << "\nPlease Choose an Option...\n";
+static bool adminOptions(Admin* admin) {
     int option;
-    cin >> option;
-    FileManager f;
-
-    switch (option) {
-        case 1:
-            system("cls");
-            admin->Display_info();
-            break;
-
-        case 2:
-            system("cls");
-            admin->get_Salary();
-            break;
-
-        case 3:
-            system("cls");
-            ClientManager::updatePassword(admin);
-            f.updateAdmin();
-            break;
-
-        case 4:
-            system("cls");
-            addEmployee(admin);
-            break;
-
-        case 5:
-            system("cls");
-            EmployeeManager::newClient(admin);
-            break;
-
-        case 6:
-            system("cls");
-            listEmployee(admin);
-            break;
-
-        case 7:
-            system("cls");
-            EmployeeManager::listAllClients(admin);
-            break;
-
-        case 8:
-            system("cls");
-            searchEmployee(admin);
-            break;
-
-        case 9:
-            system("cls");
-            EmployeeManager::searchClient(admin);
-            break;
-
-        case 10:
-            system("cls");
-            editEmployee(admin);
-            break;
-
-        case 11:
-            system("cls");
-            EmployeeManager::editClientInfo(admin);
-            break;
-
-        case 12:
-            system("cls");
-            back(admin);
-            break;
-
-        case 13:
-            system("cls");
-            return false;
-            break;
-
-        default:
-            system("cls");
-            cout << "\nPlease Enter a Number Exists in the Menu!\n";
-            back(admin);
-            break;
-    }
-
     char flag = 'y';
-    if (flag == 'y' || flag == 'Y') {
-        cout << "\nDo you Want Another Operation?(Y/N)\n";
+
+    do {
+        // Display the admin menu
+        AdminMenu(); 
+        cout << "\nPlease Choose an Option...\n";
+        cin >> option;
+        system("cls");
+
+        switch (option) {
+            case 1: // Display Information
+                admin->Display_info();
+                break;
+
+            case 2: // Check Salary
+                admin->get_Salary();
+                break;
+
+            case 3: // Edit Password
+                ClientManager::updatePassword(admin);
+                FileManager::updateAdmin();   // Call static method directly
+                break;
+
+            case 4: // Add New Employee
+                addEmployee(admin);
+                break;
+
+            case 5: // Add New Client
+                EmployeeManager::newClient(admin);
+                break;
+
+            case 6: // List All Employees
+                listEmployee(admin);
+                break;
+
+            case 7: // List All Clients
+                EmployeeManager::listAllClients(admin);
+                break;
+
+            case 8: // Search for an Employee
+                searchEmployee(admin);
+                break;
+
+            case 9: // Search for a Client
+                EmployeeManager::searchClient(admin);
+                break;
+
+            case 10: // Edit Employee Information
+                editEmployee(admin);
+                break;
+
+            case 11: // Edit Client Information
+                EmployeeManager::editClientInfo(admin);
+                break;
+
+            case 12: // Back to Admin Menu
+                cout << "\nReturning to Admin Menu...\n";
+                break;
+
+            case 13: // Logout
+                cout << "\nLogging out...\n";
+                return false; // Exit the system
+
+            default: // Invalid input
+                cout << "\nPlease Enter a Number Exists in the Menu!\n";
+                break;
+        }
+
+        // Ask if the admin wants to perform another operation
+        cout << "\nDo you Want Another Operation? (Y/N)\n";
         cin >> flag;
         system("cls");
 
-        if (flag == 'y' || flag == 'Y') {
-            adminOptions(admin);
-        } else {
-            return false;
-        }
-    }
+    } while (flag == 'y' || flag == 'Y'); // Keep looping if user enters Y
+
     return true;
 }
+
 
 
     
