@@ -1,6 +1,9 @@
 #pragma once
 #include "Admin.h"
 #include "Client.h"
+#include "FileManager.h"
+#include "EmployeeManager.h"
+#include "ClientManager.h"
 #include <iostream>
 
 class AdminManager {
@@ -57,7 +60,7 @@ public:
     switch (option) {
         case 1:
             system("cls");
-            admin->displayInfo();
+            admin->Display_info();
             break;
 
         case 2:
