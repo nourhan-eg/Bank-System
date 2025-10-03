@@ -3,11 +3,9 @@
 #include "Admin.h"
 #include "Client.h"
 #include "Employee.h"
-#include "EmployeeManager.h"
 #include "ClientManager.h"
-#include "Screens.h"
+#include "EmployeeManager.h"
 #include <iostream>
-using namespace std;
 class AdminManager
 {
 public:
@@ -54,28 +52,30 @@ public:
             cin >> option;
             system("cls");
 
-            switch (option) {
+            switch (option)
+            {
+             // Display Information
             case 1:
-            { // Display Information
+            { 
                 admin->Display_info();
                 break;
             }
-
+            // Check Salary
             case 2:
-            {// Check Salary
+            {
                 admin->get_Salary();
                 break;
             }
-
+            // Edit Password
             case 3:
-            {// Edit Password
+            {
                 ClientManager::updatePassword(admin);
                 break;
             }
             // Add New Employee
             case 4:
             {
-                Admin::addEmployee(admin);
+                addEmployee(admin);
                 break;
             }
             // Add New Client
@@ -85,11 +85,9 @@ public:
                 break;
             }
 
-            case 6: 
-            {// List All Employees
+            case 6: // List All Employees
                 Admin::listEmployee();
                 break;
-            }
 
             case 7:
             {// List All Clients
@@ -123,26 +121,23 @@ public:
                 break;
             }
 
-            case 11: 
-            {// Edit Client Information
+            case 11: // Edit Client Information
                 EmployeeManager::editClientInfo(admin);
                 break;
-            }
 
-            case 12:
-            { // Back to Admin Menu
+            case 12: // Back to Admin Menu
                 cout << "\nReturning to Admin Menu...\n";
                 break;
-            }
 
-            case 13:
-            { // Logout
-                cout << "\nLogging out...\n";
-                return false;
+            case 13: // Logout
+            {
+                Screens::logout();
+                return false; // Exit the system
             }
+               
 
-            default:
-                cout << "\nPlease Enter a Valid Number!\n";
+            default: // Invalid input
+                cout << "\nPlease Enter a Number Exists in the Menu!\n";
                 break;
             }
 
@@ -198,5 +193,16 @@ public:
             cout << "employee not found! (._.)\n";
         }
     }
+
+        static void addEmployee( Admin* admin) {
+        ofstream outFile("Admin.txt", ios::app);
+        if (!outFile.is_open()) {
+            cout << "Error: Cannot open admin.txt ￣へ￣" << endl;
+            return;
+        }
+        outFile << admin->toString() << endl;
+        outFile.close();
+        cout << "Employee added successfully ( ﾉ ﾟｰﾟ)ﾉ" << endl;
+        }
 
 };

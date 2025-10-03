@@ -1,6 +1,8 @@
 #include <iostream>
 #include <string>
 #include <windows.h>
+#include <sstream>
+#include <stdexcept>
 using namespace std;
 
 #include "Client.h"
@@ -13,22 +15,14 @@ using namespace std;
 #include "Screens.h"
 
 
-
 int main()
 {
+    try {
+       
+        Screens::runApp();
 
-    try
-    {
-        Screens::welcomePage();
-
-        cout << "Now the system is starting..." << endl;
-        //------------------------------------------------------------------//
- 
-       Screens::loginOptions();
-       Screens::loginAs();
-        
     }
-    catch (const invalid_argument& e) {
+    catch (const std::invalid_argument& e) {
         cout << "Validation error: " << e.what() << endl;
     }
 

@@ -23,7 +23,7 @@ public:
     }
 
     // Add new client method
-    static void newClient(Employee *employee)
+    static void newClient(Employee* employee)
     {
         string name, password;
         double balance;
@@ -47,9 +47,9 @@ public:
     }
 
     // login method
-    static Employee *login(int id, string password)
+    static Employee* login(int id, string password)
     {
-        for (Employee &employee : Employee::getAllEmployees())
+        for (Employee& employee : Employee::getAllEmployees())
         {
             if (employee.get_id() == id && employee.get_password() == password)
             {
@@ -60,13 +60,13 @@ public:
     }
 
     // edit client info method
-    static void editClientInfo(Employee *employee)
+    static void editClientInfo(Employee* employee)
     {
         int clientId;
         cout << "Enter Client ID to edit: ";
         cin >> clientId;
 
-        Client *client = employee->searchClient(clientId); // use Employee’s searchClient to search for the client id
+        Client* client = employee->searchClient(clientId); // use Employee’s searchClient to search for the client id
         if (client != nullptr)
         {
             string newName, newPassword;
@@ -103,7 +103,7 @@ public:
     }
 
     // Manages employee operations on client accounts
-    static bool employeeOptions(Employee *employee)
+    static bool employeeOptions(Employee* employee)
     {
         while (true)
         {
@@ -118,13 +118,13 @@ public:
             {
             case 1: // (1) Display Information
                 cout << "\n--- Employee Information ---\n";
-                cout << employee->Display_info() << endl;
+                 employee->Display_info() ;
                 system("pause");
                 break;
 
             case 2: // (2) Check Salary
                 cout << "\n--- Employee Salary ---\n";
-                 cout << "Salary = " << employee->get_Salary() << endl;
+                cout << "Salary = " << employee->get_Salary() << endl;
                 system("pause");
                 break;
 
@@ -157,7 +157,7 @@ public:
                 cout << "Enter Client ID to search: ";
                 cin >> clientId;
 
-                Client *client = employee->searchClient(clientId);
+                Client* client = employee->searchClient(clientId);
                 if (client != nullptr)
                 {
                     cout << "\n\\(^o^)/--- Client Found --- \\(^o^)/\n";

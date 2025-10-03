@@ -89,8 +89,11 @@ public:
 			case 7:
 				return true;
 
-			case 8:
+			case 8: 
+			{
+				Screens::logout();
 				return false;
+			}
 
 			default:
 				Screens::invalid(choice);
