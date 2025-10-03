@@ -1,37 +1,24 @@
 #pragma once
 #include "Admin.h"
 #include "Client.h"
-#include "FileManager.h"
-#include "EmployeeManager.h"
-#include "ClientManager.h"
 #include <iostream>
-
-class AdminManager {
-private:
-    // Make constructor and destructor private since all methods are static
-    AdminManager() {}
-    ~AdminManager() {}
-
+class AdminManager
+{
 public:
-    // Prevent copying
-    AdminManager(const AdminManager&) = delete;
-    AdminManager& operator=(const AdminManager&) = delete;
+    // login method
+    static Admin* login(int id, string password)
+    {
+        for (Admin& admin : Admin::getAllAdmins())
+        {
+            if (admin.get_id() == id && admin.get_password() == password)
+            {
+                return &admin; // Return pointer to the found client
+            }
+        }
+        return nullptr; // Return nullptr if no matching client is found
+    }
 
-	// login method
-	static Admin* login(int id, string password)
-	{
-		for (Admin &admin : Admin::getAllAdmins())
-		{
-			if (admin.get_id() == id && admin.get_password() == password)
-			{
-				return &admin; // Return pointer to the found client
-			}
-		}
-		return nullptr; // Return nullptr if no matching client is found
-	}
-
-	// Displays the Admin menu options
-	static void AdminMenu(){
+    static void AdminMenu() {
 
         cout << "(1) Display Information\n";
         cout << "(2) Check Salary\n";
@@ -50,58 +37,83 @@ public:
     }
 
     // admin options  method
-static bool adminOptions(Admin* admin) {
-    int option;
-    char flag = 'y';
+    static bool adminOptions(Admin* admin) {
+        int option;
+        char flag = 'y';
 
-    do {
-        // Display the admin menu
-        AdminMenu(); 
-        cout << "\nPlease Choose an Option...\n";
-        cin >> option;
-        system("cls");
+        do {
+            // Display the admin menu
+            AdminMenu();
+            cout << "\nPlease Choose an Option...\n";
+            cin >> option;
+            system("cls");
 
-        switch (option) {
-            case 1: // Display Information
+            switch (option) {
+            case 1:
+            { // Display Information
                 admin->Display_info();
                 break;
+            }
 
-            case 2: // Check Salary
+            case 2:
+            {// Check Salary
                 admin->get_Salary();
                 break;
+            }
 
-            case 3: // Edit Password
+            case 3:
+            {// Edit Password
                 ClientManager::updatePassword(admin);
-                FileManager::updateAdmin();   // Call static method directly
                 break;
-
-            case 4: // Add New Employee
-                addEmployee(admin);
+            }
+            // Add New Employee
+            case 4:
+            {
+                Admin::addEmployee(admin);
                 break;
-
-            case 5: // Add New Client
+            }
+            // Add New Client
+            case 5:
+            {
                 EmployeeManager::newClient(admin);
                 break;
+            }
 
             case 6: // List All Employees
-                listEmployee(admin);
+                Admin::listEmployee();
                 break;
 
-            case 7: // List All Clients
-                EmployeeManager::listAllClients(admin);
+            case 7:
+            {// List All Clients
+                Employee::listClient();
                 break;
+            }
 
-            case 8: // Search for an Employee
-                searchEmployee(admin);
+            case 8:
+            {// Search for an Employee
+                int id;
+                cout << "enter employee id : ";
+                cin >> id;
+                Admin::searchEmployee(id);
                 break;
+            }
 
             case 9: // Search for a Client
-                EmployeeManager::searchClient(admin);
+            {
+                int id;
+                cout << "enter client id : ";
+                cin >> id;
+                Employee::searchClient(id);
                 break;
+            }
 
-            case 10: // Edit Employee Information
-                editEmployee(admin);
+            // Edit Employee Information
+            case 10:
+            {
+                cout << "enter employee id";
+                editemployeeInfo(admin);
                 break;
+            }
 
             case 11: // Edit Client Information
                 EmployeeManager::editClientInfo(admin);
@@ -118,21 +130,59 @@ static bool adminOptions(Admin* admin) {
             default: // Invalid input
                 cout << "\nPlease Enter a Number Exists in the Menu!\n";
                 break;
+            }
+
+            // Ask if the admin wants to perform another operation
+            cout << "\nDo you Want Another Operation? (Y/N)\n";
+            cin >> flag;
+            system("cls");
+
+        } while (flag == 'y' || flag == 'Y'); // Keep looping if user enters Y
+
+        return true;
+    }
+
+
+    static void editemployeeInfo(Admin* admin)
+    {
+        int employeeId;
+        cout << "Enter Client ID to edit: ";
+        cin >> employeeId;
+
+        Employee* employee = admin->searchEmployee(employeeId); // use Employee’s searchClient to search for the client id
+        if (employee != nullptr)
+        {
+            string newName, newPassword;
+            double newSalary;
+
+            cout << "Editing employee " << employee->get_name() << endl;
+
+            // Validate name
+            cout << "Enter new name: ";
+            cin >> newName;
+            Validation::validate_name(newName);
+
+            // Validate password
+            cout << "Enter new password: ";
+            cin >> newPassword;
+            Validation::validate_password(newPassword);
+
+            // Validate balance
+            cout << "Enter new salary: ";
+            cin >> newSalary;
+            Validation::validate_balance(newSalary);
+
+            // Update client
+            employee->set_name(newName);
+            employee->set_password(newPassword);
+            employee->set_Salary(newSalary);
+
+            cout << "employee info updated successfully! (•‿•)\n";
         }
-
-        // Ask if the admin wants to perform another operation
-        cout << "\nDo you Want Another Operation? (Y/N)\n";
-        cin >> flag;
-        system("cls");
-
-    } while (flag == 'y' || flag == 'Y'); // Keep looping if user enters Y
-
-    return true;
-}
-
-
-
-    
-
+        else
+        {
+            cout << "employee not found! (._.)\n";
+        }
+    }
 
 };
