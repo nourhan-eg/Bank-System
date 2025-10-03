@@ -41,7 +41,6 @@ public:
         int option;
         char flag = 'y';
 
-<<<<<<< HEAD
         do {
             // Display the admin menu
             AdminMenu();
@@ -53,48 +52,24 @@ public:
             case 1:
             { // Display Information
                 admin->Display_info();
-=======
-    do {
-        AdminMenu(); 
-        cout << "\nPlease Choose an Option...\n";
-        cin >> option;
-        system("cls");
-
-        switch (option) {
-            case 1: // Display Information
-                cout << admin->Display_info() << endl;
->>>>>>> f26ebef8a68021d224cecd5a3e87d7fe1a45bb72
                 break;
             }
 
-<<<<<<< HEAD
             case 2:
             {// Check Salary
                 admin->get_Salary();
-=======
-            case 2: // Check Salary
-                cout << "Salary = " << admin->get_Salary() << endl;
->>>>>>> f26ebef8a68021d224cecd5a3e87d7fe1a45bb72
                 break;
             }
 
             case 3:
             {// Edit Password
                 ClientManager::updatePassword(admin);
-<<<<<<< HEAD
                 break;
             }
             // Add New Employee
             case 4:
             {
                 Admin::addEmployee(admin);
-=======
-                FileManager::updateAdmin();
-                break;
-
-            case 4: // Add New Employee
-                Admin::addEmployee(*admin);
->>>>>>> f26ebef8a68021d224cecd5a3e87d7fe1a45bb72
                 break;
             }
             // Add New Client
@@ -104,13 +79,11 @@ public:
                 break;
             }
 
-            case 6: // List All Employees
-<<<<<<< HEAD
+            case 6: 
+            {// List All Employees
                 Admin::listEmployee();
-=======
-                admin->listEmployee();
->>>>>>> f26ebef8a68021d224cecd5a3e87d7fe1a45bb72
                 break;
+            }
 
             case 7:
             {// List All Clients
@@ -118,25 +91,12 @@ public:
                 break;
             }
 
-<<<<<<< HEAD
             case 8:
             {// Search for an Employee
                 int id;
                 cout << "enter employee id : ";
                 cin >> id;
                 Admin::searchEmployee(id);
-=======
-            case 8: { // Search for an Employee
-                int id;
-                cout << "Enter Employee ID to search: ";
-                cin >> id;
-                Employee* emp = Admin::searchEmployee(id);
-                if (emp) {
-                    cout << emp->Display_info() << endl;
-                } else {
-                    cout << "Employee not found!\n";
-                }
->>>>>>> f26ebef8a68021d224cecd5a3e87d7fe1a45bb72
                 break;
             }
 
@@ -149,43 +109,31 @@ public:
                 break;
             }
 
-<<<<<<< HEAD
             // Edit Employee Information
             case 10:
             {
                 cout << "enter employee id";
                 editemployeeInfo(admin);
-=======
-            case 10: { // Edit Employee Information
-                int id;
-                string name, password;
-                double salary;
-
-                cout << "Enter Employee ID to edit: ";
-                cin >> id;
-                cout << "Enter new name: ";
-                cin >> name;
-                cout << "Enter new password: ";
-                cin >> password;
-                cout << "Enter new salary: ";
-                cin >> salary;
-
-                admin->editEmployee(id, name, password, salary);
->>>>>>> f26ebef8a68021d224cecd5a3e87d7fe1a45bb72
                 break;
             }
 
-            case 11: // Edit Client Information
+            case 11: 
+            {// Edit Client Information
                 EmployeeManager::editClientInfo(admin);
                 break;
+            }
 
-            case 12: // Back to Admin Menu
+            case 12:
+            { // Back to Admin Menu
                 cout << "\nReturning to Admin Menu...\n";
                 break;
+            }
 
-            case 13: // Logout
+            case 13:
+            { // Logout
                 cout << "\nLogging out...\n";
                 return false;
+            }
 
             default:
                 cout << "\nPlease Enter a Valid Number!\n";
