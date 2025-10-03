@@ -124,7 +124,7 @@ public:
 
             case 2: // (2) Check Salary
                 cout << "\n--- Employee Salary ---\n";
-                cout << "Salary = " << employee->get_salary() << endl;
+                 cout << "Salary = " << employee->get_Salary() << endl;
                 system("pause");
                 break;
 
