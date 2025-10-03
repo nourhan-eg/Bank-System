@@ -9,14 +9,16 @@
 #include <chrono>
 
 #include "Validation.h"
-#include "AdminManager.h"
-//#include "EmployeeManager.h"
-//#include "ClientManager.h"
+
 #include "Admin.h"
 #include "Employee.h"
 #include "Client.h"
 
 using namespace std;
+class ClientManager;
+class EmployeeManager;
+class AdminManager;
+
 
 class Screens {
 public:
@@ -146,64 +148,7 @@ public:
     }
 
     // Login screen
-    static void loginScreen(int c) {
-        int id;
-        string password;
-
-        switch (c) {
-        case 1: { // Client login
-            cout << "\n--- Client Login ---\n";
-            cout << "Enter ID: ";
-            cin >> id;
-            cout << "Enter Password: ";
-            cin >> password;
-
-            if (Client* client = ClientManager::login(id, password)) {
-                ClientManager::clientOptions(client); // must take Client*
-            }
-            else {
-                cout << "Invalid Client credentials \n";
-            }
-            break;
-        }
-
-        case 2: { // Employee login
-            cout << "\n--- Employee Login ---\n";
-            cout << "Enter ID: ";
-            cin >> id;
-            cout << "Enter Password: ";
-            cin >> password;
-
-            if (Employee* emp = EmployeeManager::login(id, password)) {
-                EmployeeManager::employeeOptions(emp); // must take Employee*
-            }
-            else {
-                cout << "Invalid Employee credentials \n";
-            }
-            break;
-        }
-
-        case 3: { // Admin login
-            cout << "\n--- Admin Login ---\n";
-            cout << "Enter ID: ";
-            cin >> id;
-            cout << "Enter Password: ";
-            cin >> password;
-
-            if (Admin* admin = AdminManager::login(id, password)) {
-                AdminManager::adminOptions(admin); // must take Admin*
-            }
-            else {
-                cout << "Invalid Admin credentials \n";
-            }
-            break;
-        }
-
-        default:
-            invalid(c);
-            break;
-        }
-    }
+    static void loginScreen(int c);
 
     // Run the app
     static void runApp() {
