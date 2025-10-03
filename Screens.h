@@ -4,12 +4,12 @@
 #include <iostream>
 #include <string>
 #include "Validation.h"
-#include "AdminManager.h"
-#include "EmployeeManager.h"
-#include "ClientManager.h"
 #include "Admin.h"
 #include "Employee.h"
 #include "Client.h"
+class AdminManager;
+class EmployeeManager;
+class ClientManager;
 
 using namespace std;
 

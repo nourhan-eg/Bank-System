@@ -1,7 +1,13 @@
 #pragma once
+#include "windows.h"
 #include "Admin.h"
 #include "Client.h"
+#include "Employee.h"
+#include "EmployeeManager.h"
+#include "ClientManager.h"
+#include "Screens.h"
 #include <iostream>
+using namespace std;
 class AdminManager
 {
 public:
@@ -187,25 +193,10 @@ public:
 
             cout << "employee info updated successfully! (•‿•)\n";
         }
-<<<<<<< HEAD
         else
         {
             cout << "employee not found! (._.)\n";
         }
     }
-=======
-
-        cout << "\nDo you Want Another Operation? (Y/N)\n";
-        cin >> flag;
-        system("cls");
-
-    } while (flag == 'y' || flag == 'Y');
-
-    return true;
-}
-
-
-
->>>>>>> f26ebef8a68021d224cecd5a3e87d7fe1a45bb72
 
 };
