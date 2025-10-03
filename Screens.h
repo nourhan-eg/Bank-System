@@ -1,91 +1,107 @@
 #pragma once
-#define WIN32_LEAN_AND_MEAN  // Reduces the number of Windows headers included
+#define WIN32_LEAN_AND_MEAN  
 #include <windows.h>
 #include <iostream>
 #include <string>
+#include <sstream>
+#include <limits>
+#include <thread>
+#include <chrono>
+
 #include "Validation.h"
+#include "AdminManager.h"
+#include "EmployeeManager.h"
+#include "ClientManager.h"
 #include "Admin.h"
 #include "Employee.h"
 #include "Client.h"
-class AdminManager;
-class EmployeeManager;
-class ClientManager;
 
 using namespace std;
 
 class Screens {
 public:
 
-static int getConsoleWidth() {
-    CONSOLE_SCREEN_BUFFER_INFO CScreenBI;
-    int columns;
-    GetConsoleScreenBufferInfo(GetStdHandle(STD_OUTPUT_HANDLE), &CScreenBI);
-    columns = CScreenBI.srWindow.Right - CScreenBI.srWindow.Left + 1;
-    return columns;
-}
+    // Get console width
+    static int getConsoleWidth() {
+        CONSOLE_SCREEN_BUFFER_INFO CScreenBI;
+        int columns;
+        GetConsoleScreenBufferInfo(GetStdHandle(STD_OUTPUT_HANDLE), &CScreenBI);
+        columns = CScreenBI.srWindow.Right - CScreenBI.srWindow.Left + 1;
+        return columns;
+    }
 
-// Print text centered in the console
-static void printCentered(string text) {
-    int width = getConsoleWidth();
-    int pad = (width - text.size()) / 2;
-    for (int i = 0; i < pad; i++) cout << " ";
-    cout << text << endl;
+    // Print text centered in the console
+    static void printCentered(const string& text) {
+        int width = getConsoleWidth();
+        int pad = (width - (int)text.size()) / 2;
+        if (pad < 0) pad = 0;
+        cout << string(pad, ' ') << text << endl;
+    }
 
-}
+    // Print ASCII art centered line by line
+    static void printAsciiCentered(const string& asciiArt) {
+        stringstream ss(asciiArt);
+        string line;
+        while (getline(ss, line)) {
+            printCentered(line);
+        }
+    }
 
-static void welcomePage() {
-    system("cls");
-    cout << R"(
+    // Welcome page
+    static void welcomePage() {
+        system("cls");
+        string asciiArt = R"(
  /$$$$$$$                      /$$       /$$                           
 | $$__  $$                    | $$      |__/                           
-| $$  \ $$  /$$$$$$  /$$$$$$$| $$   /$$ /$$ /$$$$$$$   /$$$$$$       
-| $$$$$$$  |____  $$| $$__  $| $$  /$$/| $$| $$__  $$ /$$__  $$      
-| $$__  $$  /$$$$$$$| $$  \ $| $$$$$$/ | $$| $$  \ $$| $$  \ $$      
-| $$  \ $$ /$$__  $$| $$  | $| $$_  $$ | $$| $$  | $$| $$  | $$      
-| $$$$$$$/|  $$$$$$$| $$  | $| $$ \  $$| $$| $$  | $$|  $$$$$$$      
-|_______/  \_______/|__/  |__|__/  \__/|__/|__/  |__/ \____  $$      
-                                                      /$$  \ $$      
-                                                        $$$$$$/       
-  /$$$$$$  /$$     /$$  /$$$$$$  /$$$$$$$$ /$$$$$$$$ /$$      /$$
- /$$__  $$|  $$   /$$/ /$$__  $$|__  $$__/| $$_____/| $$$    /$$$
-| $$  \__/ \  $$ /$$/ | $$  \__/   | $$   | $$      | $$$$  /$$$$
-|  $$$$$$   \  $$$$<  |  $$$$$$    | $$   | $$$$$   | $$ $$/$$ $$
- \____  $$   \  $$     \____  $$   | $$   | $$__/   | $$  $$$| $$
- /$$  \ $$    | $$     /$$  \ $$   | $$   | $$      | $$\  $ | $$
-|  $$$$$$/    | $$    |  $$$$$$/   | $$   | $$$$$$$$| $$ \/  | $$
- \______/     |__/     \______/    |__/   |________/|__/     |__/
-    )" << endl;
+| $$  \ $$  /$$$$$$  /$$$$$$$ | $$   /$$ /$$ /$$$$$$$   /$$$$$$        
+| $$$$$$$  |____  $$| $$__  $$| $$  /$$/| $$| $$__  $$ /$$__  $$       
+| $$__  $$  /$$$$$$$| $$  \ $$| $$$$$$/ | $$| $$  \ $$| $$  \ $$       
+| $$  \ $$ /$$__  $$| $$  | $$| $$_  $$ | $$| $$  | $$| $$  | $$       
+| $$$$$$$/|  $$$$$$$| $$  | $$| $$ \  $$| $$| $$  | $$|  $$$$$$$       
+|_______/  \_______/|__/  |__|__/  \__/|__/|__/  |__/ \____  $$       
+                                                      /$$  \ $$       
+                                                        $$$$$$/        
+  /$$$$$$  /$$     /$$  /$$$$$$  /$$$$$$$$ /$$$$$$$$ /$$      /$$      
+ /$$__  $$|  $$   /$$/ /$$__  $$|__  $$__/| $$_____/| $$$    /$$$      
+| $$  \__/ \  $$ /$$/ | $$  \__/   | $$   | $$      | $$$$  /$$$$      
+|  $$$$$$   \  $$$$/  |  $$$$$$    | $$   | $$$$$   | $$ $$/$$ $$      
+ \____  $$   \  $$/    \____  $$   | $$   | $$__/   | $$  $$$| $$      
+ /$$  \ $$    | $$     /$$  \ $$   | $$   | $$      | $$\  $ | $$      
+|  $$$$$$/    | $$    |  $$$$$$/   | $$   | $$$$$$$$| $$ \/  | $$      
+ \______/     |__/     \______/    |__/   |________/|__/     |__/      
+    )";
 
-    Sleep(3000);  // Wait for 3 seconds
-    system("cls");
+        printAsciiCentered(asciiArt);
 
-    string stars(getConsoleWidth(), '=');
-    cout << stars << endl;
-    printCentered(" Welcome to Our Banking System ");
-    cout << endl;
-    
-    // Team information with proper formatting
-    printCentered("Created by The Mighty Zinger Lovers Team");
-    cout << endl;
-    printCentered("1. Nourhan Ezzat");
-    printCentered("2. Mariam Mohamed");
-    printCentered("3. Hagar Khaled");
-    printCentered("4. Mariam Hussien");
-    printCentered("5. Ahmed Ghareeb");
-    printCentered("6. Abdo Sonbol");
-    cout << endl;
-    
-    printCentered("  Secure | Fast | Reliable  ");
-    cout << stars << endl;
-    cout << endl;
-    printCentered("Press Enter to continue...");
+        this_thread::sleep_for(chrono::seconds(3)); // Portable sleep
+        system("cls");
 
-    cin.ignore();
-    system("cls");
-}
+        string stars(getConsoleWidth(), '=');
+        cout << stars << endl;
+        printCentered(" Welcome to Our Banking System ");
+        cout << endl;
 
+        printCentered("Created by The Programming Lovers Team");
 
-    // login options
+        cout << endl;
+        printCentered("1. Nourhan Ezzat");
+        printCentered("2. Mariam Mohamed");
+        printCentered("3. Hagar Khaled");
+        printCentered("4. Mariam Hussien");
+        printCentered("5. Ahmed Ghareeb");
+        printCentered("6. Abdo Sonbol");
+        cout << endl;
+
+        printCentered("  Secure | Fast | Reliable  ");
+        cout << stars << endl;
+        cout << endl;
+        printCentered("Press Enter to continue...");
+
+        cin.ignore();
+        system("cls");
+    }
+
+    // Login options menu
     static void loginOptions() {
         cout << "=============================\n";
         cout << "        Login Options        \n";
@@ -100,125 +116,110 @@ static void welcomePage() {
     // login as 
     static int loginAs() {
         int choice;
-        do{
+        do {
             cout << "Enter choice: ";
             cin >> choice;
 
-            if(!Validation::validate_choice(choice, 0, 3)){
-                cout << "Invalid choice! choose between 1, 2 and 3 only!";
+            if (!Validation::validate_choice(choice, 0, 3)) {
+                cout << "Invalid choice! Please choose between 0, 1, 2, or 3.\n";
             }
         } while (!Validation::validate_choice(choice, 0, 3));
 
         return choice;
     }
 
-    // Displays error message for invalid menu choices
+    // Invalid menu choice
     static void invalid(int c) {
         system("cls");
         cout << "\nError: Invalid choice '" << c << "'\n";
         cout << "Please select a valid option from the menu.\n";
-        Sleep(1500);
+        this_thread::sleep_for(chrono::milliseconds(1500));
     }
 
-    // Handles user logout with farewell message
+    // Logout
     static void logout() {
         system("cls");
         cout << "\nLogging out...\n";
         cout << "Thank you for using our banking system!\n";
-        Sleep(1000);
+        this_thread::sleep_for(chrono::seconds(1));
         system("cls");
     }
 
-    // loginScreen
+    // Login screen
     static void loginScreen(int c) {
         int id;
         string password;
 
         switch (c) {
-    case 1: // Client login
-        cout << "\n--- Client Login ---\n";
-        cout << "Enter ID: ";
+        case 1: { // Client login
+            cout << "\n--- Client Login ---\n";
+            cout << "Enter ID: ";
             cin >> id;
-        cout << "Enter Password: ";
+            cout << "Enter Password: ";
             cin >> password;
 
-        if (Client* client = ClientManager::login(id, password)) {
-
-            ClientManager::clientOptions(client); 
-
-        } 
-        else {
-
-            cout << "Invalid Client credentials \n";
-            return;
-
-        }
+            if (Client* client = ClientManager::login(id, password)) {
+                ClientManager::clientOptions(client); // must take Client*
+            }
+            else {
+                cout << "Invalid Client credentials \n";
+            }
             break;
+        }
 
-    case 2: // Employee login
-        cout << "\n--- Employee Login ---\n";
-        cout << "Enter ID: ";
+        case 2: { // Employee login
+            cout << "\n--- Employee Login ---\n";
+            cout << "Enter ID: ";
             cin >> id;
-        cout << "Enter Password: ";
+            cout << "Enter Password: ";
             cin >> password;
 
-        if (Employee* emp = EmployeeManager::login(id, password)) {
-
-            EmployeeManager::employeeOptions(emp); 
-
-        } 
-        else {
-
-            cout << "Invalid Employee credentials \n";
-            return;
+            if (Employee* emp = EmployeeManager::login(id, password)) {
+                EmployeeManager::employeeOptions(emp); // must take Employee*
+            }
+            else {
+                cout << "Invalid Employee credentials \n";
+            }
+            break;
         }
-        break;
 
-    case 3: // Admin login
-        cout << "\n--- Admin Login ---\n";
-        cout << "Enter ID: ";
-        cin >> id;
-        cout << "Enter Password: ";
-        cin >> password;
+        case 3: { // Admin login
+            cout << "\n--- Admin Login ---\n";
+            cout << "Enter ID: ";
+            cin >> id;
+            cout << "Enter Password: ";
+            cin >> password;
 
-        if (Admin* admin = AdminManager::login(id, password)) {
-            
-            AdminManager::adminOptions(admin); 
-        } 
-        else {
-
-            cout << "Invalid Admin credentials \n";
-            return;
+            if (Admin* admin = AdminManager::login(id, password)) {
+                AdminManager::adminOptions(admin); // must take Admin*
+            }
+            else {
+                cout << "Invalid Admin credentials \n";
+            }
+            break;
         }
-        break;
 
         default:
             invalid(c);
             break;
+        }
     }
-}
 
-    // run app
+    // Run the app
     static void runApp() {
-        //bankName();
         welcomePage();
         bool running = true;
         while (running) {
             loginOptions();
             int choice = loginAs();
 
-            if (choice == 0) { // for exit
-
+            if (choice == 0) {
                 cout << "\nExiting application. Goodbye!\n";
                 running = false;
-
-            } 
-
+            }
             else {
-
-                loginScreen(choice);  
-                logout();  
-
+                loginScreen(choice);
+                logout();
             }
         }
     }
