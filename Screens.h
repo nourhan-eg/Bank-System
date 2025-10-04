@@ -164,7 +164,7 @@ public:
             }
             else {
                 loginScreen(choice);
-                logout();
+                //logout();
             }
         }
     }
