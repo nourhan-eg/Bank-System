@@ -133,7 +133,7 @@ public:
             {
             case 1: // (1) Display Information
                 cout << "\n--- Employee Information ---\n";
-                 employee->Display_info() ;
+                cout << employee->Display_info() << endl;
                 system("pause");
                 break;
 

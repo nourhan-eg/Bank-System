@@ -43,6 +43,6 @@ public:
     }
 
     string Display_info() const {
-        return "Admin info \n" + Employee::Display_info();
+        return "Admin info: \n" + Employee::Display_info();
     }
 };

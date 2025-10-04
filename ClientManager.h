@@ -82,7 +82,7 @@ public:
 			}
 			case 6:
 			{
-				client->Display_info();
+				cout << client->Display_info() << endl;
 				break;
 			}
 

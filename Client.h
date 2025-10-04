@@ -114,7 +114,7 @@ public:
     // Display_info Method
 
     string Display_info() const {
-        return "Client info \n"
+        return "Client info:\n"
             + Person::Display_info()
             + "Balance: " + to_string(balance)
             + "\n";

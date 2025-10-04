@@ -23,7 +23,9 @@ public:
     }
 
     static void AdminMenu() {
-
+        cout << "\n=============================\n";
+        cout << "           Admin Menu           ";
+        cout << "\n=============================\n";
         cout << "(1) Display Information\n";
         cout << "(2) Check Salary\n";
         cout << "(3) Edit Password\n";
@@ -37,6 +39,8 @@ public:
         cout << "(11) Edit Client Information\n";
         cout << "(12) Back to Admin Menu\n";
         cout << "(13) Logout\n";
+        cout << "=============================\n";
+        
 
     }
 
@@ -50,14 +54,13 @@ public:
             AdminMenu();
             cout << "\nPlease Choose an Option...\n";
             cin >> option;
-            system("cls");
 
             switch (option)
             {
              // Display Information
             case 1:
             { 
-                admin->Display_info();
+                cout << admin->Display_info() << endl;
                 break;
             }
             // Check Salary

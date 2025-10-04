@@ -2,6 +2,7 @@
 #include "ClientManager.h"
 #include "EmployeeManager.h"
 #include "AdminManager.h"
+#include "FilesHelper.h"
 
 void Screens::loginScreen(int c) {
     int id;
@@ -9,6 +10,8 @@ void Screens::loginScreen(int c) {
 
     switch (c) {
     case 1: { // Client login
+        Client::getAllClients().clear();      // Clear previous data
+        FilesHelper::getClients(); // Load clients data from file before each login
         cout << "\n--- Client Login ---\n";
         cout << "Enter ID: ";
         cin >> id;
@@ -24,6 +27,8 @@ void Screens::loginScreen(int c) {
         break;
     }
     case 2: { // Employee login
+        Employee::getAllEmployees().clear();      // Clear previous data
+        FilesHelper::getEmployees(); // Load Employee data from file before each login
         cout << "\n--- Employee Login ---\n";
         cout << "Enter ID: ";
         cin >> id;
@@ -39,6 +44,8 @@ void Screens::loginScreen(int c) {
         break;
     }
     case 3: { // Admin login
+        Admin::getAllAdmins().clear();      // Clear previous data
+        FilesHelper::getAdmins();          // Load Admin data from file before each login
         cout << "\n--- Admin Login ---\n";
         cout << "Enter ID: ";
         cin >> id;
