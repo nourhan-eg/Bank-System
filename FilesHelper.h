@@ -28,7 +28,7 @@ public:
     static int getLastId(string fileName)
     {
         ifstream file(fileName, ios::in);
-        int lastId;
+        int lastId =1;
 
         if (file.is_open())
         {
@@ -42,90 +42,74 @@ public:
             return 0;
         }
     }
-    //save client method
+    // Save a new client
     static void saveClient(const Client& client)
     {
         int id = getLastId("ClientLastID.txt");
-        string fileName = "ClientsData.txt";
-        ofstream file(fileName, ios::app);
+        ofstream file("Clients.txt", ios::app);
         if (file.is_open()) {
-
-            
-            file << id + 1<<"|"<<client.get_name()<<"|"<<client.get_password()<<"|"<<client.get_balance() << endl;
+            file << id + 1 << "|" << client.get_name() << "|" << client.get_password() << "|" << client.get_balance() << endl;
             file.close();
-			saveLastId("ClientLastID.txt", id + 1);
+            saveLastId("ClientLastID.txt", id + 1);
         }
-
     }
-    //save employee method
-    static void saveEmployee(string fileName, string lastIdFile, const Employee& employee)
-    {
-        int id = getLastId(lastIdFile);
-        ofstream file(fileName, ios::app);
+
+    // Save a new employee
+    static void saveEmployee(const Employee& employee) {
+        int id = getLastId("EmployeeLastID.txt");
+        ofstream file("Employee.txt", ios::app);
         if (file.is_open()) {
-
-
             file << id + 1 << "|" << employee.get_name() << "|" << employee.get_password() << "|" << employee.get_Salary() << endl;
             file.close();
-            saveLastId(lastIdFile, id + 1);
+            saveLastId("EmployeeLastID.txt", id + 1);
         }
     }
 
-    // get Clients method
-    static void getClients()
-    {
+    // Save a new admin
+    static void saveAdmin(const Admin& admin) {
+        int id = getLastId("AdminLastID.txt");
+        ofstream file("Admins.txt", ios::app);
+        if (file.is_open()) {
+            file << id + 1 << "|" << admin.get_name() << "|" << admin.get_password() << endl;
+            file.close();
+            saveLastId("AdminLastID.txt", id + 1);
+        }
+    }
+
+    // Load all clients
+    static void getClients() {
         ifstream file("Clients.txt");
         string line;
-
-        if (!file.is_open())
-        {
-            return;
-        }
-        while (getline(file, line))
-        {
+        if (!file.is_open()) return;
+        while (getline(file, line)) {
             if (line.empty()) continue;
-			Client::setAllClients(MyParser::parseToClient(line));
+            Client::setAllClients(MyParser::parseToClient(line));
         }
-
         file.close();
     }
 
-    //get employees method
-    static void getEmployees()
-    {
+    // Load all employees
+    static void getEmployees() {
         ifstream file("Employee.txt");
         string line;
-
-        // if the file isn't open
-        if (!file.is_open()) {
-
-            // throw error
-            return;
-        }
+        if (!file.is_open()) return;
         while (getline(file, line)) {
             if (line.empty()) continue;
-
-			Employee::setAllEmployees(MyParser::parseToEmployee(line));
+            Employee::setAllEmployees(MyParser::parseToEmployee(line));
         }
+        file.close();
     }
 
-    //get admin method
-    static void getAdmins()
-    {
+    // Load all admins
+    static void getAdmins() {
         ifstream file("Admins.txt");
         string line;
-
-        // if the file isn't open
-        if (!file.is_open()) {
-
-            // throw error
-            return; // get tf out
-        }
+        if (!file.is_open()) return;
         while (getline(file, line)) {
             if (line.empty()) continue;
-
-			Admin::setAllAdmins(MyParser::parseToAdmin(line));
+            Admin::setAllAdmins(MyParser::parseToAdmin(line));
         }
+        file.close();
     }
 
     //clear file method
