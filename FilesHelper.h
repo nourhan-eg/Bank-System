@@ -102,7 +102,7 @@ public:
 
     // Load all admins
     static void getAdmins() {
-        ifstream file("Admins.txt");
+        ifstream file("Admin.txt");
         string line;
         if (!file.is_open()) return;
         while (getline(file, line)) {
