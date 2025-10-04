@@ -28,7 +28,7 @@ public:
 
 		do
 		{
-			printClientMenu(); // اومال انا عاملها ليه Dont repeat yourself 
+			printClientMenu(); 
 			cout << "Enter your choice: ";
 			cin >> choice;
 			cin.ignore(); // Clear newline character from input buffer
@@ -60,7 +60,7 @@ public:
 				cin >> recipientId;
 				//Employee::searchClient(recipientId);
 				if (Employee::searchClient(recipientId) == nullptr) { // chech if the recipient client exists
-					cout << "Recipient client not found!\n";
+					cout << "Recipient client not found (>_<)\n";
 					break;
 				}
 				double amount;
@@ -82,7 +82,7 @@ public:
 			}
 			case 6:
 			{
-				cout << client->Display_info() << endl;
+				client->Display_info();
 				break;
 			}
 
@@ -102,15 +102,32 @@ public:
 		return true; // Add return statement even though it's unreachable
 	}
 
-	// login method
 	static Client* login(int id, string password)
 	{
-		for (Client& client : Client::getAllClients())
+		ifstream file("Clients.txt");
+
+		if (!file.is_open()) {
+			cout << "Error: cannot open Clients.txt\n";
+			return nullptr;
+		}
+
+		string line;
+		while (getline(file, line))
 		{
-			if (client.get_id() == id && client.get_password() == password) {
-				return &client; // Return pointer to the found client
+			if (line.empty()) continue; // Skip empty lines in file
+
+			Client client = MyParser::parseToClient(line); // Convert line into Client object
+
+			if (client.get_id() == id && client.get_password() == password)
+			{
+				cout << "\nLogin successful. Welcome, " << client.get_name() << "!\n";
+				file.close();
+				return new Client(client); // Return a dynamic copy (Pointer) of Client
 			}
 		}
+
+		file.close();
+		cout << "Invalid Client credentials.\n";
 		return nullptr; // Return nullptr if no matching client is found
 	}
 
@@ -122,7 +139,7 @@ public:
 
 		try {
 			person->set_password(newPassword);
-			cout << "Password updated successfully!\n";
+			cout << "Password updated successfully \n";
 		}
 		catch (const invalid_argument& e) {
 			cout << "Error: " << e.what() << "\n";
