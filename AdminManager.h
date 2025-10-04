@@ -86,12 +86,12 @@ public:
             }
 
             case 6: // List All Employees
-                Admin::listEmployee();
+                admin->listEmployee();
                 break;
 
             case 7:
             {// List All Clients
-                Employee::listClient();
+                admin->listClient(); // If 'admin' is an Employee pointer and has access to listClient()
                 break;
             }
 

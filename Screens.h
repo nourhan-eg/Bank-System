@@ -86,12 +86,12 @@ public:
         printCentered("Created by The Programming Lovers Team");
 
         cout << endl;
-        printCentered("1. Nourhan Ezzat");
+        printCentered("1. Nourhan Ezzat ");
         printCentered("2. Mariam Mohamed");
-        printCentered("3. Hagar Khaled");
+        printCentered("3. Hagar Khaled  ");
         printCentered("4. Mariam Hussien");
-        printCentered("5. Ahmed Ghareeb");
-        printCentered("6. Abdo Sonbol");
+        printCentered("5. Ahmed Ghareeb ");
+        printCentered("6. Abdo Sonbol   ");
         cout << endl;
 
         printCentered("  Secure | Fast | Reliable  ");

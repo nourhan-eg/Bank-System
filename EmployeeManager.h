@@ -40,7 +40,8 @@ public:
         cin >> balance;
         Validation::validate_balance(balance);
 
-        Client newClient(name, password, balance);
+        int id = getNextClientId(); // Use the helper to get a unique ID
+        Client newClient(id, name, password, balance);
         employee->addClient(newClient);
 
         cout << "Client added successfully!\n";
@@ -100,6 +101,20 @@ public:
         {
             cout << "Client not found! (._.)\n";
         }
+    }
+
+    // Helper function to get the next available client ID
+    static int getNextClientId() {
+        int maxId = 0;
+        // Assuming Employee::getAllEmployees() returns a vector of all employees
+        for (const Employee& emp : Employee::getAllEmployees()) {
+            for (const Client& client : emp.getAllClients()) { // Assuming getAllClients() returns vector<Client>
+                if (client.get_id() > maxId) {
+                    maxId = client.get_id();
+                }
+            }
+        }
+        return maxId + 1;
     }
 
     // Manages employee operations on client accounts
