@@ -47,6 +47,25 @@ public:
         cout << "Client added successfully!\n";
     }
 
+    // List all clients method
+    static void listAllClients(Employee* employee)
+    {
+        auto& clients = employee->getAllClients();
+        if (clients.empty())
+        {
+            cout << "No clients found! (¬_¬)\n";
+            return;
+        }
+
+        cout << "\n--- List of All Clients ---\n";
+        for (auto& client : clients)
+        {
+            cout << client.Display_info();
+            cout << "---------------------------\n";
+        }
+    }
+
+
     // login method (search in file directly)
     static Employee* login(int id, string password)
     {
