@@ -2,7 +2,7 @@
 #include "Employee.h"
 #include "Client.h"
 #include "Screens.h"
-
+#include "FilesHelper.h"
 class EmployeeManager
 {
 public:
@@ -40,24 +40,40 @@ public:
         cin >> balance;
         Validation::validate_balance(balance);
 
-        int id = getNextClientId(); // Use the helper to get a unique ID
-        Client newClient(id, name, password, balance);
-        employee->addClient(newClient);
+        Client newClient(name, password, balance);
+        FilesHelper::saveClient(newClient);
 
         cout << "Client added successfully!\n";
     }
 
-    // login method
+    // login method (search in file directly)
     static Employee* login(int id, string password)
     {
-        for (Employee& employee : Employee::getAllEmployees())
+        ifstream file("Employee.txt");
+
+        if (!file.is_open()) {
+            cout << "Error: cannot open Employee.txt\n";
+            return nullptr;
+        }
+
+        string line;
+        while (getline(file, line))
         {
-            if (employee.get_id() == id && employee.get_password() == password)
+            if (line.empty()) continue; // تخطي السطور الفارغة
+
+            Employee emp = MyParser::parseToEmployee(line); // تحويل السطر إلى كائن Employee
+
+            if (emp.get_id() == id && emp.get_password() == password)
             {
-                return &employee; // Return pointer to the found client
+                cout << "\nLogin successful. Welcome, " << emp.get_name() << "!\n";
+                file.close();
+                return new Employee(emp); // رجع نسخة ديناميكية (Pointer)
             }
         }
-        return nullptr; // Return nullptr if no matching client is found
+
+        file.close();
+        cout << "Invalid Employee credentials.\n";
+        return nullptr; // لم يتم العثور على الموظف
     }
 
     // edit client info method
@@ -95,26 +111,12 @@ public:
             client->set_password(newPassword);
             client->set_balance(newBalance);
 
-            cout << "Client info updated successfully!\n";
+            cout << "Client info updated successfully! (•‿•)\n";
         }
         else
         {
-            cout << "Client not found!\n";
+            cout << "Client not found! (._.)\n";
         }
-    }
-
-    // Helper function to get the next available client ID
-    static int getNextClientId() {
-        int maxId = 0;
-        // Assuming Employee::getAllEmployees() returns a vector of all employees
-        for (const Employee& emp : Employee::getAllEmployees()) {
-            for (const Client& client : emp.getAllClients()) { // Assuming getAllClients() returns vector<Client>
-                if (client.get_id() > maxId) {
-                    maxId = client.get_id();
-                }
-            }
-        }
-        return maxId + 1;
     }
 
     // Manages employee operations on client accounts
@@ -133,7 +135,7 @@ public:
             {
             case 1: // (1) Display Information
                 cout << "\n--- Employee Information ---\n";
-                cout << employee->Display_info() << endl;
+                cout<<employee->Display_info()<<endl ;
                 system("pause");
                 break;
 
@@ -171,16 +173,18 @@ public:
                 int clientId;
                 cout << "Enter Client ID to search: ";
                 cin >> clientId;
+              
 
                 Client* client = employee->searchClient(clientId);
                 if (client != nullptr)
                 {
-                    cout << "\n--- Client Found ---\n";
+                    cout << "\n\\(^o^)/--- Client Found --- \\(^o^)/\n";
                     cout << client->Display_info() << endl;
                     delete client;
                 }
                 else
-                    cout << "Client not found!\n";
+                    cout << "Client not found! (¬_¬)\n";
+                break;
             }
 
             case 7: // (7) Edit Client Info
