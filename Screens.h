@@ -1,5 +1,5 @@
 #pragma once
-#define WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN  
 #include <windows.h>
 #include <iostream>
 #include <string>
@@ -18,12 +18,11 @@ class ClientManager;
 class EmployeeManager;
 class AdminManager;
 
-class Screens
-{
+class Screens {
 public:
+
     // Get console width
-    static int getConsoleWidth()
-    {
+    static int getConsoleWidth() {
         CONSOLE_SCREEN_BUFFER_INFO CScreenBI;
         int columns;
         GetConsoleScreenBufferInfo(GetStdHandle(STD_OUTPUT_HANDLE), &CScreenBI);
@@ -32,30 +31,29 @@ public:
     }
 
     // Print text centered in the console
-    static void printCentered(const string &text)
-    {
+    static void printCentered(const string& text) {
         int width = getConsoleWidth();
         int pad = (width - (int)text.size()) / 2;
-        if (pad < 0)
-            pad = 0;
+        if (pad < 0) pad = 0;
         cout << string(pad, ' ') << text << endl;
     }
 
     // Print ASCII art centered line by line
-    static void printAsciiCentered(const string &asciiArt)
-    {
+    static void printAsciiCentered(const string& asciiArt) {
         stringstream ss(asciiArt);
         string line;
-        while (getline(ss, line))
-        {
+        while (getline(ss, line)) {
             printCentered(line);
         }
     }
 
     // Welcome page
-    static void welcomePage()
-    {
+    static void welcomePage() {
         system("cls");
+
+        HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
+
+        // ASCII Art (Banking System)
         string asciiArt = R"(
  /$$$$$$$                      /$$       /$$                           
 | $$__  $$                    | $$      |__/                           
@@ -77,26 +75,26 @@ public:
  \______/     |__/     \______/    |__/   |________/|__/     |__/      
     )";
 
+        // Set text color to yellow for the ASCII art
+        SetConsoleTextAttribute(hConsole, 14);
         printAsciiCentered(asciiArt);
+        SetConsoleTextAttribute(hConsole, 7); // Reset color to white
 
-        this_thread::sleep_for(chrono::seconds(3));
+        this_thread::sleep_for(chrono::seconds(3)); 
         system("cls");
 
-        // Create a line of '=' symbols for separation
         string stars(getConsoleWidth(), '=');
-        HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
-
         cout << stars << endl;
 
-        // Print the yellow title
-        SetConsoleTextAttribute(hConsole, 14); // 14 = Yellow
+        // Smaller title text (can be kept yellow or white)
+        SetConsoleTextAttribute(hConsole, 14); // Yellow
         printCentered(" Welcome to Our Banking System ");
-        SetConsoleTextAttribute(hConsole, 7); // Reset to default white
+        SetConsoleTextAttribute(hConsole, 7);  // Reset to white
 
         cout << endl;
         printCentered("Created by The Programming Lovers Team");
-
         cout << endl;
+
         printCentered("1. Nourhan Ezzat ");
         printCentered("2. Mariam Mohamed");
         printCentered("3. Hagar Khaled  ");
@@ -115,8 +113,7 @@ public:
     }
 
     // Login options menu
-    static void loginOptions()
-    {
+    static void loginOptions() {
         cout << "=============================\n";
         cout << "        Login Options        \n";
         cout << "=============================\n";
@@ -127,17 +124,14 @@ public:
         cout << "=============================\n";
     }
 
-    // login as
-    static int loginAs()
-    {
+    // login as 
+    static int loginAs() {
         int choice;
-        do
-        {
+        do {
             cout << "Enter choice: ";
             cin >> choice;
 
-            if (!Validation::validate_choice(choice, 0, 3))
-            {
+            if (!Validation::validate_choice(choice, 0, 3)) {
                 cout << "Invalid choice! Please choose between 0, 1, 2, or 3.\n";
             }
         } while (!Validation::validate_choice(choice, 0, 3));
@@ -146,8 +140,7 @@ public:
     }
 
     // Invalid menu choice
-    static void invalid(int c)
-    {
+    static void invalid(int c) {
         system("cls");
         cout << "\nError: Invalid choice '" << c << "'\n";
         cout << "Please select a valid option from the menu.\n";
@@ -155,8 +148,7 @@ public:
     }
 
     // Logout
-    static void logout()
-    {
+    static void logout() {
         system("cls");
         cout << "\nLogging out...\n";
         cout << "Thank you for using our banking system!\n";
@@ -168,22 +160,18 @@ public:
     static void loginScreen(int c);
 
     // Run the app
-    static void runApp()
-    {
+    static void runApp() {
         welcomePage();
         bool running = true;
-        while (running)
-        {
+        while (running) {
             loginOptions();
             int choice = loginAs();
 
-            if (choice == 0)
-            {
+            if (choice == 0) {
                 cout << "\nExiting application. Goodbye!\n";
                 running = false;
             }
-            else
-            {
+            else {
                 loginScreen(choice);
                 logout();
             }
