@@ -29,56 +29,22 @@ public:
         double balance;
 
         cout << "Enter Client Name: ";
-        cin >> name;
+        getline(cin >> ws, name);
         Validation::validate_name(name);
 
         cout << "Enter Client Password: ";
-        cin >> password;
+        getline(cin >> ws ,password);
         Validation::validate_password(password);
 
         cout << "Enter Initial Balance: ";
         cin >> balance;
         Validation::validate_balance(balance);
-
         int id = FilesHelper::getLastId("ClientLastID.txt") + 1; // Get next available id
         Client newClient(id, name, password, balance);
         FilesHelper::saveClient(newClient);
 
         cout << "Client added successfully!\n";
     }
-
-    // List all clients method
-    static void listAllClients(Employee* employee)
-    {
-        auto& clients = employee->getAllClients();
-        if (clients.empty())
-        {
-            cout << "No clients found! (._.)\n";
-            return;
-        }
-
-        cout << "\n--- List of All Clients ---\n";
-        for (auto& client : clients)
-        {
-            cout << client.Display_info();
-            cout << "---------------------------\n";
-        }
-    }
-    
-    // Search for client method
-    static Client* searchClient(Employee* employee, int clientId)
-    {
-        for (auto& client : employee->getAllClients())
-        {
-            if (client.get_id() == clientId)
-            {
-                return &client; 
-            }
-        }
-        cout << "Client not found! (._.)\n";
-        return nullptr;
-    }
-
 
     // login method (search in file directly)
     static Employee* login(int id, string password)
@@ -145,11 +111,11 @@ public:
             client->set_password(newPassword);
             client->set_balance(newBalance);
 
-            cout << "Client info updated successfully!\n";
+            cout << "Client info updated successfully! (•‿•)\n";
         }
         else
         {
-            cout << "Client not found!\n";
+            cout << "Client not found! (._.)\n";
         }
     }
 
@@ -240,4 +206,37 @@ public:
         }
         return true;
     }
+
+    // List all clients method
+    static void listAllClients(Employee* employee)
+    {
+        auto& clients = employee->getAllClients();
+        if (clients.empty())
+        {
+            cout << "No clients found! (¬_¬)\n";
+            return;
+        }
+
+        cout << "\n--- List of All Clients ---\n";
+        for (auto& client : clients)
+        {
+            cout << client.Display_info();
+            cout << "---------------------------\n";
+        }
+    }
+
+    // Search for client method
+    static Client* searchClient(Employee* employee, int clientId)
+    {
+        for (auto& client : employee->getAllClients())
+        {
+            if (client.get_id() == clientId)
+            {
+                return new Client(client);
+            }
+        }
+        cout << "Client not found! (._.)\n";
+        return nullptr;
+    }
+
 };

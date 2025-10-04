@@ -99,3 +99,27 @@ void Employee::editClient(int id, string name, string password, double balance) 
 string Employee::toString() const {
     return to_string(id) + "|" + name + "|" + password + "|" + to_string(salary);
 }
+ 
+void Employee::listClient() {
+    ifstream file("Clients.txt");
+    string line;
+
+    if (!file.is_open()) {
+        cout << "Error: could not open Clients.txt\n";
+        return;
+    }
+
+    bool empty = true;
+    while (getline(file, line)) {
+        if (line.empty()) continue;
+        Client client = MyParser::parseToClient(line);
+        cout << client.Display_info() << "\n";
+        empty = false;
+    }
+
+    if (empty) {
+        cout << "No clients found in the system!\n";
+    }
+
+    file.close();
+}
