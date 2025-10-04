@@ -111,11 +111,11 @@ public:
             client->set_password(newPassword);
             client->set_balance(newBalance);
 
-            cout << "Client info updated successfully! (•‿•)\n";
+            cout << "Client info updated successfully!\n";
         }
         else
         {
-            cout << "Client not found! (._.)\n";
+            cout << "Client not found!\n";
         }
     }
 
