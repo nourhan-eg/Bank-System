@@ -18,14 +18,14 @@ public:
     void addEmployee( Employee employee)
     {
 
-		FilesHelper::saveEmployee("EmployeeData.txt","LastEmployeeId", employee);
+		FilesHelper::saveEmployee( employee);
 
     }
 
     // Add admin method
      void addAdmin( Admin admin)
     {
-         FilesHelper::saveEmployee("AdminData.txt", "LastAdminId", admin);
+         FilesHelper::saveAdmin( admin);
     }
 
     // get methods
