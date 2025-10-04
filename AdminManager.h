@@ -5,22 +5,42 @@
 #include "Employee.h"
 #include "ClientManager.h"
 #include "EmployeeManager.h"
+#include "FilesHelper.h"
 #include <iostream>
 class AdminManager
 {
 public:
-    // login method
-    static Admin *login(int id, string password)
+
+    // login method (search in file directly)
+    static Admin* login(int id, string password)
     {
-        for (Admin &admin : Admin::getAllAdmins())
+        ifstream file("Admin.txt");
+
+        if (!file.is_open()) {
+            cout << "Error: cannot open Admin.txt\n";
+            return nullptr;
+        }
+
+        string line;
+        while (getline(file, line))
         {
+            if (line.empty()) continue;
+
+            Admin admin = MyParser::parseToAdmin(line);
+
             if (admin.get_id() == id && admin.get_password() == password)
             {
-                return &admin; // Return pointer to the found client
+                cout << "\nLogin successful. Welcome, " << admin.get_name() << "!\n";
+                file.close();
+                return new Admin(admin);
             }
         }
-        return nullptr; // Return nullptr if no matching client is found
+
+        file.close();
+        cout << "Invalid Admin credentials.\n";
+        return nullptr;
     }
+
 
     static void AdminMenu()
     {
@@ -44,7 +64,7 @@ public:
     }
 
     // admin options  method
-    static bool adminOptions(Admin *admin)
+    static bool adminOptions(Admin* admin)
     {
         int option;
         char flag = 'y';
@@ -89,7 +109,7 @@ public:
 
                     cout << "Password updated successfully!\n";
                 }
-                catch (const std::invalid_argument &e)
+                catch (const std::invalid_argument& e)
                 {
                     cout << "Validation error: " << e.what() << endl;
                 }
@@ -134,16 +154,12 @@ public:
                     cin >> salary;
                     Validation::validate_salary(salary);
                     Employee newEmp(id, name, password, salary);
-                    Admin::addEmployee(newEmp);
+                    FilesHelper::saveEmployee(newEmp);
+                   
 
-                    // Save to Employee.txt file
-                    ofstream outFile("Employee.txt", ios::app);
-                    outFile << newEmp.toString() << endl;
-                    outFile.close();
-
-                    cout << "Employee added successfully!\n";
+                    
                 }
-                catch (const std::invalid_argument &e)
+                catch (const std::invalid_argument& e)
                 {
                     cout << "Validation error: " << e.what() << endl;
                 }
@@ -196,7 +212,7 @@ public:
 
                     cout << "Client added successfully!\n";
                 }
-                catch (const std::invalid_argument &e)
+                catch (const std::invalid_argument& e)
                 {
                     cout << "Validation error: " << e.what() << endl;
                 }
@@ -218,7 +234,7 @@ public:
                 cout << "Enter employee ID: ";
                 cin >> id;
 
-                Employee *emp = Admin::searchEmployee(id);
+                Employee* emp = Admin::searchEmployee(id);
                 if (emp)
                 {
                     cout << emp->Display_info() << endl;
@@ -235,7 +251,7 @@ public:
                 int id;
                 cout << "Enter client ID: ";
                 cin >> id;
-                Client *client = Employee::searchClient(id);
+                Client* client = Employee::searchClient(id);
                 if (client)
                 {
                     cout << client->Display_info() << endl;
@@ -320,13 +336,13 @@ public:
         return true;
     }
 
-    static void editemployeeInfo(Admin *admin)
+    static void editemployeeInfo(Admin* admin)
     {
         int employeeId;
         cout << "Enter Employee ID to edit: ";
         cin >> employeeId;
 
-        Employee *employee = admin->searchEmployee(employeeId);
+        Employee* employee = admin->searchEmployee(employeeId);
         if (employee != nullptr)
         {
             string newName, newPassword;
@@ -365,7 +381,7 @@ public:
         }
     }
 
-    static void addEmployee(Admin *admin)
+    static void addEmployee(Admin* admin)
     {
         ofstream outFile("Admin.txt", ios::app);
         if (!outFile.is_open())
