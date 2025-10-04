@@ -31,7 +31,13 @@ public:
     string Display_info() const;
 
     static Client* searchClient(int id);
-    void listClient();
+
+    
+    static void listClient() {
+        for (const Client& client : Client::getAllClients()) {
+            cout << client.Display_info() << endl;
+        }
+    }
     void editClient(int id, string name, string password, double balance);
 
     string toString() const;

@@ -40,7 +40,8 @@ public:
         cin >> balance;
         Validation::validate_balance(balance);
 
-        Client newClient(name, password, balance);
+        int id = FilesHelper::getLastId("ClientLastID.txt") + 1; // Get next available id
+        Client newClient(id, name, password, balance);
         FilesHelper::saveClient(newClient);
 
         cout << "Client added successfully!\n";
@@ -111,11 +112,11 @@ public:
             client->set_password(newPassword);
             client->set_balance(newBalance);
 
-            cout << "Client info updated successfully! (•‿•)\n";
+            cout << "Client info updated successfully!\n";
         }
         else
         {
-            cout << "Client not found! (._.)\n";
+            cout << "Client not found!\n";
         }
     }
 
