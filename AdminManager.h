@@ -79,6 +79,14 @@ public:
                 {
                     Validation::validate_password(newPassword);
                     admin->set_password(newPassword);
+
+                    // Save all admins to file
+                    ofstream outFile("Admin.txt", ios::trunc);
+                    for (const Admin& a : Admin::getAllAdmins()) {
+                        outFile << a.toString() << endl;
+                    }
+                    outFile.close();
+
                     cout << "Password updated successfully!\n";
                 }
                 catch (const std::invalid_argument &e)
@@ -94,6 +102,26 @@ public:
                 double salary;
                 cout << "Enter Employee ID: ";
                 cin >> id;
+
+                // Check for duplicate ID
+                bool exists = false;
+                ifstream inFile("Employee.txt");
+                string line;
+                while (getline(inFile, line)) {
+                    if (line.empty()) continue;
+                    Employee emp = MyParser::parseToEmployee(line);
+                    if (emp.get_id() == id) {
+                        exists = true;
+                        break;
+                    }
+                }
+                inFile.close();
+
+                if (exists) {
+                    cout << "Error: Employee with ID " << id << " already exists!\n";
+                    break;
+                }
+
                 cout << "Enter Employee Name: ";
                 cin >> name;
                 try
@@ -107,6 +135,12 @@ public:
                     Validation::validate_salary(salary);
                     Employee newEmp(id, name, password, salary);
                     Admin::addEmployee(newEmp);
+
+                    // Save to Employee.txt file
+                    ofstream outFile("Employee.txt", ios::app);
+                    outFile << newEmp.toString() << endl;
+                    outFile.close();
+
                     cout << "Employee added successfully!\n";
                 }
                 catch (const std::invalid_argument &e)
@@ -116,16 +150,65 @@ public:
                 break;
             }
             case 5: // Add New Client
-                cout << "Only employees can add clients. Please use employee login.\n";
-                break;
+            {
+                int id;
+                string name, password;
+                double balance;
+                cout << "Enter Client ID: ";
+                cin >> id;
 
+                // Check for duplicate ID
+                bool exists = false;
+                ifstream inFile("Clients.txt");
+                string line;
+                while (getline(inFile, line)) {
+                    if (line.empty()) continue;
+                    Client client = MyParser::parseToClient(line);
+                    if (client.get_id() == id) {
+                        exists = true;
+                        break;
+                    }
+                }
+                inFile.close();
+
+                if (exists) {
+                    cout << "Error: Client with ID " << id << " already exists!\n";
+                    break;
+                }
+
+                cout << "Enter Client Name: ";
+                cin >> name;
+                try
+                {
+                    Validation::validate_name(name);
+                    cout << "Enter Client Password: ";
+                    cin >> password;
+                    Validation::validate_password(password);
+                    cout << "Enter Client Balance: ";
+                    cin >> balance;
+                    Validation::validate_balance(balance);
+                    Client newClient(id, name, password, balance);
+
+                    // Save to Clients.txt file
+                    ofstream outFile("Clients.txt", ios::app);
+                    outFile << newClient.toString() << endl;
+                    outFile.close();
+
+                    cout << "Client added successfully!\n";
+                }
+                catch (const std::invalid_argument &e)
+                {
+                    cout << "Validation error: " << e.what() << endl;
+                }
+                break;
+            }
             case 6: // List All Employees
                 admin->listEmployee();
                 break;
 
             case 7: // List All Clients
             {
-                Employee::listClient(); // Assuming this is a static method
+                Employee::listClient();
                 break;
             }
 
@@ -156,7 +239,6 @@ public:
                 if (client)
                 {
                     cout << client->Display_info() << endl;
-                    // If searchClient allocates memory, remember to delete client;
                 }
                 else
                 {
@@ -169,8 +251,50 @@ public:
                 break;
 
             case 11: // Edit Client Information
-                cout << "Only employees can edit client information. Please use employee login.\n";
+            {
+                int clientId;
+                cout << "Enter Client ID to edit: ";
+                cin >> clientId;
+
+                Client* client = Employee::searchClient(clientId);
+                if (client != nullptr)
+                {
+                    string newName, newPassword;
+                    double newBalance;
+
+                    cout << "Editing client " << client->get_name() << endl;
+
+                    cout << "Enter new name: ";
+                    cin >> newName;
+                    Validation::validate_name(newName);
+
+                    cout << "Enter new password: ";
+                    cin >> newPassword;
+                    Validation::validate_password(newPassword);
+
+                    cout << "Enter new balance: ";
+                    cin >> newBalance;
+                    Validation::validate_balance(newBalance);
+
+                    client->set_name(newName);
+                    client->set_password(newPassword);
+                    client->set_balance(newBalance);
+
+                    // Save all clients to file
+                    ofstream outFile("Clients.txt", ios::trunc);
+                    for (const Client& c : Client::getAllClients()) {
+                        outFile << c.toString() << endl;
+                    }
+                    outFile.close();
+
+                    cout << "Client info updated successfully!\n";
+                }
+                else
+                {
+                    cout << "Client not found!\n";
+                }
                 break;
+            }
 
             case 12: // Back to Admin Menu
                 cout << "\nReturning to Admin Menu...\n";
@@ -202,7 +326,7 @@ public:
         cout << "Enter Employee ID to edit: ";
         cin >> employeeId;
 
-        Employee *employee = admin->searchEmployee(employeeId); // use Employee’s searchClient to search for the client id
+        Employee *employee = admin->searchEmployee(employeeId);
         if (employee != nullptr)
         {
             string newName, newPassword;
@@ -210,31 +334,34 @@ public:
 
             cout << "Editing employee " << employee->get_name() << endl;
 
-            // Validate name
             cout << "Enter new name: ";
             cin >> newName;
             Validation::validate_name(newName);
 
-            // Validate password
             cout << "Enter new password: ";
             cin >> newPassword;
             Validation::validate_password(newPassword);
 
-            // Validate balance
             cout << "Enter new salary: ";
             cin >> newSalary;
-            Validation::validate_balance(newSalary);
+            Validation::validate_salary(newSalary);
 
-            // Update client
             employee->set_name(newName);
             employee->set_password(newPassword);
             employee->set_Salary(newSalary);
 
-            cout << "employee info updated successfully!\n";
+            // Save all employees to file
+            ofstream outFile("Employee.txt", ios::trunc);
+            for (const Employee& e : Employee::getAllEmployees()) {
+                outFile << e.toString() << endl;
+            }
+            outFile.close();
+
+            cout << "Employee info updated successfully!\n";
         }
         else
         {
-            cout << "employee not found!\n";
+            cout << "Employee not found!\n";
         }
     }
 

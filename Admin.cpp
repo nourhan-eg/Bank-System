@@ -75,7 +75,7 @@ void Admin::editEmployee(int id, const string& name, const string& password, dou
 void Admin::listEmployee() {
     ifstream inFile("Employee.txt");
     if (!inFile.is_open()) {
-        cout << "Error: can not open Employee.txt （︶^︶）" << endl;
+        cout << "Error: Cannot open Employee.txt" << endl;
         return;
     }
     cout << "--- Employees List ---" << endl;

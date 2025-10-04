@@ -42,4 +42,16 @@ public:
     const std::vector<Client>& getAllClients() const {
         return clients;
     }
+
+    void listEmployee() {
+        cout << "--- Employees List ---" << endl;
+        for (const Employee& e : Employee::getAllEmployees()) {
+            try {
+                Validation::validate_password(e.get_password());
+                cout << e.Display_info() << endl;
+            } catch (const std::invalid_argument& ex) {
+                cout << "Employee " << e.get_id() << " skipped: " << ex.what() << endl;
+            }
+        }
+    }
 };
