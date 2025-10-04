@@ -51,7 +51,8 @@ public:
     string Display_info() const {
         return "ID: " + to_string(id) +
             "\nName: " + name +
-            "\nPassword: " + string(password.size(), '*');  // password will be hashed :)
-    }
+            "\nPassword: " + string(password.size(), '*')  // password will be hashed :)
+            + "\n"; 
+        }
 
 };
