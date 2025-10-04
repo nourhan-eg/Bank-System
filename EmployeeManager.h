@@ -53,7 +53,7 @@ public:
         auto& clients = employee->getAllClients();
         if (clients.empty())
         {
-            cout << "No clients found! (¬_¬)\n";
+            cout << "No clients found! (._.)\n";
             return;
         }
 
@@ -63,6 +63,20 @@ public:
             cout << client.Display_info();
             cout << "---------------------------\n";
         }
+    }
+    
+    // Search for client method
+    static Client* searchClient(Employee* employee, int clientId)
+    {
+        for (auto& client : employee->getAllClients())
+        {
+            if (client.get_id() == clientId)
+            {
+                return &client; 
+            }
+        }
+        cout << "Client not found! (._.)\n";
+        return nullptr;
     }
 
 
