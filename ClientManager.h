@@ -60,7 +60,7 @@ public:
 				cin >> recipientId;
 				//Employee::searchClient(recipientId);
 				if (Employee::searchClient(recipientId) == nullptr) { // chech if the recipient client exists
-					cout << "Recipient client not found (>_<)\n";
+					cout << "Recipient client not found!\n";
 					break;
 				}
 				double amount;
@@ -122,7 +122,7 @@ public:
 
 		try {
 			person->set_password(newPassword);
-			cout << "Password updated successfully \n";
+			cout << "Password updated successfully!\n";
 		}
 		catch (const invalid_argument& e) {
 			cout << "Error: " << e.what() << "\n";

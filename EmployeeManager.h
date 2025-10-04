@@ -95,11 +95,11 @@ public:
             client->set_password(newPassword);
             client->set_balance(newBalance);
 
-            cout << "Client info updated successfully! (•‿•)\n";
+            cout << "Client info updated successfully!\n";
         }
         else
         {
-            cout << "Client not found! (._.)\n";
+            cout << "Client not found!\n";
         }
     }
 
@@ -175,12 +175,12 @@ public:
                 Client* client = employee->searchClient(clientId);
                 if (client != nullptr)
                 {
-                    cout << "\n\\(^o^)/--- Client Found --- \\(^o^)/\n";
+                    cout << "\n--- Client Found ---\n";
                     cout << client->Display_info() << endl;
                     delete client;
                 }
                 else
-                    cout << "Client not found! (¬_¬)\n";
+                    cout << "Client not found!\n";
             }
 
             case 7: // (7) Edit Client Info

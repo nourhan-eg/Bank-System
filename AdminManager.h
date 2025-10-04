@@ -189,23 +189,23 @@ public:
             employee->set_password(newPassword);
             employee->set_Salary(newSalary);
 
-            cout << "employee info updated successfully! (•‿•)\n";
+            cout << "employee info updated successfully!\n";
         }
         else
         {
-            cout << "employee not found! (._.)\n";
+            cout << "employee not found!\n";
         }
     }
 
         static void addEmployee( Admin* admin) {
         ofstream outFile("Admin.txt", ios::app);
         if (!outFile.is_open()) {
-            cout << "Error: Cannot open admin.txt ￣へ￣" << endl;
+            cout << "Error: Cannot open admin.txt!" << endl;
             return;
         }
         outFile << admin->toString() << endl;
         outFile.close();
-        cout << "Employee added successfully ( ﾉ ﾟｰﾟ)ﾉ" << endl;
+        cout << "Employee added successfully!" << endl;
         }
 
 };
