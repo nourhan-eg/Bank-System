@@ -1,9 +1,9 @@
 #pragma once
 
-#include <string>
-#include <iostream>
-#include <vector>
 #include <fstream>
+#include <iostream>
+#include <string>
+#include <vector>
 #include "Person.h"
 #include "Employee.h"
 #include "Client.h"
@@ -21,9 +21,9 @@ public:
         allAdmins.push_back(admin);
     }
 
-    // Para constructor
-    Admin(int id, const string& name, const string& password, double salary)
-        : Employee(id, name, password, salary) {
+    // Parameterized constructor
+    Admin(int adminId, const string& adminName, const string& adminPassword, double adminSalary)
+        : Employee(adminId, adminName, adminPassword, adminSalary) {
     }
 
     // add employee
@@ -33,7 +33,7 @@ public:
     static Employee* searchEmployee(int id);
 
     // edit employee
-    void editEmployee(int id, const string& name, const string& password, double salary);
+    void editEmployee(int id, const string& empName, const string& empPassword, double empSalary);
 
     // list employees
     void listEmployee();
@@ -43,6 +43,6 @@ public:
     }
 
     string Display_info() const {
-        return "\n\nAdmin info: \n" + Employee::Display_info();
+        return "\nAdmin info:\n" + Employee::Display_info();
     }
 };

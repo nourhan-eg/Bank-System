@@ -1,63 +1,74 @@
 #include "Admin.h"
-#include "MyParser.h"  
+#include "MyParser.h"
+#include <stdexcept>
+
 vector<Admin> Admin::allAdmins;
 
 void Admin::addEmployee(const Employee& employee) {
     ofstream outFile("Employee.txt", ios::app);
     if (!outFile.is_open()) {
-        cout << "Error: Cannot open Employee.txt ￣へ￣" << endl;
+        cout << "Error: Cannot open Employee.txt\n";
         return;
     }
     outFile << employee.toString() << endl;
     outFile.close();
+    Employee::setAllEmployees(employee);
     cout << "Employee added successfully!" << endl;
 }
 
-Employee* Admin::searchEmployee(int id) {
+Employee* Admin::searchEmployee(int targetId) {
     ifstream file("Employee.txt");
     string line;
     if (!file.is_open()) {
-        cout << "Error: Cannot open Employee.txt （︶^︶）\n";
+        cout << "Error: Cannot open Employee.txt\n";
         return nullptr;
     }
     while (getline(file, line)) {
         if (line.empty()) continue;
-        Employee e = MyParser::parseToEmployee(line);
-        if (e.get_id() == id) {
-            file.close();
-            return new Employee(e);
+        try {
+            Employee e = MyParser::parseToEmployee(line);
+            if (e.get_id() == targetId) {
+                file.close();
+                return new Employee(e);
+            }
+        }
+        catch (const exception&) {
+            continue;
         }
     }
     file.close();
-    cout << "Employee with ID " << id << " not found!\n";
     return nullptr;
 }
 
-void Admin::editEmployee(int id, const string& name, const string& password, double salary) {
+void Admin::editEmployee(int targetId, const string& empName, const string& empPassword, double empSalary) {
     ifstream inFile("Employee.txt");
     if (!inFile.is_open()) {
         cout << "Error: Cannot open Employee.txt!" << endl;
         return;
     }
-    vector<string> lines;
+    vector<Employee> employees;
     string line;
     bool found = false;
     while (getline(inFile, line)) {
         if (line.empty()) continue;
-        Employee employee = MyParser::parseToEmployee(line);
-        if (employee.get_id() == id) {
-            employee.set_name(name);
-            employee.set_password(password);
-            employee.set_Salary(salary);
-            line = employee.toString();
-            found = true;
+        try {
+            Employee employee = MyParser::parseToEmployee(line);
+            if (employee.get_id() == targetId) {
+                employee.set_name(empName);
+                employee.set_password(empPassword);
+                employee.set_Salary(empSalary);
+                found = true;
+            }
+            employees.push_back(employee);
         }
-        lines.push_back(line);
+        catch (const exception&) {
+            continue;
+        }
     }
     inFile.close();
 
     if (!found) {
-        cout << "Employee with ID " << id << " not found!" << endl;
+        cout << "Employee with ID " << targetId << " not found!" << endl;
         return;
     }
 
@@ -66,10 +77,15 @@ void Admin::editEmployee(int id, const string& name, const string& password, dou
         cout << "Error: Cannot write to Employee.txt!" << endl;
         return;
     }
-    for (const string& l : lines) {
-        outFile << l << '\n';
+    for (const Employee& emp : employees) {
+        outFile << emp.toString() << '\n';
     }
-    cout << "Employee with ID " << id << " updated successfully!\n";
+    outFile.close();
+
+    // Keep in-memory vector synchronized
+    Employee::getAllEmployees() = employees;
+
+    cout << "Employee with ID " << targetId << " updated successfully!\n";
 }
 
 void Admin::listEmployee() {
@@ -80,10 +96,20 @@ void Admin::listEmployee() {
     }
     cout << "--- Employees List ---" << endl;
     string line;
+    bool empty = true;
     while (getline(inFile, line)) {
         if (line.empty()) continue;
-        Employee employee = MyParser::parseToEmployee(line);
-        cout << employee.Display_info() << endl;
+        try {
+            Employee employee = MyParser::parseToEmployee(line);
+            cout << employee.Display_info() << endl;
+            empty = false;
+        }
+        catch (const exception& e) {
+            cout << "Skipping invalid employee record: " << e.what() << endl;
+        }
+    }
+    if (empty) {
+        cout << "No employees found in the system!" << endl;
     }
     inFile.close();
     cout << "-------------------------" << endl;

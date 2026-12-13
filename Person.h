@@ -5,54 +5,51 @@
 
 class Person {
 protected:
-
-    //Attributes
-    int id;
+    // Attributes
+    int id = 0;
     string name;
     string password;
 
 public:
-
-    //Default Constructor
+    // Default Constructor
     Person() = default;
 
-    //Para. Constructor
-    Person(int id, const string& name, const string& password)
+    // Parameterized Constructor
+    Person(int personId, const string& personName, const string& personPassword)
     {
-        set_id(id);
-        set_name(name);
-        set_password(password);
+        set_id(personId);
+        set_name(personName);
+        set_password(personPassword);
     }
 
-    //Destructor
-    ~Person() = default;
+    // Virtual Destructor
+    virtual ~Person() = default;
 
-    //Setters
-    void set_id(int id) { this->id = id; }
+    // Setters
+    void set_id(int personId) { this->id = personId; }
 
-    void set_name(const string& name)
+    void set_name(const string& personName)
     {
-        Validation::validate_name(name);
-        this->name = name;
+        Validation::validate_name(personName);
+        this->name = personName;
     }
 
-    void set_password(const string& password)
+    void set_password(const string& personPassword)
     {
-        Validation::validate_password(password);
-        this->password = password;
+        Validation::validate_password(personPassword);
+        this->password = personPassword;
     }
 
-    //Getters
+    // Getters
     int get_id() const { return id; }
     const string& get_name() const { return name; }
     const string& get_password() const { return password; }
 
-    //Methods
+    // Methods
     string Display_info() const {
         return "ID: " + to_string(id) +
             "\nName: " + name +
-            "\nPassword: " + string(password.size(), '*')  // password will be hashed :)
-            + "\n"; 
-        }
-
+            "\nPassword: " + string(password.size(), '*') +
+            "\n";
+    }
 };

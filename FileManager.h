@@ -3,59 +3,62 @@
 #include "FilesHelper.h"
 using namespace std;
 
-class FileManager :public DataSourceInterface
+class FileManager : public DataSourceInterface
 {
-
 public:
-
-    //add client method
-    void addClient(Client client)
+    // add client method
+    void addClient(Client client) override
     {
-		FilesHelper::saveClient(client);
+        FilesHelper::saveClient(client);
     }
 
-    // Add new employee 
-    void addEmployee( Employee employee)
+    // Add new employee
+    void addEmployee(Employee employee) override
     {
-
-		FilesHelper::saveEmployee(employee);
-
+        FilesHelper::saveEmployee(employee);
     }
 
     // Add admin method
-     void addAdmin( Admin admin)
+    void addAdmin(Admin admin) override
     {
-         FilesHelper::saveAdmin( admin);
+        FilesHelper::saveAdmin(admin);
     }
 
     // get methods
-    void getAllClients() {
+    void getAllClients() override
+    {
         FilesHelper::getClients();
     }
 
-    void getAllEmployees() {
-       
+    void getAllEmployees() override
+    {
         FilesHelper::getEmployees();
     }
 
-    void getAllAdmins() override {
+    void getAllAdmins() override
+    {
         FilesHelper::getAdmins();
     }
 
-    //remove/empty clients file
-    void removeAllClients()  {
-        FilesHelper::clearFile("ClientsData.txt","ClientLastID");
-    }
-
-    //remove/empty employees file
-    void removeAllEmployees() {
-        FilesHelper::clearFile("EmployeeData.txt", "LastEmployeeId");
-    }
-
-    //remove/empty admins file
-    void removeAllAdmins()
+    // remove/empty clients file
+    void removeAllClients() override
     {
-        FilesHelper::clearFile("AdminData.txt", "LastAdminId");
+        FilesHelper::clearFile("Clients.txt", "ClientsLastId.txt");
+        Client::getAllClients().clear();
+    }
+
+    // remove/empty employees file
+    void removeAllEmployees() override
+    {
+        FilesHelper::clearFile("Employee.txt", "LastEmployeeId.txt");
+        Employee::getAllEmployees().clear();
+    }
+
+    // remove/empty admins file
+    void removeAllAdmins() override
+    {
+        FilesHelper::clearFile("Admin.txt", "LastAdminId.txt");
+        Admin::getAllAdmins().clear();
     }
 
     void getAllData()
@@ -63,6 +66,5 @@ public:
         getAllAdmins();
         getAllClients();
         getAllEmployees();
-	}
-
+    }
 };

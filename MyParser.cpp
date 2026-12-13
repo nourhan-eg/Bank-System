@@ -3,12 +3,18 @@
 #include "Employee.h"
 #include "Admin.h"
 #include <sstream>
+#include <stdexcept>
 
 // split method
 vector<string> MyParser::split(const string& line)
 {
+    string cleaned = line;
+    while (!cleaned.empty() && (cleaned.back() == '\r' || cleaned.back() == '\n')) {
+        cleaned.pop_back();
+    }
+
     vector<string> data;
-    stringstream ss(line);
+    stringstream ss(cleaned);
     string part;
 
     while (getline(ss, part, '|'))
@@ -18,10 +24,13 @@ vector<string> MyParser::split(const string& line)
     return data;
 }
 
-// parse to client method 
+// parse to client method
 Client MyParser::parseToClient(const string& line)
 {
     vector<string> parts = split(line);
+    if (parts.size() != 4) {
+        throw invalid_argument("Malformed client record: " + line);
+    }
 
     int id = stoi(parts[0]);
     string name = parts[1];
@@ -30,10 +39,13 @@ Client MyParser::parseToClient(const string& line)
     return Client(id, name, password, balance);
 }
 
-// parse to employee method 
+// parse to employee method
 Employee MyParser::parseToEmployee(const string& line)
 {
     vector<string> parts = split(line);
+    if (parts.size() != 4) {
+        throw invalid_argument("Malformed employee record: " + line);
+    }
 
     int id = stoi(parts[0]);
     string name = parts[1];
@@ -43,10 +55,13 @@ Employee MyParser::parseToEmployee(const string& line)
     return Employee(id, name, password, salary);
 }
 
-// parse to admin method  
+// parse to admin method
 Admin MyParser::parseToAdmin(const string& line)
 {
     vector<string> parts = split(line);
+    if (parts.size() != 4) {
+        throw invalid_argument("Malformed admin record: " + line);
+    }
 
     int id = stoi(parts[0]);
     string name = parts[1];

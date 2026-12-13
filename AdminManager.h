@@ -1,5 +1,4 @@
 #pragma once
-#include "windows.h"
 #include "Admin.h"
 #include "Client.h"
 #include "Employee.h"
@@ -7,40 +6,27 @@
 #include "EmployeeManager.h"
 #include "FilesHelper.h"
 #include <iostream>
+
 class AdminManager
 {
 public:
-
-    // login method (search in file directly)
-    static Admin* login(int id, string password)
+    // login method
+    static Admin* login(int id, const string& password)
     {
-        ifstream file("Admin.txt");
-
-        if (!file.is_open()) {
-            cout << "Error: cannot open Admin.txt\n";
-            return nullptr;
-        }
-
-        string line;
-        while (getline(file, line))
+        if (Admin::getAllAdmins().empty())
         {
-            if (line.empty()) continue;
-
-            Admin admin = MyParser::parseToAdmin(line);
-
+            FilesHelper::getAdmins();
+        }
+        for (Admin& admin : Admin::getAllAdmins())
+        {
             if (admin.get_id() == id && admin.get_password() == password)
             {
                 cout << "\nLogin successful. Welcome, " << admin.get_name() << "!\n";
-                file.close();
-                return new Admin(admin);
+                return &admin;
             }
         }
-
-        file.close();
-        cout << "Invalid Admin credentials.\n";
         return nullptr;
     }
-
 
     static void AdminMenu()
     {
@@ -58,186 +44,143 @@ public:
         cout << "(9) Search for a Client\n";
         cout << "(10) Edit Employee Information\n";
         cout << "(11) Edit Client Information\n";
-        cout << "(12) Back to Admin Menu\n";
+        cout << "(12) Back to Login Menu\n";
         cout << "(13) Logout\n";
         cout << "=============================\n";
     }
 
-    // admin options  method
+    // admin options method
     static bool adminOptions(Admin* admin)
     {
+        if (!admin) return false;
+
         int option;
-        char flag = 'y';
+        string flag = "y";
 
         do
         {
-            // Display the admin menu
             AdminMenu();
-            cout << "\nPlease Choose an Option...\n";
-            cin >> option;
+            option = Validation::readInt("\nPlease Choose an Option: ");
 
             switch (option)
             {
-                // Display Information
-            case 1:
-            {
+            case 1: // Display Information
                 cout << admin->Display_info() << endl;
                 break;
-            }
-            // Check Salary
-            case 2:
-            {
+
+            case 2: // Check Salary
                 cout << "Salary: " << admin->get_Salary() << endl;
                 break;
-            }
+
             case 3: // Edit Password
             {
-                string newPassword;
-                cout << "Enter new password: ";
-                cin >> newPassword;
-                try
-                {
-                    Validation::validate_password(newPassword);
-                    admin->set_password(newPassword);
-
-                    // Save all admins to file
-                    ofstream outFile("Admin.txt", ios::trunc);
-                    for (const Admin& a : Admin::getAllAdmins()) {
-                        outFile << a.toString() << endl;
-                    }
-                    outFile.close();
-
-                    cout << "Password updated successfully!\n";
-                }
-                catch (const std::invalid_argument& e)
-                {
-                    cout << "Validation error: " << e.what() << endl;
-                }
+                string newPassword = Validation::readPassword("Enter new password: ");
+                admin->set_password(newPassword);
+                FilesHelper::saveAllAdmins();
+                cout << "Password updated successfully!\n";
                 break;
             }
+
             case 4: // Add New Employee
             {
-                int id;
-                string name, password;
-                double salary;
-                cout << "Enter Employee ID: ";
-                cin >> id;
-
-                // Check for duplicate ID
-                bool exists = false;
-                ifstream inFile("Employee.txt");
-                string line;
-                while (getline(inFile, line)) {
-                    if (line.empty()) continue;
-                    Employee emp = MyParser::parseToEmployee(line);
-                    if (emp.get_id() == id) {
-                        exists = true;
-                        break;
-                    }
+                if (Employee::getAllEmployees().empty())
+                {
+                    FilesHelper::getEmployees();
                 }
-                inFile.close();
 
-                if (exists) {
-                    cout << "Error: Employee with ID " << id << " already exists!\n";
+                int id = Validation::readInt("Enter Employee ID (or 0 for auto ID): ");
+                if (id < 0)
+                {
+                    cout << "Error: Employee ID cannot be negative!\n";
                     break;
                 }
 
-                cout << "Enter Employee Name: ";
-                cin >> name;
-                try
+                if (id > 0)
                 {
-                    Validation::validate_name(name);
-                    cout << "Enter Employee Password: ";
-                    cin >> password;
-                    Validation::validate_password(password);
-                    cout << "Enter Employee Salary: ";
-                    cin >> salary;
-                    Validation::validate_salary(salary);
-                    Employee newEmp(id, name, password, salary);
-                    FilesHelper::saveEmployee(newEmp);
-                   
+                    bool exists = false;
+                    for (const Employee& emp : Employee::getAllEmployees())
+                    {
+                        if (emp.get_id() == id)
+                        {
+                            exists = true;
+                            break;
+                        }
+                    }
+                    if (exists)
+                    {
+                        cout << "Error: Employee with ID " << id << " already exists!\n";
+                        break;
+                    }
+                }
 
-                    
-                }
-                catch (const std::invalid_argument& e)
-                {
-                    cout << "Validation error: " << e.what() << endl;
-                }
+                string name = Validation::readName("Enter Employee Name: ");
+                string password = Validation::readPassword("Enter Employee Password: ");
+                double salary = Validation::readSalary("Enter Employee Salary: ");
+
+                Employee newEmp(id, name, password, salary);
+                int assignedId = FilesHelper::saveEmployee(newEmp);
+                cout << "Employee added successfully! ID: " << assignedId << "\n";
                 break;
             }
+
             case 5: // Add New Client
             {
-                int id;
-                string name, password;
-                double balance;
-                cout << "Enter Client ID: ";
-                cin >> id;
-
-                // Check for duplicate ID
-                bool exists = false;
-                ifstream inFile("Clients.txt");
-                string line;
-                while (getline(inFile, line)) {
-                    if (line.empty()) continue;
-                    Client client = MyParser::parseToClient(line);
-                    if (client.get_id() == id) {
-                        exists = true;
-                        break;
-                    }
+                if (Client::getAllClients().empty())
+                {
+                    FilesHelper::getClients();
                 }
-                inFile.close();
 
-                if (exists) {
-                    cout << "Error: Client with ID " << id << " already exists!\n";
+                int id = Validation::readInt("Enter Client ID (or 0 for auto ID): ");
+                if (id < 0)
+                {
+                    cout << "Error: Client ID cannot be negative!\n";
                     break;
                 }
 
-                cout << "Enter Client Name: ";
-                cin >> name;
-                try
+                if (id > 0)
                 {
-                    Validation::validate_name(name);
-                    cout << "Enter Client Password: ";
-                    cin >> password;
-                    Validation::validate_password(password);
-                    cout << "Enter Client Balance: ";
-                    cin >> balance;
-                    Validation::validate_balance(balance);
-                    Client newClient(id, name, password, balance);
-
-                    // Save to Clients.txt file
-                    ofstream outFile("Clients.txt", ios::app);
-                    outFile << newClient.toString() << endl;
-                    outFile.close();
-
-                    cout << "Client added successfully!\n";
+                    bool exists = false;
+                    for (const Client& c : Client::getAllClients())
+                    {
+                        if (c.get_id() == id)
+                        {
+                            exists = true;
+                            break;
+                        }
+                    }
+                    if (exists)
+                    {
+                        cout << "Error: Client with ID " << id << " already exists!\n";
+                        break;
+                    }
                 }
-                catch (const std::invalid_argument& e)
-                {
-                    cout << "Validation error: " << e.what() << endl;
-                }
+
+                string name = Validation::readName("Enter Client Name: ");
+                string password = Validation::readPassword("Enter Client Password: ");
+                double balance = Validation::readBalance("Enter Client Balance: ");
+
+                Client newClient(id, name, password, balance);
+                int assignedId = FilesHelper::saveClient(newClient);
+                cout << "Client added successfully! ID: " << assignedId << "\n";
                 break;
             }
+
             case 6: // List All Employees
                 admin->listEmployee();
                 break;
 
             case 7: // List All Clients
-            {
                 Employee::listClient();
                 break;
-            }
 
             case 8: // Search for an Employee
             {
-                int id;
-                cout << "Enter employee ID: ";
-                cin >> id;
-
+                int id = Validation::readInt("Enter employee ID: ");
                 Employee* emp = Admin::searchEmployee(id);
                 if (emp)
                 {
                     cout << emp->Display_info() << endl;
+                    delete emp;
                 }
                 else
                 {
@@ -248,13 +191,12 @@ public:
 
             case 9: // Search for a Client
             {
-                int id;
-                cout << "Enter client ID: ";
-                cin >> id;
+                int id = Validation::readInt("Enter client ID: ");
                 Client* client = Employee::searchClient(id);
                 if (client)
                 {
                     cout << client->Display_info() << endl;
+                    delete client;
                 }
                 else
                 {
@@ -262,117 +204,66 @@ public:
                 }
                 break;
             }
+
             case 10: // Edit Employee Information
                 editemployeeInfo(admin);
                 break;
 
             case 11: // Edit Client Information
-            {
-                int clientId;
-                cout << "Enter Client ID to edit: ";
-                cin >> clientId;
-
-                Client* client = Employee::searchClient(clientId);
-                if (client != nullptr)
-                {
-                    string newName, newPassword;
-                    double newBalance;
-
-                    cout << "Editing client " << client->get_name() << endl;
-
-                    cout << "Enter new name: ";
-                    cin >> newName;
-                    Validation::validate_name(newName);
-
-                    cout << "Enter new password: ";
-                    cin >> newPassword;
-                    Validation::validate_password(newPassword);
-
-                    cout << "Enter new balance: ";
-                    cin >> newBalance;
-                    Validation::validate_balance(newBalance);
-
-                    client->set_name(newName);
-                    client->set_password(newPassword);
-                    client->set_balance(newBalance);
-
-                    // Save all clients to file
-                    ofstream outFile("Clients.txt", ios::trunc);
-                    for (const Client& c : Client::getAllClients()) {
-                        outFile << c.toString() << endl;
-                    }
-                    outFile.close();
-
-                    cout << "Client info updated successfully!\n";
-                }
-                else
-                {
-                    cout << "Client not found!\n";
-                }
+                editClientInfo(admin);
                 break;
-            }
 
-            case 12: // Back to Admin Menu
-                cout << "\nReturning to Admin Menu...\n";
-                break;
+            case 12: // Back to Login Menu
+                return true;
 
             case 13: // Logout
-            {
                 Screens::logout();
-                return false; // Exit the system
-            }
+                return false;
 
-            default: // Invalid input
-                cout << "\nPlease Enter a Number Exists in the Menu!\n";
+            default:
+                cout << "\nPlease Enter a Number That Exists in the Menu!\n";
                 break;
             }
 
-            // Ask if the admin wants to perform another operation
-            cout << "\nDo you Want Another Operation? (Y/N)\n";
-            cin >> flag;
+            flag = Validation::readToken("\nDo you Want Another Operation? (Y/N): ");
             system("cls");
-        } while (flag == 'y' || flag == 'Y'); // Keep looping if user enters Y
+        } while (!flag.empty() && (flag[0] == 'y' || flag[0] == 'Y'));
 
         return true;
     }
 
     static void editemployeeInfo(Admin* admin)
     {
-        int employeeId;
-        cout << "Enter Employee ID to edit: ";
-        cin >> employeeId;
-
-        Employee* employee = admin->searchEmployee(employeeId);
-        if (employee != nullptr)
+        (void)admin;
+        if (Employee::getAllEmployees().empty())
         {
-            string newName, newPassword;
-            double newSalary;
+            FilesHelper::getEmployees();
+        }
 
-            cout << "Editing employee " << employee->get_name() << endl;
-
-            cout << "Enter new name: ";
-            cin >> newName;
-            Validation::validate_name(newName);
-
-            cout << "Enter new password: ";
-            cin >> newPassword;
-            Validation::validate_password(newPassword);
-
-            cout << "Enter new salary: ";
-            cin >> newSalary;
-            Validation::validate_salary(newSalary);
-
-            employee->set_name(newName);
-            employee->set_password(newPassword);
-            employee->set_Salary(newSalary);
-
-            // Save all employees to file
-            ofstream outFile("Employee.txt", ios::trunc);
-            for (const Employee& e : Employee::getAllEmployees()) {
-                outFile << e.toString() << endl;
+        int employeeId = Validation::readInt("Enter Employee ID to edit: ");
+        Employee* target = nullptr;
+        for (Employee& e : Employee::getAllEmployees())
+        {
+            if (e.get_id() == employeeId)
+            {
+                target = &e;
+                break;
             }
-            outFile.close();
+        }
 
+        if (target != nullptr)
+        {
+            cout << "Editing employee " << target->get_name() << endl;
+
+            string newName = Validation::readName("Enter new name: ");
+            string newPassword = Validation::readPassword("Enter new password: ");
+            double newSalary = Validation::readSalary("Enter new salary: ");
+
+            target->set_name(newName);
+            target->set_password(newPassword);
+            target->set_Salary(newSalary);
+
+            FilesHelper::saveAllEmployees();
             cout << "Employee info updated successfully!\n";
         }
         else
@@ -381,16 +272,43 @@ public:
         }
     }
 
-    static void addEmployee(Admin* admin)
+    static void editClientInfo(Admin* admin)
     {
-        ofstream outFile("Admin.txt", ios::app);
-        if (!outFile.is_open())
+        (void)admin;
+        if (Client::getAllClients().empty())
         {
-            cout << "Error: Cannot open admin.txt!" << endl;
-            return;
+            FilesHelper::getClients();
         }
-        outFile << admin->toString() << endl;
-        outFile.close();
-        cout << "Employee added successfully!" << endl;
+
+        int clientId = Validation::readInt("Enter Client ID to edit: ");
+        Client* target = nullptr;
+        for (Client& c : Client::getAllClients())
+        {
+            if (c.get_id() == clientId)
+            {
+                target = &c;
+                break;
+            }
+        }
+
+        if (target != nullptr)
+        {
+            cout << "Editing client " << target->get_name() << endl;
+
+            string newName = Validation::readName("Enter new name: ");
+            string newPassword = Validation::readPassword("Enter new password: ");
+            double newBalance = Validation::readBalance("Enter new balance: ");
+
+            target->set_name(newName);
+            target->set_password(newPassword);
+            target->set_balance(newBalance);
+
+            FilesHelper::saveAllClients();
+            cout << "Client info updated successfully!\n";
+        }
+        else
+        {
+            cout << "Client not found!\n";
+        }
     }
 };

@@ -1,12 +1,12 @@
 #pragma once
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
-#include <iostream>
-#include <string>
-#include <sstream>
-#include <limits>
-#include <thread>
 #include <chrono>
+#include <iostream>
+#include <limits>
+#include <sstream>
+#include <string>
+#include <thread>
 
 #include "Validation.h"
 #include "Admin.h"
@@ -25,24 +25,26 @@ public:
     static int getConsoleWidth()
     {
         CONSOLE_SCREEN_BUFFER_INFO CScreenBI;
-        int columns;
-        GetConsoleScreenBufferInfo(GetStdHandle(STD_OUTPUT_HANDLE), &CScreenBI);
-        columns = CScreenBI.srWindow.Right - CScreenBI.srWindow.Left + 1;
-        return columns;
+        if (!GetConsoleScreenBufferInfo(GetStdHandle(STD_OUTPUT_HANDLE), &CScreenBI))
+        {
+            return 80;
+        }
+        int columns = CScreenBI.srWindow.Right - CScreenBI.srWindow.Left + 1;
+        return (columns > 0) ? columns : 80;
     }
 
     // Print text centered in the console
-    static void printCentered(const string &text)
+    static void printCentered(const string& text)
     {
         int width = getConsoleWidth();
-        int pad = (width - (int)text.size()) / 2;
+        int pad = (width - static_cast<int>(text.size())) / 2;
         if (pad < 0)
             pad = 0;
-        cout << string(pad, ' ') << text << endl;
+        cout << string(static_cast<size_t>(pad), ' ') << text << endl;
     }
 
     // Print ASCII art centered line by line
-    static void printAsciiCentered(const string &asciiArt)
+    static void printAsciiCentered(const string& asciiArt)
     {
         stringstream ss(asciiArt);
         string line;
@@ -50,6 +52,14 @@ public:
         {
             printCentered(line);
         }
+    }
+
+    // Safe pause that works in both interactive consoles and redirected stdin
+    static void pauseScreen()
+    {
+        cout << "\nPress Enter to continue...";
+        string dummy;
+        getline(cin, dummy);
     }
 
     // Welcome page
@@ -89,10 +99,9 @@ public:
         this_thread::sleep_for(chrono::seconds(3));
         system("cls");
 
-        string stars(getConsoleWidth(), '=');
+        string stars(static_cast<size_t>(getConsoleWidth()), '=');
         cout << stars << endl;
 
-        // Smaller title text (can be kept yellow or white)
         SetConsoleTextAttribute(hConsole, 14); // Yellow
         printCentered(" Welcome to Our Banking System ");
         SetConsoleTextAttribute(hConsole, 7); // Reset to white
@@ -130,7 +139,8 @@ public:
         cout << endl;
         printCentered("Press Enter to continue...");
 
-        cin.ignore();
+        string dummy;
+        getline(cin, dummy);
         system("cls");
     }
 
@@ -153,8 +163,7 @@ public:
         int choice;
         do
         {
-            cout << "Enter choice: ";
-            cin >> choice;
+            choice = Validation::readInt("Enter choice: ");
 
             if (!Validation::validate_choice(choice, 0, 3))
             {
@@ -205,7 +214,6 @@ public:
             else
             {
                 loginScreen(choice);
-                logout();
             }
         }
     }

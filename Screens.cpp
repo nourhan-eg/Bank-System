@@ -5,58 +5,51 @@
 #include "FilesHelper.h"
 
 void Screens::loginScreen(int c) {
-    int id;
-    string password;
+    // Load all data files before login so every manager has consistent data
+    FilesHelper::getClients();
+    FilesHelper::getEmployees();
+    FilesHelper::getAdmins();
 
     switch (c) {
     case 1: { // Client login
-        Client::getAllClients().clear();      // Clear previous data
-        FilesHelper::getClients(); // Load clients data from file before each login
         cout << "\n--- Client Login ---\n";
-        cout << "Enter ID: ";
-        cin >> id;
-        cout << "Enter Password: ";
-        cin >> password;
+        int id = Validation::readInt("Enter ID: ");
+        string password = Validation::readToken("Enter Password: ");
 
         if (Client* client = ClientManager::login(id, password)) {
             ClientManager::clientOptions(client);
         }
         else {
-            cout << "Invalid Client credentials \n";
+            cout << "Invalid Client credentials\n";
+            this_thread::sleep_for(chrono::milliseconds(1200));
         }
         break;
     }
     case 2: { // Employee login
-        Employee::getAllEmployees().clear();      // Clear previous data
-        FilesHelper::getEmployees(); // Load Employee data from file before each login
         cout << "\n--- Employee Login ---\n";
-        cout << "Enter ID: ";
-        cin >> id;
-        cout << "Enter Password: ";
-        cin >> password;
+        int id = Validation::readInt("Enter ID: ");
+        string password = Validation::readToken("Enter Password: ");
 
         if (Employee* emp = EmployeeManager::login(id, password)) {
             EmployeeManager::employeeOptions(emp);
         }
         else {
-            cout << "Invalid Employee credentials \n";
+            cout << "Invalid Employee credentials\n";
+            this_thread::sleep_for(chrono::milliseconds(1200));
         }
         break;
     }
     case 3: { // Admin login
-        Admin::getAllAdmins().clear();      // Clear previous data
-        FilesHelper::getAdmins();          // Load Admin data from file before each login
         cout << "\n--- Admin Login ---\n";
-        cout << "Enter ID: ";
-        cin >> id;
-        cout << "Enter Password: ";
-        cin >> password;
+        int id = Validation::readInt("Enter ID: ");
+        string password = Validation::readToken("Enter Password: ");
 
         if (Admin* admin = AdminManager::login(id, password)) {
             AdminManager::adminOptions(admin);
         }
         else {
-            cout << "Invalid Admin credentials \n";
+            cout << "Invalid Admin credentials\n";
+            this_thread::sleep_for(chrono::milliseconds(1200));
         }
         break;
     }

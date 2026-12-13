@@ -1,5 +1,6 @@
 #include "Employee.h"
-#include "MyParser.h"  
+#include "MyParser.h"
+#include <stdexcept>
 
 vector<Employee> Employee::allEmployees;
 
@@ -11,14 +12,14 @@ void Employee::setAllEmployees(const Employee& employee) {
     allEmployees.push_back(employee);
 }
 
-Employee::Employee(int id, const string& name, const string& password, double salary)
-    : Person(id, name, password) {
-    set_Salary(salary);
+Employee::Employee(int empId, const string& empName, const string& empPassword, double empSalary)
+    : Person(empId, empName, empPassword) {
+    set_Salary(empSalary);
 }
 
-void Employee::set_Salary(double salary) {
-    Validation::validate_salary(salary);
-    this->salary = salary;
+void Employee::set_Salary(double empSalary) {
+    Validation::validate_salary(empSalary);
+    this->salary = empSalary;
 }
 
 double Employee::get_Salary() const {
@@ -30,10 +31,10 @@ void Employee::addClient(Client client) {
 }
 
 string Employee::Display_info() const {
-    return Person::Display_info() + "\nSalary : " + to_string(salary) + "\n";
+    return Person::Display_info() + "Salary: " + to_string(salary) + "\n";
 }
 
-Client* Employee::searchClient(int id) {
+Client* Employee::searchClient(int targetId) {
     ifstream file("Clients.txt");
     string line;
 
@@ -44,10 +45,15 @@ Client* Employee::searchClient(int id) {
 
     while (getline(file, line)) {
         if (line.empty()) continue;
-        Client client = MyParser::parseToClient(line);
-        if (client.get_id() == id) {
-            file.close();
-            return new Client(client);
+        try {
+            Client client = MyParser::parseToClient(line);
+            if (client.get_id() == targetId) {
+                file.close();
+                return new Client(client);
+            }
+        }
+        catch (const exception&) {
+            continue;
         }
     }
 
@@ -55,7 +61,7 @@ Client* Employee::searchClient(int id) {
     return nullptr;
 }
 
-void Employee::editClient(int id, string name, string password, double balance) {
+void Employee::editClient(int targetId, string clientName, string clientPassword, double balance) {
     ifstream infile("Clients.txt");
     vector<Client> clients;
     string line;
@@ -67,15 +73,20 @@ void Employee::editClient(int id, string name, string password, double balance) 
 
     while (getline(infile, line)) {
         if (line.empty()) continue;
-        clients.push_back(MyParser::parseToClient(line));
+        try {
+            clients.push_back(MyParser::parseToClient(line));
+        }
+        catch (const exception&) {
+            continue;
+        }
     }
     infile.close();
 
     bool found = false;
     for (auto& client : clients) {
-        if (client.get_id() == id) {
-            client.set_name(name);
-            client.set_password(password);
+        if (client.get_id() == targetId) {
+            client.set_name(clientName);
+            client.set_password(clientPassword);
             client.set_balance(balance);
             found = true;
             break;
@@ -83,15 +94,22 @@ void Employee::editClient(int id, string name, string password, double balance) 
     }
 
     if (!found) {
-        cout << "Client with ID " << id << " not found!\n";
+        cout << "Client with ID " << targetId << " not found!\n";
         return;
     }
 
     ofstream outfile("Clients.txt", ios::trunc);
-    for (auto& client : clients) {
+    if (!outfile.is_open()) {
+        cerr << "Error: could not write to Clients.txt\n";
+        return;
+    }
+    for (const auto& client : clients) {
         outfile << client.toString() << "\n";
     }
     outfile.close();
+
+    // Keep in-memory vector synchronized
+    Client::getAllClients() = clients;
 
     cout << "Client info updated successfully!\n";
 }
@@ -99,7 +117,7 @@ void Employee::editClient(int id, string name, string password, double balance) 
 string Employee::toString() const {
     return to_string(id) + "|" + name + "|" + password + "|" + to_string(salary);
 }
- 
+
 void Employee::listClient() {
     ifstream file("Clients.txt");
     string line;
@@ -112,9 +130,14 @@ void Employee::listClient() {
     bool empty = true;
     while (getline(file, line)) {
         if (line.empty()) continue;
-        Client client = MyParser::parseToClient(line);
-        cout << client.Display_info() << "\n";
-        empty = false;
+        try {
+            Client client = MyParser::parseToClient(line);
+            cout << client.Display_info() << "\n";
+            empty = false;
+        }
+        catch (const exception& e) {
+            cout << "Skipping invalid client record: " << e.what() << "\n";
+        }
     }
 
     if (empty) {

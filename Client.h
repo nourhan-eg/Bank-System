@@ -1,58 +1,58 @@
 #pragma once
+#include <iostream>
 #include <string>
 #include <vector>
 #include "Person.h"
 #include "Validation.h"
 
-class Client :public Person
+class Client : public Person
 {
 private:
-    //Attributes
-	static vector<Client> allClients; // Static vector to hold all clients
-    double balance;
+    // Attributes
+    static vector<Client> allClients; // Static vector to hold all clients
+    double balance = 0.0;
 
 public:
-	static vector<Client>& getAllClients() { return allClients; }
+    static vector<Client>& getAllClients() { return allClients; }
 
-	static void setAllClients(const Client& clients) 
+    static void setAllClients(const Client& client)
     {
-        allClients.push_back( clients); 
+        allClients.push_back(client);
     }
 
-    //para constructor
-    Client(int id, const string& name, const string& password, double balance)
-        :Person(id, name, password)
+    // Parameterized Constructor
+    Client(int clientId, const string& clientName, const string& clientPassword, double clientBalance)
+        : Person(clientId, clientName, clientPassword)
     {
-        set_balance(balance);
+        set_balance(clientBalance);
     }
 
-    //setters
-    void set_balance(double balance)
+    // Setters
+    void set_balance(double clientBalance)
     {
-        Validation::validate_balance(balance);
-        this->balance = balance;
+        Validation::validate_balance(clientBalance);
+        this->balance = clientBalance;
     }
 
-    //getters
-    double get_balance()const
+    // Getters
+    double get_balance() const
     {
         return balance;
     }
 
-    //deposit method
+    // Deposit method
     void deposit(double amount)
     {
         if (amount > 0) {
             balance += amount;
             cout << "Deposit successful, New balance: " << balance << " :)\n";
-
         }
-        else
+        else {
             cout << "Invalid deposit amount :(\n";
+        }
     }
 
-    //Withdraw Method
-
+    // Withdraw Method
     void withdraw(double amount)
     {
         if (amount <= 0)
@@ -67,52 +67,56 @@ public:
             return;
         }
 
-        else
+        if (balance - amount < 1500)
         {
-            balance -= amount;
-            Validation::validate_balance(balance);
-
-            cout << "Withdrawn: " << amount
-                << "\nNew balance: " << balance << "\n";
-
+            cout << "Cannot withdraw: minimum balance of $1500 must be maintained.\n";
+            return;
         }
 
+        balance -= amount;
+        cout << "Withdrawn: " << amount
+            << "\nNew balance: " << balance << "\n";
     }
 
-    //Transfer to Method
-
+    // Transfer to Method
     void transferTo(double amount, Client& recipient)
     {
+        if (&recipient == this || recipient.id == this->id)
+        {
+            cout << "Cannot transfer to the same account!\n";
+            return;
+        }
+
         if (amount <= 0)
         {
             cout << "Invalid transfer amount :(\n";
             return;
         }
 
-        else if (amount > balance)
+        if (amount > balance)
         {
             cout << "Insufficient balance to transfer :(\n";
-        }
-        else
-        {
-            balance -= amount;
-            Validation::validate_balance(balance);
-            recipient.balance += amount;
-            cout << "Transferred: " << amount << " to " << recipient.name
-                << "\nYour new balance: " << balance << "\n";
+            return;
         }
 
+        if (balance - amount < 1500)
+        {
+            cout << "Cannot transfer: minimum balance of $1500 must be maintained.\n";
+            return;
+        }
+
+        balance -= amount;
+        recipient.balance += amount;
+        cout << "Transferred: " << amount << " to " << recipient.name
+            << "\nYour new balance: " << balance << "\n";
     }
 
-    //Check Balance Method
-
-    void checkBalance()const {
-
+    // Check Balance Method
+    void checkBalance() const {
         cout << "Current Balance: " << balance << "\n";
     }
 
     // Display_info Method
-
     string Display_info() const {
         return "Client info:\n"
             + Person::Display_info()
@@ -121,15 +125,11 @@ public:
     }
 
     string toString() const {
-
         return to_string(id)
             + "|"
             + name + "|"
             + password
             + "|"
             + to_string(balance);
-
     }
-    
-
 };
